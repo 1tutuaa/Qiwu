@@ -1,0 +1,54 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Java / Maven
+target/
+*.jar
+*.war
+*.ear
+*.class
+*.hprof
+*.jfr
+hs_err_pid*
+replay_pid*
+threads.txt
+
+# Python / uv / pytest
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Agent local runtime data & transient eval outputs
+agent/data/
+agent/.qdrant-initialized
+agent/eval/verification/
+agent/eval/results/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+
+# Frontend / Node / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo
+
+# IDE & OS
+.idea/
+.run/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
