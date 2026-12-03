@@ -1,0 +1,43 @@
+spring:
+  task:
+    scheduling:
+      pool:
+        size: 2  # 夜查期间仍有线程处理订单超时和抢购待办
+  main:
+    web-application-type: none
+  application:
+    name: campus-shop-worker
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3307/campus_dash?useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    hikari:
+      maximum-pool-size: 10     # worker 是后台批量任务，不需要和在线服务抢连接
+      minimum-idle: 2
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6380
+      password: ${SPRING_DATA_REDIS_PASSWORD:}
+
+dash:
+  worker-id: 2
+  ws:
+    enabled: false
+  mq:
+    enabled: true
+    endpoints: 127.0.0.1:8081
+
+shop:
+  flash:
+    redis-prefix: 'shop:flash:{flash}:'
+    receipt-ttl-seconds: 86400
+    recovery-scan-ms: 10000
+    outbox-lease-ms: ${shop.flash.stream-claim-idle-ms:60000}
+    outbox-retry-base-ms: 1000
+    outbox-poll-ms: ${shop.flash.stream-poll-ms:50}
+  timeout-scan-ms: 5000
+
+logging:
+  level:
+    com.campusdash: INFO

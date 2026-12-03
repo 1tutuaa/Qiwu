@@ -1,0 +1,15 @@
+server:
+  port: 8090
+  forward-headers-strategy: none
+spring:
+  application:
+    name: campus-shop-gateway
+  main:
+    web-application-type: reactive
+dash:
+  gateway:
+    backend-uri: ${DASH_BACKEND_URI:http://127.0.0.1:8080}
+    backend-ws-uri: ${DASH_BACKEND_WS_URI:ws://127.0.0.1:8080}
+    max-concurrent: 1000
+    flash-rate: 1000       # 每秒补充的令牌
+    flash-capacity: 3000   # 桶满时可立即放行的秒杀提交数

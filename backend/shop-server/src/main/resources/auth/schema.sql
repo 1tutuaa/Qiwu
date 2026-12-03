@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS shop_user (
+    id BIGINT PRIMARY KEY,
+    username VARCHAR(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+    password_hash VARCHAR(100) NOT NULL,
+    enabled BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    UNIQUE KEY uk_shop_user_username(username)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

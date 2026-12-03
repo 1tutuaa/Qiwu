@@ -1,0 +1,7 @@
+dash:
+  auth:
+    ephemeral-key: true
+
+shop:
+  flash:
+    demo-enabled: true

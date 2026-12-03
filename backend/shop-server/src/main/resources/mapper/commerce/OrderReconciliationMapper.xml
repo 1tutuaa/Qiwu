@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campusdash.mapper.commerce.OrderReconciliationMapper">
+  <sql id="columns">
+    o.id AS order_id, o.buyer_id, o.status, o.total_cents, o.version,
+    l.id AS ledger_id, l.biz_no, l.ref_type, l.direction, l.amount,
+    l.user_id, l.account_id, a.owner_id, a.owner_type
+  </sql>
+  <sql id="ledgerAndWallet">
+    LEFT JOIN wallet_ledger l ON l.ref_id = o.id
+    LEFT JOIN wallet_account a ON a.id = l.account_id
+  </sql>
+  <sql id="pending">(last_reconciled_version IS NULL OR last_reconciled_version &lt;&gt; version)</sql>
+
+  <select id="findByOrderCreationTime" resultType="com.campusdash.mapper.commerce.OrderReconciliationMapper$Row">
+    SELECT <include refid="columns"/>
+    FROM shop_order o <include refid="ledgerAndWallet"/>
+    WHERE o.created_at &gt;= #{from} AND o.created_at &lt; #{to}
+    ORDER BY o.id, l.id
+  </select>
+
+  <select id="findPendingBatch" resultType="com.campusdash.mapper.commerce.OrderReconciliationMapper$Row">
+    SELECT <include refid="columns"/>
+    FROM (
+      SELECT id, buyer_id, status, total_cents, version
+      FROM shop_order
+      WHERE <include refid="pending"/> = 1 AND id &gt; #{afterId} AND created_at &lt; #{before}
+      ORDER BY id
+      LIMIT #{limit}
+    ) o
+    <include refid="ledgerAndWallet"/>
+    ORDER BY o.id, l.id
+  </select>
+
+  <update id="markPassed">
+    UPDATE shop_order SET last_reconciled_version = version
+    WHERE <include refid="pending"/> = 1
+      AND (id, version) IN
+      <foreach collection="orders" item="order" open="(" separator="," close=")">
+        (#{order.orderId}, #{order.version})
+      </foreach>
+  </update>
+</mapper>

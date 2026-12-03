@@ -1,0 +1,59 @@
+server:
+  address: ${DASH_BIND_ADDRESS:127.0.0.1}
+  port: 8080
+  tomcat:
+    threads:
+      max: 200
+    accept-count: 500
+
+spring:
+  application:
+    name: campus-dash
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3307/campus_dash?useSSL=false&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true
+    username: root
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 3000
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6380
+      password: ${SPRING_DATA_REDIS_PASSWORD:}
+      lettuce:
+        pool:
+          max-active: 64
+          max-idle: 32
+          min-idle: 8
+      timeout: 2000ms
+
+dash:
+  worker-id: 1
+  auth:
+    jwt-secret: ${DASH_JWT_SECRET:}
+    jwt-ttl-minutes: 15
+  mq:
+    enabled: true
+    endpoints: 127.0.0.1:8081
+  web:
+    cors-origins: http://localhost:5174,http://127.0.0.1:5174
+
+shop:
+  catalog:
+    editor-user-id: ${SHOP_CATALOG_EDITOR_USER_ID:0}  # 允许修改 SKU 的登录用户，0 表示关闭管理入口
+  reconciliation:
+    user-id: ${SHOP_RECONCILIATION_USER_ID:0}  # 可查询全店对账结果的登录用户
+  flash:
+    publisher-user-id: ${SHOP_FLASH_PUBLISHER_USER_ID:0}  # 可创建并发布活动的登录用户 ID
+    redis-prefix: 'shop:flash:{flash}:'  # Server/Worker 必须一致；所有脚本键位于同一槽
+    receipt-ttl-seconds: 86400  # 终态/拒绝回执保留一天，在途任务不自动过期
+    window-ms: 1000
+    requests-per-window: 5
+  payment-timeout-seconds: 900
+  timeout-scan-ms: 5000
+
+logging:
+  level:
+    com.campusdash: INFO

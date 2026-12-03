@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campusdash.mapper.commerce.CatalogMapper">
+  <resultMap id="productMap" type="com.campusdash.entity.commerce.Product">
+    <constructor>
+      <arg column="product_id" javaType="String"/>
+      <arg column="sku_id" javaType="String"/>
+      <arg column="title" javaType="String"/>
+      <arg column="category" javaType="String"/>
+      <arg column="specification" javaType="String"/>
+      <arg column="description" javaType="String"/>
+      <arg column="price_cents" javaType="_long"/>
+      <arg column="available" javaType="_int"/>
+      <arg column="material" javaType="String"/>
+      <arg column="capacity_ml" javaType="java.lang.Integer"/>
+      <arg column="trade_version" javaType="_long"/>
+    </constructor>
+  </resultMap>
+  <resultMap id="categoryMap" type="com.campusdash.entity.commerce.Category">
+    <constructor>
+      <arg column="code" javaType="String"/>
+      <arg column="name" javaType="String"/>
+    </constructor>
+  </resultMap>
+  <sql id="productSelect">
+
+SELECT p.id product_id,s.id sku_id,p.title,p.category,p.description,s.specification,s.price_cents,s.available,
+       s.material,s.capacity_ml,s.trade_version
+FROM shop_product p JOIN shop_sku s ON s.product_id=p.id
+WHERE p.active=TRUE AND s.active=TRUE
+
+  </sql>
+  <select id="categories" resultMap="categoryMap">
+    <![CDATA[
+SELECT DISTINCT p.category AS code, COALESCE(c.display_name,p.category) AS name,
+       COALESCE(c.sort_order,1000) AS position_no
+FROM shop_product p JOIN shop_sku s ON s.product_id=p.id
+LEFT JOIN shop_category c ON c.code=p.category
+WHERE p.active=TRUE AND s.active=TRUE AND p.category<>'' AND p.category<>'ALL'
+ORDER BY position_no,p.category
+    ]]>
+  </select>
+  <select id="searchRows" resultMap="productMap">
+    <include refid="productSelect"/>
+    <if test="!spec.query().isBlank()">
+      AND (LOCATE(#{spec.query},p.title)&gt;0 OR LOCATE(#{spec.query},p.description)&gt;0
+           OR LOCATE(#{spec.query},s.specification)&gt;0 OR s.id=#{spec.query})
+    </if>
+    <if test="spec.category() != 'ALL'">AND p.category=#{spec.category}</if>
+    <if test="spec.maxPriceCents() != null">AND s.price_cents &lt;= #{spec.maxPriceCents}</if>
+    <if test="!spec.material().isEmpty()">AND s.material=#{spec.material}</if>
+    <if test="!spec.excludedMaterials().isEmpty()">
+      AND s.material &lt;&gt; '' AND s.material NOT IN
+      <foreach collection="spec.excludedMaterials()" item="material" open="(" separator="," close=")">#{material}</foreach>
+    </if>
+    <if test="spec.minCapacityMl() != null">AND s.capacity_ml &gt;= #{spec.minCapacityMl}</if>
+    <if test="spec.inStock()">AND s.available &gt; 0</if>
+    <if test="!spec.after().isEmpty()">AND s.id &gt; #{spec.after}</if>
+    ORDER BY s.id LIMIT #{limit}
+  </select>
+  <select id="find" resultMap="productMap"><include refid="productSelect"/> AND s.id=#{skuId}</select>
+  <!-- 先根据旧价格和规格判断是否升版，再写入新值。仅调整在售状态或重复保存不升版。 -->
+  <update id="updateSku">
+    UPDATE shop_sku
+    SET trade_version = trade_version + IF(price_cents != #{price} OR BINARY specification != BINARY #{specification}, 1, 0),
+        price_cents = #{price}, specification = #{specification}, active = #{active}
+    WHERE id = #{id}
+  </update>
+  <update id="reserveStock">
+    <![CDATA[
+UPDATE shop_sku s JOIN shop_product p ON p.id=s.product_id
+SET s.available=s.available-#{quantity},s.reserved=s.reserved+#{quantity},s.version=s.version+1
+WHERE s.id=#{skuId} AND s.available>=#{quantity} AND s.active=TRUE AND p.active=TRUE
+    ]]>
+    <choose>
+      <when test="tradeVersion != null">AND s.trade_version = #{tradeVersion}</when>
+      <!-- 旧报价没有交易版本，只能按初始版本和报价时的单价、规格核对。 -->
+      <otherwise>
+        AND s.trade_version = 0 AND s.price_cents = #{priceCents}
+        AND BINARY s.specification = BINARY #{specification}
+      </otherwise>
+    </choose>
+  </update>
+
+</mapper>

@@ -1,0 +1,53 @@
+server:
+  address: ${DASH_BIND_ADDRESS:127.0.0.1}
+  port: 8080
+  tomcat:
+    threads:
+      max: 200
+    accept-count: 500
+
+spring:
+  application:
+    name: campus-dash
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3307/campus_dash_test?useSSL=false&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true
+    username: root
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 3000
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6380
+      password: ${SPRING_DATA_REDIS_PASSWORD:}
+      lettuce:
+        pool:
+          max-active: 64
+          max-idle: 32
+          min-idle: 8
+      timeout: 2000ms
+
+dash:
+  worker-id: 1
+  auth:
+    jwt-secret: ${DASH_JWT_SECRET:}
+    jwt-ttl-minutes: 15
+    ephemeral-key: true
+  mq:
+    enabled: false
+    endpoints: 127.0.0.1:8081
+  web:
+    cors-origins: http://localhost:5174,http://127.0.0.1:5174
+
+shop:
+  payment-timeout-seconds: 900
+  timeout-scan-ms: 5000
+  flash:
+    window-ms: 1000
+    requests-per-window: 5
+
+logging:
+  level:
+    com.campusdash: INFO

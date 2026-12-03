@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campusdash.mapper.commerce.CheckoutMapper">
+  <resultMap id="quoteMap" type="com.campusdash.entity.commerce.Quote">
+    <constructor>
+      <arg column="id" javaType="String"/>
+      <arg column="buyer_id" javaType="_long"/>
+      <arg column="address" javaType="String"/>
+      <arg column="items_json" javaType="java.util.List" typeHandler="com.campusdash.config.mybatis.LineListTypeHandler"/>
+      <arg column="total_cents" javaType="_long"/>
+      <arg column="expires_at" javaType="_long" typeHandler="com.campusdash.config.mybatis.TimestampMillisTypeHandler"/>
+      <arg column="order_id" javaType="java.lang.Long"/>
+    </constructor>
+  </resultMap>
+  <select id="lockQuote" resultMap="quoteMap">
+    <![CDATA[
+SELECT * FROM shop_quote WHERE id=#{id} AND buyer_id=#{buyer} FOR UPDATE
+    ]]>
+  </select>
+
+</mapper>

@@ -1,0 +1,18 @@
+# IDEA 本机调试：使用 --spring.profiles.active=local,idea 启用。
+# 连接现有演示数据库；端口和雪花节点编号为这个调试实例单独分配。
+server:
+  port: 18080
+
+spring:
+  config:
+    import: "file:${LOCALAPPDATA}/CampusDash/config/idea-datasource.yaml"
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3307/campus_dash?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true
+    username: campus_dash
+
+dash:
+  worker-id: 3
+  mq:
+    enabled: true
+  web:
+    cors-origins: http://localhost:5174,http://127.0.0.1:5174
