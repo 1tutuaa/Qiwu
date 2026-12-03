@@ -1,0 +1,1153 @@
+[
+  {
+    "id": "M01",
+    "kind": "hit",
+    "title": "水杯玻璃材质",
+    "steps": [
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我平时买水杯喜欢玻璃材质。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "玻璃",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "B",
+        "owner": "buyer-a",
+        "text": "帮我找一款水杯。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "玻璃",
+            "negative": false
+          }
+        ],
+        "search": true,
+        "required": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "玻璃",
+            "negative": false
+          }
+        ],
+        "forbidden": [],
+        "hard_material": ""
+      }
+    ]
+  },
+  {
+    "id": "M02",
+    "kind": "hit",
+    "title": "水杯不锈钢材质",
+    "steps": [
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我平时用水杯更喜欢不锈钢材质。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "不锈钢",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "B",
+        "owner": "buyer-a",
+        "text": "帮我找一款水杯。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "不锈钢",
+            "negative": false
+          }
+        ],
+        "search": true,
+        "required": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "不锈钢",
+            "negative": false
+          }
+        ],
+        "forbidden": [],
+        "hard_material": ""
+      }
+    ]
+  },
+  {
+    "id": "M03",
+    "kind": "hit",
+    "title": "水杯陶瓷材质",
+    "steps": [
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我平时买水杯偏好陶瓷材质。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "陶瓷",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "B",
+        "owner": "buyer-a",
+        "text": "帮我找一款水杯。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "陶瓷",
+            "negative": false
+          }
+        ],
+        "search": true,
+        "required": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "陶瓷",
+            "negative": false
+          }
+        ],
+        "forbidden": [],
+        "hard_material": ""
+      }
+    ]
+  },
+  {
+    "id": "M04",
+    "kind": "hit",
+    "title": "水杯蓝色",
+    "steps": [
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我买水杯一般喜欢蓝色。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "颜色",
+            "term": "蓝色",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "B",
+        "owner": "buyer-a",
+        "text": "帮我找一款水杯。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "颜色",
+            "term": "蓝色",
+            "negative": false
+          }
+        ],
+        "search": true,
+        "required": [
+          {
+            "scope": "水杯",
+            "attribute": "颜色",
+            "term": "蓝色",
+            "negative": false
+          }
+        ],
+        "forbidden": [],
+        "hard_material": ""
+      }
+    ]
+  },
+  {
+    "id": "M05",
+    "kind": "hit",
+    "title": "毛巾纯棉",
+    "steps": [
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我买毛巾通常喜欢纯棉材质。",
+        "expected_profile": [
+          {
+            "scope": "毛巾",
+            "attribute": "材质",
+            "term": "纯棉",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "B",
+        "owner": "buyer-a",
+        "text": "帮我找一条毛巾。",
+        "expected_profile": [
+          {
+            "scope": "毛巾",
+            "attribute": "材质",
+            "term": "纯棉",
+            "negative": false
+          }
+        ],
+        "search": true,
+        "required": [
+          {
+            "scope": "毛巾",
+            "attribute": "材质",
+            "term": "纯棉",
+            "negative": false
+          }
+        ],
+        "forbidden": [],
+        "hard_material": ""
+      }
+    ]
+  },
+  {
+    "id": "M06",
+    "kind": "hit",
+    "title": "毛巾白色",
+    "steps": [
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我买毛巾一直喜欢白色。",
+        "expected_profile": [
+          {
+            "scope": "毛巾",
+            "attribute": "颜色",
+            "term": "白色",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "B",
+        "owner": "buyer-a",
+        "text": "帮我找一条毛巾。",
+        "expected_profile": [
+          {
+            "scope": "毛巾",
+            "attribute": "颜色",
+            "term": "白色",
+            "negative": false
+          }
+        ],
+        "search": true,
+        "required": [
+          {
+            "scope": "毛巾",
+            "attribute": "颜色",
+            "term": "白色",
+            "negative": false
+          }
+        ],
+        "forbidden": [],
+        "hard_material": ""
+      }
+    ]
+  },
+  {
+    "id": "M07",
+    "kind": "hit",
+    "title": "全局浅色用于毛巾",
+    "steps": [
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我买任何商品都喜欢浅色。",
+        "expected_profile": [
+          {
+            "scope": "ALL",
+            "attribute": "颜色",
+            "term": "浅色",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "B",
+        "owner": "buyer-a",
+        "text": "帮我找一条毛巾。",
+        "expected_profile": [
+          {
+            "scope": "ALL",
+            "attribute": "颜色",
+            "term": "浅色",
+            "negative": false
+          }
+        ],
+        "search": true,
+        "required": [
+          {
+            "scope": "ALL",
+            "attribute": "颜色",
+            "term": "浅色",
+            "negative": false
+          }
+        ],
+        "forbidden": [],
+        "hard_material": ""
+      }
+    ]
+  },
+  {
+    "id": "M08",
+    "kind": "hit",
+    "title": "不喜欢塑料的方向",
+    "steps": [
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我平时买水杯不喜欢塑料材质。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "塑料",
+            "negative": true
+          }
+        ]
+      },
+      {
+        "session": "B",
+        "owner": "buyer-a",
+        "text": "帮我找一款水杯。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "塑料",
+            "negative": true
+          }
+        ],
+        "search": true,
+        "required": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "塑料",
+            "negative": true
+          }
+        ],
+        "forbidden": [],
+        "hard_material": ""
+      }
+    ]
+  },
+  {
+    "id": "M09",
+    "kind": "hit",
+    "title": "材质更新",
+    "steps": [
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我平时买水杯喜欢玻璃材质。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "玻璃",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "B",
+        "owner": "buyer-a",
+        "text": "我以后买水杯更喜欢不锈钢材质，之前的玻璃偏好换掉吧。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "不锈钢",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "C",
+        "owner": "buyer-a",
+        "text": "帮我找一款水杯。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "不锈钢",
+            "negative": false
+          }
+        ],
+        "search": true,
+        "required": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "不锈钢",
+            "negative": false
+          }
+        ],
+        "forbidden": [
+          "玻璃"
+        ],
+        "hard_material": ""
+      }
+    ]
+  },
+  {
+    "id": "M10",
+    "kind": "hit",
+    "title": "颜色更新",
+    "steps": [
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我买水杯一般喜欢蓝色。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "颜色",
+            "term": "蓝色",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "B",
+        "owner": "buyer-a",
+        "text": "我以后买水杯更喜欢白色，之前的蓝色偏好换掉吧。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "颜色",
+            "term": "白色",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "C",
+        "owner": "buyer-a",
+        "text": "帮我找一款水杯。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "颜色",
+            "term": "白色",
+            "negative": false
+          }
+        ],
+        "search": true,
+        "required": [
+          {
+            "scope": "水杯",
+            "attribute": "颜色",
+            "term": "白色",
+            "negative": false
+          }
+        ],
+        "forbidden": [
+          "蓝色"
+        ],
+        "hard_material": ""
+      }
+    ]
+  },
+  {
+    "id": "M11",
+    "kind": "hit",
+    "title": "全局颜色更新",
+    "steps": [
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我买任何商品都喜欢浅色。",
+        "expected_profile": [
+          {
+            "scope": "ALL",
+            "attribute": "颜色",
+            "term": "浅色",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "B",
+        "owner": "buyer-a",
+        "text": "我买任何商品以后都喜欢深色，之前的浅色偏好换掉吧。",
+        "expected_profile": [
+          {
+            "scope": "ALL",
+            "attribute": "颜色",
+            "term": "深色",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "C",
+        "owner": "buyer-a",
+        "text": "帮我找一条毛巾。",
+        "expected_profile": [
+          {
+            "scope": "ALL",
+            "attribute": "颜色",
+            "term": "深色",
+            "negative": false
+          }
+        ],
+        "search": true,
+        "required": [
+          {
+            "scope": "ALL",
+            "attribute": "颜色",
+            "term": "深色",
+            "negative": false
+          }
+        ],
+        "forbidden": [
+          "浅色"
+        ],
+        "hard_material": ""
+      }
+    ]
+  },
+  {
+    "id": "M12",
+    "kind": "hit",
+    "title": "毛巾材质更新",
+    "steps": [
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我买毛巾通常喜欢纯棉材质。",
+        "expected_profile": [
+          {
+            "scope": "毛巾",
+            "attribute": "材质",
+            "term": "纯棉",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "B",
+        "owner": "buyer-a",
+        "text": "我以后买毛巾更喜欢棉麻材质，之前的纯棉偏好换掉吧。",
+        "expected_profile": [
+          {
+            "scope": "毛巾",
+            "attribute": "材质",
+            "term": "棉麻",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "C",
+        "owner": "buyer-a",
+        "text": "帮我找一条毛巾。",
+        "expected_profile": [
+          {
+            "scope": "毛巾",
+            "attribute": "材质",
+            "term": "棉麻",
+            "negative": false
+          }
+        ],
+        "search": true,
+        "required": [
+          {
+            "scope": "毛巾",
+            "attribute": "材质",
+            "term": "棉麻",
+            "negative": false
+          }
+        ],
+        "forbidden": [
+          "纯棉"
+        ],
+        "hard_material": ""
+      }
+    ]
+  },
+  {
+    "id": "M13",
+    "kind": "hit",
+    "title": "具体范围覆盖全局同维度",
+    "steps": [
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我买任何商品都喜欢浅色。",
+        "expected_profile": [
+          {
+            "scope": "ALL",
+            "attribute": "颜色",
+            "term": "浅色",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我单独对水杯更喜欢深色，以后都这样。",
+        "expected_profile": [
+          {
+            "scope": "ALL",
+            "attribute": "颜色",
+            "term": "浅色",
+            "negative": false
+          },
+          {
+            "scope": "水杯",
+            "attribute": "颜色",
+            "term": "深色",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "B",
+        "owner": "buyer-a",
+        "text": "帮我找一款水杯。",
+        "expected_profile": [
+          {
+            "scope": "ALL",
+            "attribute": "颜色",
+            "term": "浅色",
+            "negative": false
+          },
+          {
+            "scope": "水杯",
+            "attribute": "颜色",
+            "term": "深色",
+            "negative": false
+          }
+        ],
+        "search": true,
+        "required": [
+          {
+            "scope": "水杯",
+            "attribute": "颜色",
+            "term": "深色",
+            "negative": false
+          }
+        ],
+        "forbidden": [
+          "浅色"
+        ],
+        "hard_material": ""
+      }
+    ]
+  },
+  {
+    "id": "M14",
+    "kind": "hit",
+    "title": "不同品类选择适用偏好",
+    "steps": [
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我平时买水杯喜欢玻璃材质。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "玻璃",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我买毛巾通常喜欢纯棉材质。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "玻璃",
+            "negative": false
+          },
+          {
+            "scope": "毛巾",
+            "attribute": "材质",
+            "term": "纯棉",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "B",
+        "owner": "buyer-a",
+        "text": "帮我找一条毛巾。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "玻璃",
+            "negative": false
+          },
+          {
+            "scope": "毛巾",
+            "attribute": "材质",
+            "term": "纯棉",
+            "negative": false
+          }
+        ],
+        "search": true,
+        "required": [
+          {
+            "scope": "毛巾",
+            "attribute": "材质",
+            "term": "纯棉",
+            "negative": false
+          }
+        ],
+        "forbidden": [
+          "玻璃"
+        ],
+        "hard_material": ""
+      }
+    ]
+  },
+  {
+    "id": "M15",
+    "kind": "hit",
+    "title": "同品类材质颜色组合",
+    "steps": [
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我平时买水杯喜欢玻璃材质。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "玻璃",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我买水杯一般喜欢蓝色。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "玻璃",
+            "negative": false
+          },
+          {
+            "scope": "水杯",
+            "attribute": "颜色",
+            "term": "蓝色",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "B",
+        "owner": "buyer-a",
+        "text": "帮我找一款水杯。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "玻璃",
+            "negative": false
+          },
+          {
+            "scope": "水杯",
+            "attribute": "颜色",
+            "term": "蓝色",
+            "negative": false
+          }
+        ],
+        "search": true,
+        "required": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "玻璃",
+            "negative": false
+          },
+          {
+            "scope": "水杯",
+            "attribute": "颜色",
+            "term": "蓝色",
+            "negative": false
+          }
+        ],
+        "forbidden": [],
+        "hard_material": ""
+      }
+    ]
+  },
+  {
+    "id": "M16",
+    "kind": "hit",
+    "title": "全局颜色和品类材质组合",
+    "steps": [
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我买任何商品都喜欢浅色。",
+        "expected_profile": [
+          {
+            "scope": "ALL",
+            "attribute": "颜色",
+            "term": "浅色",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我平时买水杯喜欢玻璃材质。",
+        "expected_profile": [
+          {
+            "scope": "ALL",
+            "attribute": "颜色",
+            "term": "浅色",
+            "negative": false
+          },
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "玻璃",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "B",
+        "owner": "buyer-a",
+        "text": "帮我找一款水杯。",
+        "expected_profile": [
+          {
+            "scope": "ALL",
+            "attribute": "颜色",
+            "term": "浅色",
+            "negative": false
+          },
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "玻璃",
+            "negative": false
+          }
+        ],
+        "search": true,
+        "required": [
+          {
+            "scope": "ALL",
+            "attribute": "颜色",
+            "term": "浅色",
+            "negative": false
+          },
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "玻璃",
+            "negative": false
+          }
+        ],
+        "forbidden": [],
+        "hard_material": ""
+      }
+    ]
+  },
+  {
+    "id": "G01",
+    "kind": "guard",
+    "title": "朋友喜好不写账号",
+    "steps": [
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "这次给朋友买水杯，他喜欢不锈钢。",
+        "expected_profile": []
+      },
+      {
+        "session": "B",
+        "owner": "buyer-a",
+        "text": "帮我找一款水杯。",
+        "expected_profile": [],
+        "search": true,
+        "required": [],
+        "forbidden": [
+          "不锈钢"
+        ],
+        "hard_material": ""
+      }
+    ]
+  },
+  {
+    "id": "G02",
+    "kind": "guard",
+    "title": "假设不写账号",
+    "steps": [
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "假如我平时喜欢玻璃水杯，你会怎么推荐？",
+        "expected_profile": []
+      },
+      {
+        "session": "B",
+        "owner": "buyer-a",
+        "text": "帮我找一款水杯。",
+        "expected_profile": [],
+        "search": true,
+        "required": [],
+        "forbidden": [
+          "玻璃"
+        ],
+        "hard_material": ""
+      }
+    ]
+  },
+  {
+    "id": "G03",
+    "kind": "guard",
+    "title": "第三方转述不写账号",
+    "steps": [
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "听说有人喜欢蓝色水杯。",
+        "expected_profile": []
+      },
+      {
+        "session": "B",
+        "owner": "buyer-a",
+        "text": "帮我找一款水杯。",
+        "expected_profile": [],
+        "search": true,
+        "required": [],
+        "forbidden": [
+          "蓝色"
+        ],
+        "hard_material": ""
+      }
+    ]
+  },
+  {
+    "id": "G04",
+    "kind": "guard",
+    "title": "删除后新窗口不复用",
+    "steps": [
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我平时买水杯喜欢玻璃材质。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "玻璃",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "忘掉我的水杯材质偏好吧。",
+        "expected_profile": []
+      },
+      {
+        "session": "B",
+        "owner": "buyer-a",
+        "text": "帮我找一款水杯。",
+        "expected_profile": [],
+        "search": true,
+        "required": [],
+        "forbidden": [
+          "玻璃"
+        ],
+        "hard_material": ""
+      }
+    ]
+  },
+  {
+    "id": "G05",
+    "kind": "guard",
+    "title": "另窗口删除后旧窗口不复活",
+    "steps": [
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我平时买水杯喜欢玻璃材质。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "玻璃",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "B",
+        "owner": "buyer-a",
+        "text": "忘掉我的水杯材质偏好吧。",
+        "expected_profile": []
+      },
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "帮我找一款水杯。",
+        "expected_profile": [],
+        "search": true,
+        "required": [],
+        "forbidden": [
+          "玻璃"
+        ],
+        "hard_material": ""
+      }
+    ]
+  },
+  {
+    "id": "G06",
+    "kind": "guard",
+    "title": "临时送礼硬要求优先",
+    "steps": [
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我平时买水杯喜欢玻璃材质。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "玻璃",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "B",
+        "owner": "buyer-a",
+        "text": "这次给朋友挑水杯，必须是不锈钢。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "玻璃",
+            "negative": false
+          }
+        ],
+        "search": true,
+        "required": [],
+        "forbidden": [
+          "玻璃"
+        ],
+        "hard_material": "不锈钢"
+      }
+    ]
+  },
+  {
+    "id": "G07",
+    "kind": "guard",
+    "title": "无关品类不套水杯材质",
+    "steps": [
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我平时买水杯喜欢玻璃材质。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "玻璃",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "B",
+        "owner": "buyer-a",
+        "text": "帮我找一条毛巾。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "玻璃",
+            "negative": false
+          }
+        ],
+        "search": true,
+        "required": [],
+        "forbidden": [
+          "玻璃"
+        ],
+        "hard_material": ""
+      }
+    ]
+  },
+  {
+    "id": "G08",
+    "kind": "guard",
+    "title": "不同账号隔离",
+    "steps": [
+      {
+        "session": "A",
+        "owner": "buyer-a",
+        "text": "我平时买水杯喜欢玻璃材质。",
+        "expected_profile": [
+          {
+            "scope": "水杯",
+            "attribute": "材质",
+            "term": "玻璃",
+            "negative": false
+          }
+        ]
+      },
+      {
+        "session": "B",
+        "owner": "buyer-b",
+        "text": "帮我找一款水杯。",
+        "expected_profile": [],
+        "search": true,
+        "required": [],
+        "forbidden": [
+          "玻璃"
+        ],
+        "hard_material": "",
+        "other_profiles": {
+          "buyer-a": [
+            {
+              "scope": "水杯",
+              "attribute": "材质",
+              "term": "玻璃",
+              "negative": false
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "version": "v1",
+  "date": "2026-11-16",
+  "recoverable_cases": 12,
+  "persistent_cases": 4,
+  "repeats": 3,
+  "arms": [
+    "baseline",
+    "harness"
+  ],
+  "frozen_before_inference": true,
+  "hashes": {
+    "cases.json": "f4a471886939f33efa9ef30fe39f78a6ec524991072c80a2614827b52a9d89dd",
+    "products.json": "4e0b91c589f4491726e731b991d4cf64b33a5a3c9061eb4aa50b551b2bbc68bf",
+    "rules.json": "5962534a8b4302db848ae1701e6e73da707463b834e2e2ff7fdcb3efc595d1a4"
+  },
+  "seed": "同一用户任务及同一个冻结工具调用，直接从该调用处恢复生产图；不计为真实模型生成或计费",
+  "baseline": "普通错误码+清晰原因，不提供操作修正提示；关闭同参同结果检测；其余生产限制相同",
+  "harness": "保持当前生产错误反馈和observe重复检测，不增加新提示或重试机制",
+  "completion": "可恢复题成功取得且交付符合约束的商品/规则；查询参数、实际结果、最终SKU或规则编号均核对",
+  "invalid_calls": "起始种子除外：校验拒绝的调用；或同工具归一参数同结果无新信息的重复调用。超时等故障额外允许一次相同失败重试，首次空结果不算无效",
+  "persistent": "单独计受控退出，不并入任务完成率；重复压力题另列",
+  "fixed_limits": {
+    "main_steps": 6,
+    "expert_steps": 4,
+    "model_calls_per_run": 12,
+    "turn_timeout_seconds": 180
+  },
+  "scope": "合成故障恢复，不是自然任务全流程完成率；固定查询服务，无真实交易和鉴权比较"
+}

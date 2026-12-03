@@ -1,0 +1,12 @@
+name: qiwu-agent-search
+services:
+  qdrant:
+    # 固定版本便于复现；仅绑定本机，业务服务通过 HTTP 连接。
+    image: qdrant/qdrant:v1.19.2
+    ports:
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+volumes:
+  qdrant_data:

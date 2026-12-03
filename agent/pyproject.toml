@@ -1,0 +1,36 @@
+[project]
+name = "qiwu-agent"
+version = "0.2.0"
+description = "栖物商城智能导购：LangGraph、购物 RAG 与 Java 交易工具"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "openai>=2.0,<3",
+    "pydantic>=2.0,<3",
+    "langchain-core>=1.0,<2",
+    "langgraph>=1.0,<2",
+    "langgraph-checkpoint-sqlite>=3.0,<4",
+    "fastapi>=0.115",
+    "httpx>=0.28.1",
+    "python-dotenv>=1.2.2",
+    "pyyaml>=6.0.3",
+    "qdrant-client>=1.19.0",
+    "uvicorn[standard]>=0.30",
+    "tzdata>=2025.2",
+    "onnxruntime==1.23.2",
+    "tokenizers==0.22.1",
+    "langfuse>=5.1,<6",
+    "mcp>=1.30,<2",
+    "jsonschema>=4.20,<5",
+    "redis>=6,<7",
+]
+
+[tool.uv.workspace]
+members = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[dependency-groups]
+dev = ["pytest>=9.1.1", "pytest-asyncio>=1.4.0"]

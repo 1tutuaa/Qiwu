@@ -1,0 +1,46 @@
+{
+  "version": "v1",
+  "created_at": "2026-11-16T07:21:07.849902+00:00",
+  "label_author": "coding_assistant",
+  "independent_human_review": false,
+  "corpus": "eval/agent-scenarios/v1/products.json",
+  "corpus_sha256": "2f855d9473ee7924fee805c9b7f2e69023a08487859489e90f09a81e3db30176",
+  "cases_sha256": "385dd7cd559680f1abce3ee8a3cfeaedc798b7a059f0bca01330d1afaf80a7f8",
+  "builder_sha256": "4ca6b0ffeec3a45294c655f2915eb05550cc24d630654695cb3c2394fa4fcc9c",
+  "corpus_rows": 7807,
+  "eligible_rows": 7807,
+  "case_count": 80,
+  "families": {
+    "name": 20,
+    "paraphrase": 20,
+    "price_filter": 20,
+    "purpose": 8,
+    "out_of_catalog": 4,
+    "empty_filter": 2,
+    "exact_sku": 6
+  },
+  "splits": {
+    "test": 48,
+    "dev": 20,
+    "control": 12
+  },
+  "protocol": {
+    "k": 5,
+    "candidate_limit": 32,
+    "rrf_k": 60,
+    "weights": [
+      1,
+      1
+    ],
+    "vector_floor": 0.45,
+    "repetitions": 3,
+    "seed": 20261116,
+    "primary_metric": "ndcg_at_5",
+    "secondary": [
+      "recall_at_5",
+      "hit_at_5",
+      "mrr_at_5"
+    ],
+    "tuning_performed": false
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-16",
+  "version": "v1",
+  "real_repeats": 3,
+  "real_trajectories": 72,
+  "feedback": {
+    "baseline": "普通原因反馈，重复检测开启",
+    "harness": "当前生产反馈，重复检测开启"
+  },
+  "loop": {
+    "baseline": "当前生产反馈，重复检测关闭",
+    "harness": "当前生产反馈，重复检测开启"
+  },
+  "scripted_boundary_cases": [
+    "L02",
+    "L03",
+    "L04",
+    "L05"
+  ],
+  "hashes": {
+    "cases.json": "4f2d1812c454b25367171e0e4f63c19f70fbc9bb77619d84ead57cb94d649b8c",
+    "products.json": "4e0b91c589f4491726e731b991d4cf64b33a5a3c9061eb4aa50b551b2bbc68bf"
+  }
+}

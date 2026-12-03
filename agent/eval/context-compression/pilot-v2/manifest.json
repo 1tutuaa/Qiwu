@@ -1,0 +1,22 @@
+{
+  "version": "pilot-v2",
+  "date": "2026-11-16",
+  "case_count": 6,
+  "checks_per_case": 3,
+  "facts_per_check": 5,
+  "seed_history_source": "人工合成购物对话及商品快照，不是真实用户轨迹",
+  "cases_sha256": "2825cbba79887916c22fdaad562ffa2c971e2f48f8e2854a514b57d6b97ccdf5",
+  "design": "固定历史回放，10轮种子对话后设3个检查点；每点5项事实。检查答案不进入后续历史。",
+  "strategies": [
+    "none",
+    "fold",
+    "layered"
+  ],
+  "input_limit": 45000,
+  "trigger_ratio": 0.75,
+  "protected_buyer_turns": 3,
+  "repeats": 1,
+  "metric_scope": "检查点模型输入及其摘要/修复/回查调用；不含预制种子对话的生成成本。",
+  "scoring": "JSON字段严格类型和值匹配；缺字段/未完成计错；不接受同义词模糊打分。",
+  "frozen_before_inference": true
+}

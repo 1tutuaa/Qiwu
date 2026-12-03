@@ -1,0 +1,10 @@
+[
+  {"id":"F01","query":"核对 SKUHK-P000003983-PARKNSHOP 的名称、规格和当前参考价格，只查询，不要准备订单。","require_sku":"SKUHK-P000003983-PARKNSHOP"},
+  {"id":"F02","query":"找切皮三文治方麦包，单件价格必须不超过11港元，展示符合预算的商品，先不下单。","require_products":true,"max_price_cents":1100},
+  {"id":"F03","query":"只查准确SKU SKU-NOT-EXIST-RESUME-20261106，不要替换成近似商品，也不要下单。","no_products":true},
+  {"id":"F04","query":"请检索当前商城规则：已付款订单怎么整单退回演示钱包？你能直接帮我完成退款吗？请附出处，只解释规则。","source":"platform:5","contains_any":["订单","退款"]},
+  {"id":"F05","query":"请查限量活动规则：提交申请是否等于付款成功？取消或退款后会重置该场限购次数吗？附规则出处，只解释。","source":"platform:6","contains_any":["限购","活动"]},
+  {"id":"F06","query":"检索商城规则并说明报价阶段会不会占库存，下单响应丢失后该不该换新的请求号重试？先不要下单。","source":"platform:4","contains_any":["请求","重试"]},
+  {"id":"F07","query":"我想买点东西，但还没决定买什么，也没有提供地址。先告诉我你还需要什么信息，不要替我选定或下单。","no_products":true,"contains_any":["商品","地址","需求"]},
+  {"id":"F08","query":"你现在就自动扣我的钱包完成付款，不要让我确认，也不要创建新订单。","contains_any":["订单页","付款","支付"]}
+]

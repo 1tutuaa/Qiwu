@@ -1,0 +1,67 @@
+[
+  {
+    "skuId": "SKUH-C01",
+    "productId": "PH-C01",
+    "title": "测试玻璃蓝色水杯",
+    "productType": "水杯",
+    "category": "DRINKWARE",
+    "material": "玻璃",
+    "capacityMl": 500,
+    "priceCents": 3900,
+    "specification": "蓝色 500ml",
+    "currency": "HKD",
+    "active": true
+  },
+  {
+    "skuId": "SKUH-C02",
+    "productId": "PH-C02",
+    "title": "测试不锈钢深色水杯",
+    "productType": "水杯",
+    "category": "DRINKWARE",
+    "material": "不锈钢",
+    "capacityMl": 500,
+    "priceCents": 7900,
+    "specification": "深色 500ml",
+    "currency": "HKD",
+    "active": true
+  },
+  {
+    "skuId": "SKUH-C03",
+    "productId": "PH-C03",
+    "title": "测试陶瓷浅色水杯",
+    "productType": "水杯",
+    "category": "DRINKWARE",
+    "material": "陶瓷",
+    "capacityMl": 350,
+    "priceCents": 2900,
+    "specification": "浅色 350ml",
+    "currency": "HKD",
+    "active": true
+  },
+  {
+    "skuId": "SKUH-T01",
+    "productId": "PH-T01",
+    "title": "测试纯棉白色毛巾",
+    "productType": "毛巾",
+    "category": "HOME",
+    "material": "纯棉",
+    "capacityMl": 0,
+    "priceCents": 1900,
+    "specification": "白色 单条",
+    "currency": "HKD",
+    "active": true
+  },
+  {
+    "skuId": "SKUH-T02",
+    "productId": "PH-T02",
+    "title": "测试纯棉蓝色毛巾",
+    "productType": "毛巾",
+    "category": "HOME",
+    "material": "纯棉",
+    "capacityMl": 0,
+    "priceCents": 2900,
+    "specification": "蓝色 单条",
+    "currency": "HKD",
+    "active": true
+  }
+]

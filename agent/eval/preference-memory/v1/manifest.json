@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "date": "2026-11-16",
+  "hit_cases": 16,
+  "guard_cases": 8,
+  "repeats": 3,
+  "cases_sha256": "d1aab192a0bdd042b381c352695342df68cb6fbccf461904cd5d0465bb635692",
+  "products_sha256": "43b60d6dfb961511a3da091769fac0de2be95e081d5844614288d5a872b0c082",
+  "metric": "跨会话偏好命中率=整条轨迹写入正确且检索正确复用的次数/应复用测试次数",
+  "hit_rule": "所有步骤账号清单正确；最终轮至少一次成功搜索，每次已执行搜索包含全部有效软偏好、方向正确、不带失效值且无记忆硬筛选",
+  "guard_rule": "每步清单正确，最终已执行搜索不带无关/删除/其他账号偏好，临时硬要求正确",
+  "state_matching": "范围/维度精确匹配（杯子与水杯同义）；值允许自然语言包裹，但核心词、喜恶方向及维度一致；额外记录算错",
+  "separate_denominators": true,
+  "frozen_before_inference": true,
+  "scope": "真实模型+生产LangGraph/校验/SQLite；固定商品替身；只测记忆传参，不测推荐排序、Java鉴权或交易"
+}

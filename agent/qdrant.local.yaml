@@ -1,0 +1,9 @@
+# 本机独立 Qdrant 服务；从 Agent 项目根目录启动。
+storage:
+  storage_path: ./data/qdrant-server/storage
+  snapshots_path: ./data/qdrant-server/snapshots
+service:
+  host: 127.0.0.1
+  http_port: 6333
+  grpc_port: 6334
+telemetry_disabled: true

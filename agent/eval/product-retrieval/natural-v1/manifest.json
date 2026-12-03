@@ -1,0 +1,44 @@
+{
+  "version": "natural-v1",
+  "created_at": "2026-11-16T08:41:10.803155+00:00",
+  "corpus": "eval/agent-scenarios/v1/products.json",
+  "corpus_sha256": "2f855d9473ee7924fee805c9b7f2e69023a08487859489e90f09a81e3db30176",
+  "cases_sha256": "9199c109a4e53da5acdbf6c49380866e75fa229f70ab6ac208c1d0d632ac690e",
+  "builder_sha256": "b4d5ab2d2dfb5b5310bc06be7134ee56a4a59fd663ce9b6175e701700d7babd6",
+  "author": "coding_assistant",
+  "independent_human_review": false,
+  "scope": "人工构造的商品自然语言检索场景；不是线上用户分布或旧80题的新版成绩",
+  "families": {
+    "named": 10,
+    "paraphrase": 15,
+    "purpose": 15
+  },
+  "splits": {
+    "test": 30,
+    "dev": 10
+  },
+  "dev_test_relevant_styles_overlap": false,
+  "protocol": {
+    "unit": "productId; keep first ranked merchant occurrence, then top 5",
+    "k": 5,
+    "candidate_limit_per_branch_sku": 32,
+    "rrf_k": 60,
+    "vector_score_floor": 0.45,
+    "primary_metric": "ndcg_at_5",
+    "secondary_metrics": [
+      "precision_at_5",
+      "hit_at_5"
+    ],
+    "precision_denominator": 5,
+    "bm25_weight": 1.0,
+    "vector_weight_candidates": [
+      1.0,
+      0.5,
+      0.75,
+      1.5,
+      2.0
+    ],
+    "selection": "dev mean nDCG@5; ties prefer equal weights then closest to 1",
+    "test": "score once after selection is written; keep every query"
+  }
+}

@@ -1,0 +1,2942 @@
+[
+  {
+    "id": "natural-v1:C08",
+    "family": "paraphrase",
+    "query": "洗完头再用的润发乳",
+    "selector": {
+      "types": [
+        "护发素 / 润发乳"
+      ],
+      "title_contains_all": []
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000001527",
+      "P000001531",
+      "P000002838",
+      "P000003041",
+      "P000005114",
+      "P000005196"
+    ],
+    "gold_skus": [
+      "SKUHK-P000001527-DCHFOOD",
+      "SKUHK-P000001527-JASONS",
+      "SKUHK-P000001527-LUNGFUNG",
+      "SKUHK-P000001527-PARKNSHOP",
+      "SKUHK-P000001527-WATSONS",
+      "SKUHK-P000001527-WELLCOME",
+      "SKUHK-P000001531-DCHFOOD",
+      "SKUHK-P000001531-JASONS",
+      "SKUHK-P000001531-LUNGFUNG",
+      "SKUHK-P000001531-MANNINGS",
+      "SKUHK-P000001531-PARKNSHOP",
+      "SKUHK-P000001531-WELLCOME",
+      "SKUHK-P000002838-LUNGFUNG",
+      "SKUHK-P000003041-AEON",
+      "SKUHK-P000003041-JASONS",
+      "SKUHK-P000003041-PARKNSHOP",
+      "SKUHK-P000003041-WELLCOME",
+      "SKUHK-P000005114-JASONS",
+      "SKUHK-P000005114-LUNGFUNG",
+      "SKUHK-P000005114-MANNINGS",
+      "SKUHK-P000005114-PARKNSHOP",
+      "SKUHK-P000005114-WATSONS",
+      "SKUHK-P000005114-WELLCOME",
+      "SKUHK-P000005196-JASONS",
+      "SKUHK-P000005196-LUNGFUNG",
+      "SKUHK-P000005196-MANNINGS",
+      "SKUHK-P000005196-PARKNSHOP",
+      "SKUHK-P000005196-WATSONS",
+      "SKUHK-P000005196-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "C08",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:U10",
+    "family": "purpose",
+    "query": "想让洗完的衣服软一点，找洗涤之后用的护理剂",
+    "selector": {
+      "types": [
+        "柔顺剂"
+      ]
+    },
+    "split": "dev",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000000257",
+      "P000000704",
+      "P000000742",
+      "P000000743",
+      "P000000978",
+      "P000001151",
+      "P000003245",
+      "P000004819",
+      "P000004820",
+      "P000005132",
+      "P000005351",
+      "P000005352",
+      "P000005353",
+      "P000005354",
+      "P000005356",
+      "P000005357",
+      "P000005358"
+    ],
+    "gold_skus": [
+      "SKUHK-P000000257-JASONS",
+      "SKUHK-P000000257-PARKNSHOP",
+      "SKUHK-P000000257-WELLCOME",
+      "SKUHK-P000000704-AEON",
+      "SKUHK-P000000704-JASONS",
+      "SKUHK-P000000704-PARKNSHOP",
+      "SKUHK-P000000704-WELLCOME",
+      "SKUHK-P000000742-JASONS",
+      "SKUHK-P000000742-PARKNSHOP",
+      "SKUHK-P000000742-WELLCOME",
+      "SKUHK-P000000743-PARKNSHOP",
+      "SKUHK-P000000978-JASONS",
+      "SKUHK-P000000978-PARKNSHOP",
+      "SKUHK-P000000978-WELLCOME",
+      "SKUHK-P000001151-PARKNSHOP",
+      "SKUHK-P000003245-AEON",
+      "SKUHK-P000003245-JASONS",
+      "SKUHK-P000003245-PARKNSHOP",
+      "SKUHK-P000003245-WATSONS",
+      "SKUHK-P000003245-WELLCOME",
+      "SKUHK-P000004819-PARKNSHOP",
+      "SKUHK-P000004820-PARKNSHOP",
+      "SKUHK-P000005132-JASONS",
+      "SKUHK-P000005132-WELLCOME",
+      "SKUHK-P000005351-AEON",
+      "SKUHK-P000005351-JASONS",
+      "SKUHK-P000005351-PARKNSHOP",
+      "SKUHK-P000005351-WATSONS",
+      "SKUHK-P000005351-WELLCOME",
+      "SKUHK-P000005352-JASONS",
+      "SKUHK-P000005352-PARKNSHOP",
+      "SKUHK-P000005352-WATSONS",
+      "SKUHK-P000005352-WELLCOME",
+      "SKUHK-P000005353-JASONS",
+      "SKUHK-P000005353-PARKNSHOP",
+      "SKUHK-P000005353-WELLCOME",
+      "SKUHK-P000005354-JASONS",
+      "SKUHK-P000005354-WELLCOME",
+      "SKUHK-P000005356-JASONS",
+      "SKUHK-P000005356-PARKNSHOP",
+      "SKUHK-P000005356-WELLCOME",
+      "SKUHK-P000005357-JASONS",
+      "SKUHK-P000005357-PARKNSHOP",
+      "SKUHK-P000005357-WELLCOME",
+      "SKUHK-P000005358-JASONS",
+      "SKUHK-P000005358-PARKNSHOP",
+      "SKUHK-P000005358-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "U10",
+    "used_for_tuning": true
+  },
+  {
+    "id": "natural-v1:N10",
+    "family": "named",
+    "query": "Burt's Bees 蜜蜡润唇膏 4.25克",
+    "selector": {
+      "brand": "Burt's Bees",
+      "title": "蜜蜡润唇膏 4.25克"
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000003011"
+    ],
+    "gold_skus": [
+      "SKUHK-P000003011-MANNINGS",
+      "SKUHK-P000003011-SASA",
+      "SKUHK-P000003011-WATSONS"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "N10",
+    "used_for_tuning": false
+  },
+  {
+    "id": "exact-v1:M06",
+    "family": "model",
+    "query": "找超霸的AAA电池，包装粒数不限",
+    "selector": {
+      "brand": "超霸",
+      "types": [
+        "AAA 电池"
+      ],
+      "title": null
+    },
+    "gold": [
+      "P000003036",
+      "P000003420",
+      "P000003421"
+    ],
+    "gold_skus": [
+      "SKUHK-P000003036-PARKNSHOP",
+      "SKUHK-P000003036-WELLCOME",
+      "SKUHK-P000003420-PARKNSHOP",
+      "SKUHK-P000003421-PARKNSHOP"
+    ],
+    "distractors": [
+      "P000003033",
+      "P000003418"
+    ],
+    "split": "diagnostic",
+    "category": "ALL",
+    "filters": {},
+    "product_type": "",
+    "source": "exact-v1",
+    "original_id": "M06",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:N05",
+    "family": "named",
+    "query": "安佳 纽西兰奶油 (牛油) - 有盐 227克",
+    "selector": {
+      "brand": "安佳",
+      "title": "纽西兰奶油 (牛油) - 有盐 227克"
+    },
+    "split": "dev",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000000965"
+    ],
+    "gold_skus": [
+      "SKUHK-P000000965-JASONS",
+      "SKUHK-P000000965-PARKNSHOP",
+      "SKUHK-P000000965-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "N05",
+    "used_for_tuning": true
+  },
+  {
+    "id": "natural-v1:N02",
+    "family": "named",
+    "query": "能多益 榛子果仁酱 350克",
+    "selector": {
+      "brand": "能多益",
+      "title": "榛子果仁酱 350克"
+    },
+    "split": "dev",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000002796"
+    ],
+    "gold_skus": [
+      "SKUHK-P000002796-JASONS",
+      "SKUHK-P000002796-PARKNSHOP",
+      "SKUHK-P000002796-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "N02",
+    "used_for_tuning": true
+  },
+  {
+    "id": "natural-v1:C10",
+    "family": "paraphrase",
+    "query": "有没有洗衣服用的凝珠，一颗一颗那种",
+    "selector": {
+      "types": [
+        "洗衣珠 / 洗衣胶囊"
+      ],
+      "title_contains_all": []
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000005323",
+      "P000005324",
+      "P000005325",
+      "P000005326",
+      "P000005327",
+      "P000005328",
+      "P000005329",
+      "P000005330",
+      "P000005331",
+      "P000005332",
+      "P000005333",
+      "P000005334",
+      "P000005335",
+      "P000005337",
+      "P000005338",
+      "P000005339",
+      "P000005340",
+      "P000005341",
+      "P000005342",
+      "P000005343",
+      "P000005344",
+      "P000005345"
+    ],
+    "gold_skus": [
+      "SKUHK-P000005323-JASONS",
+      "SKUHK-P000005323-PARKNSHOP",
+      "SKUHK-P000005323-WELLCOME",
+      "SKUHK-P000005324-JASONS",
+      "SKUHK-P000005324-PARKNSHOP",
+      "SKUHK-P000005324-WELLCOME",
+      "SKUHK-P000005325-PARKNSHOP",
+      "SKUHK-P000005325-WATSONS",
+      "SKUHK-P000005325-WELLCOME",
+      "SKUHK-P000005326-JASONS",
+      "SKUHK-P000005326-PARKNSHOP",
+      "SKUHK-P000005326-WATSONS",
+      "SKUHK-P000005326-WELLCOME",
+      "SKUHK-P000005327-JASONS",
+      "SKUHK-P000005327-WELLCOME",
+      "SKUHK-P000005328-JASONS",
+      "SKUHK-P000005328-WELLCOME",
+      "SKUHK-P000005329-JASONS",
+      "SKUHK-P000005329-WELLCOME",
+      "SKUHK-P000005330-JASONS",
+      "SKUHK-P000005330-WELLCOME",
+      "SKUHK-P000005331-JASONS",
+      "SKUHK-P000005331-WELLCOME",
+      "SKUHK-P000005332-JASONS",
+      "SKUHK-P000005332-PARKNSHOP",
+      "SKUHK-P000005332-WATSONS",
+      "SKUHK-P000005332-WELLCOME",
+      "SKUHK-P000005333-JASONS",
+      "SKUHK-P000005333-PARKNSHOP",
+      "SKUHK-P000005333-WATSONS",
+      "SKUHK-P000005333-WELLCOME",
+      "SKUHK-P000005334-JASONS",
+      "SKUHK-P000005334-LUNGFUNG",
+      "SKUHK-P000005334-WELLCOME",
+      "SKUHK-P000005335-PARKNSHOP",
+      "SKUHK-P000005337-AEON",
+      "SKUHK-P000005337-JASONS",
+      "SKUHK-P000005337-PARKNSHOP",
+      "SKUHK-P000005337-WATSONS",
+      "SKUHK-P000005337-WELLCOME",
+      "SKUHK-P000005338-AEON",
+      "SKUHK-P000005338-JASONS",
+      "SKUHK-P000005338-PARKNSHOP",
+      "SKUHK-P000005338-WATSONS",
+      "SKUHK-P000005338-WELLCOME",
+      "SKUHK-P000005339-AEON",
+      "SKUHK-P000005339-JASONS",
+      "SKUHK-P000005339-PARKNSHOP",
+      "SKUHK-P000005339-WATSONS",
+      "SKUHK-P000005339-WELLCOME",
+      "SKUHK-P000005340-JASONS",
+      "SKUHK-P000005340-PARKNSHOP",
+      "SKUHK-P000005340-WATSONS",
+      "SKUHK-P000005340-WELLCOME",
+      "SKUHK-P000005341-AEON",
+      "SKUHK-P000005341-JASONS",
+      "SKUHK-P000005341-PARKNSHOP",
+      "SKUHK-P000005341-WATSONS",
+      "SKUHK-P000005341-WELLCOME",
+      "SKUHK-P000005342-PARKNSHOP",
+      "SKUHK-P000005343-PARKNSHOP",
+      "SKUHK-P000005344-PARKNSHOP",
+      "SKUHK-P000005345-PARKNSHOP"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "C10",
+    "used_for_tuning": false
+  },
+  {
+    "id": "exact-v1:B02",
+    "family": "brand",
+    "query": "只看大公司牌的牛油，有盐无盐都可以，大小不限",
+    "selector": {
+      "brand": "大公司",
+      "types": [
+        "牛油"
+      ],
+      "title": null
+    },
+    "gold": [
+      "P000000880",
+      "P000004854"
+    ],
+    "gold_skus": [
+      "SKUHK-P000000880-AEON",
+      "SKUHK-P000000880-PARKNSHOP",
+      "SKUHK-P000000880-WELLCOME",
+      "SKUHK-P000004854-AEON",
+      "SKUHK-P000004854-PARKNSHOP",
+      "SKUHK-P000004854-WELLCOME"
+    ],
+    "distractors": [
+      "P000000931",
+      "P000000965",
+      "P000001566",
+      "P000003119",
+      "P000003120",
+      "P000003670",
+      "P000003920"
+    ],
+    "split": "diagnostic",
+    "category": "ALL",
+    "filters": {},
+    "product_type": "",
+    "source": "exact-v1",
+    "original_id": "B02",
+    "used_for_tuning": false
+  },
+  {
+    "id": "exact-v1:B06",
+    "family": "brand",
+    "query": "洗洁精只看超值牌这个品牌，香味和包装不限",
+    "selector": {
+      "brand": "超值牌",
+      "types": [
+        "洗洁精"
+      ],
+      "title": null
+    },
+    "gold": [
+      "P000003620",
+      "P000004615"
+    ],
+    "gold_skus": [
+      "SKUHK-P000003620-PARKNSHOP",
+      "SKUHK-P000004615-PARKNSHOP"
+    ],
+    "distractors": [
+      "P000000068",
+      "P000000831",
+      "P000000897",
+      "P000001199",
+      "P000001247",
+      "P000001915",
+      "P000003096",
+      "P000003097",
+      "P000003098",
+      "P000003099",
+      "P000003109",
+      "P000004494",
+      "P000004508",
+      "P000004511"
+    ],
+    "split": "diagnostic",
+    "category": "ALL",
+    "filters": {},
+    "product_type": "",
+    "source": "exact-v1",
+    "original_id": "B06",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:C01",
+    "family": "paraphrase",
+    "query": "没开封可以常温存放的牛奶或奶类饮品",
+    "selector": {
+      "types": [
+        "UHT常温保鲜牛奶/牛奶饮品"
+      ],
+      "title_contains_all": []
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000000448",
+      "P000000457",
+      "P000000458",
+      "P000000459",
+      "P000000621",
+      "P000000937",
+      "P000000946",
+      "P000000956",
+      "P000001000",
+      "P000001091",
+      "P000001127",
+      "P000001221",
+      "P000001739",
+      "P000001740",
+      "P000001765",
+      "P000001855",
+      "P000002018",
+      "P000002036",
+      "P000002432",
+      "P000002433",
+      "P000002497",
+      "P000002577",
+      "P000002590",
+      "P000002592",
+      "P000002593",
+      "P000002692",
+      "P000002693",
+      "P000002694",
+      "P000003054",
+      "P000003227",
+      "P000003253",
+      "P000003561",
+      "P000003563",
+      "P000003879",
+      "P000003880",
+      "P000003881"
+    ],
+    "gold_skus": [
+      "SKUHK-P000000448-AEON",
+      "SKUHK-P000000448-JASONS",
+      "SKUHK-P000000448-PARKNSHOP",
+      "SKUHK-P000000448-WELLCOME",
+      "SKUHK-P000000457-DCHFOOD",
+      "SKUHK-P000000457-JASONS",
+      "SKUHK-P000000457-PARKNSHOP",
+      "SKUHK-P000000457-WELLCOME",
+      "SKUHK-P000000458-JASONS",
+      "SKUHK-P000000458-PARKNSHOP",
+      "SKUHK-P000000458-WELLCOME",
+      "SKUHK-P000000459-AEON",
+      "SKUHK-P000000459-JASONS",
+      "SKUHK-P000000459-PARKNSHOP",
+      "SKUHK-P000000459-WELLCOME",
+      "SKUHK-P000000621-JASONS",
+      "SKUHK-P000000621-PARKNSHOP",
+      "SKUHK-P000000621-WELLCOME",
+      "SKUHK-P000000937-JASONS",
+      "SKUHK-P000000937-PARKNSHOP",
+      "SKUHK-P000000937-WELLCOME",
+      "SKUHK-P000000946-DCHFOOD",
+      "SKUHK-P000000946-JASONS",
+      "SKUHK-P000000946-PARKNSHOP",
+      "SKUHK-P000000946-WELLCOME",
+      "SKUHK-P000000956-DCHFOOD",
+      "SKUHK-P000000956-JASONS",
+      "SKUHK-P000000956-PARKNSHOP",
+      "SKUHK-P000000956-WELLCOME",
+      "SKUHK-P000001000-AEON",
+      "SKUHK-P000001000-JASONS",
+      "SKUHK-P000001000-PARKNSHOP",
+      "SKUHK-P000001000-WELLCOME",
+      "SKUHK-P000001091-PARKNSHOP",
+      "SKUHK-P000001127-AEON",
+      "SKUHK-P000001127-JASONS",
+      "SKUHK-P000001127-WELLCOME",
+      "SKUHK-P000001221-AEON",
+      "SKUHK-P000001221-JASONS",
+      "SKUHK-P000001221-PARKNSHOP",
+      "SKUHK-P000001221-WELLCOME",
+      "SKUHK-P000001739-JASONS",
+      "SKUHK-P000001739-PARKNSHOP",
+      "SKUHK-P000001739-WELLCOME",
+      "SKUHK-P000001740-PARKNSHOP",
+      "SKUHK-P000001765-DCHFOOD",
+      "SKUHK-P000001765-JASONS",
+      "SKUHK-P000001765-PARKNSHOP",
+      "SKUHK-P000001765-WELLCOME",
+      "SKUHK-P000001855-AEON",
+      "SKUHK-P000001855-JASONS",
+      "SKUHK-P000001855-PARKNSHOP",
+      "SKUHK-P000001855-WELLCOME",
+      "SKUHK-P000002018-AEON",
+      "SKUHK-P000002018-JASONS",
+      "SKUHK-P000002018-PARKNSHOP",
+      "SKUHK-P000002018-WELLCOME",
+      "SKUHK-P000002036-AEON",
+      "SKUHK-P000002036-JASONS",
+      "SKUHK-P000002036-PARKNSHOP",
+      "SKUHK-P000002036-WELLCOME",
+      "SKUHK-P000002432-JASONS",
+      "SKUHK-P000002432-PARKNSHOP",
+      "SKUHK-P000002432-WELLCOME",
+      "SKUHK-P000002433-JASONS",
+      "SKUHK-P000002433-PARKNSHOP",
+      "SKUHK-P000002433-WELLCOME",
+      "SKUHK-P000002497-PARKNSHOP",
+      "SKUHK-P000002577-PARKNSHOP",
+      "SKUHK-P000002590-JASONS",
+      "SKUHK-P000002590-PARKNSHOP",
+      "SKUHK-P000002590-WELLCOME",
+      "SKUHK-P000002592-JASONS",
+      "SKUHK-P000002592-PARKNSHOP",
+      "SKUHK-P000002592-WELLCOME",
+      "SKUHK-P000002593-JASONS",
+      "SKUHK-P000002593-PARKNSHOP",
+      "SKUHK-P000002593-WELLCOME",
+      "SKUHK-P000002692-JASONS",
+      "SKUHK-P000002692-WELLCOME",
+      "SKUHK-P000002693-JASONS",
+      "SKUHK-P000002693-WELLCOME",
+      "SKUHK-P000002694-PARKNSHOP",
+      "SKUHK-P000003054-JASONS",
+      "SKUHK-P000003054-PARKNSHOP",
+      "SKUHK-P000003054-WELLCOME",
+      "SKUHK-P000003227-AEON",
+      "SKUHK-P000003227-JASONS",
+      "SKUHK-P000003227-PARKNSHOP",
+      "SKUHK-P000003227-WELLCOME",
+      "SKUHK-P000003253-AEON",
+      "SKUHK-P000003253-JASONS",
+      "SKUHK-P000003253-PARKNSHOP",
+      "SKUHK-P000003253-WELLCOME",
+      "SKUHK-P000003561-PARKNSHOP",
+      "SKUHK-P000003563-AEON",
+      "SKUHK-P000003563-JASONS",
+      "SKUHK-P000003563-PARKNSHOP",
+      "SKUHK-P000003563-WELLCOME",
+      "SKUHK-P000003879-JASONS",
+      "SKUHK-P000003879-WELLCOME",
+      "SKUHK-P000003880-JASONS",
+      "SKUHK-P000003880-WELLCOME",
+      "SKUHK-P000003881-JASONS",
+      "SKUHK-P000003881-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "C01",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:N09",
+    "family": "named",
+    "query": "地扪 无核提子乾 340克",
+    "selector": {
+      "brand": "地扪",
+      "title": "无核提子乾 340克"
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000003105"
+    ],
+    "gold_skus": [
+      "SKUHK-P000003105-JASONS",
+      "SKUHK-P000003105-PARKNSHOP",
+      "SKUHK-P000003105-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "N09",
+    "used_for_tuning": false
+  },
+  {
+    "id": "exact-v1:B08",
+    "family": "brand",
+    "query": "洗洁精只看滴洁这个品牌，香味和包装不限",
+    "selector": {
+      "brand": "滴洁",
+      "types": [
+        "洗洁精"
+      ],
+      "title": null
+    },
+    "gold": [
+      "P000001915",
+      "P000003097"
+    ],
+    "gold_skus": [
+      "SKUHK-P000001915-JASONS",
+      "SKUHK-P000001915-PARKNSHOP",
+      "SKUHK-P000001915-WELLCOME",
+      "SKUHK-P000003097-JASONS",
+      "SKUHK-P000003097-PARKNSHOP",
+      "SKUHK-P000003097-WELLCOME"
+    ],
+    "distractors": [
+      "P000000068",
+      "P000000831",
+      "P000000897",
+      "P000001199",
+      "P000001247",
+      "P000003096",
+      "P000003098",
+      "P000003099",
+      "P000003109",
+      "P000003620",
+      "P000004494",
+      "P000004508",
+      "P000004511",
+      "P000004615"
+    ],
+    "split": "diagnostic",
+    "category": "ALL",
+    "filters": {},
+    "product_type": "",
+    "source": "exact-v1",
+    "original_id": "B08",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:U15",
+    "family": "purpose",
+    "query": "饭后擦嘴，想买放桌上抽取的纸巾",
+    "selector": {
+      "types": [
+        "盒装面纸",
+        "软抽面纸"
+      ]
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000000007",
+      "P000000920",
+      "P000000954",
+      "P000001355",
+      "P000001697",
+      "P000002300",
+      "P000002301",
+      "P000002302",
+      "P000002319",
+      "P000003295",
+      "P000003612",
+      "P000003669",
+      "P000003858",
+      "P000004068"
+    ],
+    "gold_skus": [
+      "SKUHK-P000000007-AEON",
+      "SKUHK-P000000007-PARKNSHOP",
+      "SKUHK-P000000920-AEON",
+      "SKUHK-P000000920-JASONS",
+      "SKUHK-P000000920-PARKNSHOP",
+      "SKUHK-P000000920-WATSONS",
+      "SKUHK-P000000920-WELLCOME",
+      "SKUHK-P000000954-JASONS",
+      "SKUHK-P000000954-PARKNSHOP",
+      "SKUHK-P000000954-WATSONS",
+      "SKUHK-P000000954-WELLCOME",
+      "SKUHK-P000001355-AEON",
+      "SKUHK-P000001697-PARKNSHOP",
+      "SKUHK-P000001697-WATSONS",
+      "SKUHK-P000002300-JASONS",
+      "SKUHK-P000002300-PARKNSHOP",
+      "SKUHK-P000002300-WELLCOME",
+      "SKUHK-P000002301-AEON",
+      "SKUHK-P000002301-JASONS",
+      "SKUHK-P000002301-PARKNSHOP",
+      "SKUHK-P000002301-WELLCOME",
+      "SKUHK-P000002302-AEON",
+      "SKUHK-P000002319-PARKNSHOP",
+      "SKUHK-P000003295-AEON",
+      "SKUHK-P000003295-JASONS",
+      "SKUHK-P000003295-PARKNSHOP",
+      "SKUHK-P000003295-WATSONS",
+      "SKUHK-P000003295-WELLCOME",
+      "SKUHK-P000003612-PARKNSHOP",
+      "SKUHK-P000003669-AEON",
+      "SKUHK-P000003858-JASONS",
+      "SKUHK-P000003858-WELLCOME",
+      "SKUHK-P000004068-JASONS",
+      "SKUHK-P000004068-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "U15",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:C02",
+    "family": "paraphrase",
+    "query": "想找冲着喝、不额外加蔗糖的豆浆粉",
+    "selector": {
+      "types": [
+        "即冲豆浆"
+      ],
+      "title_contains_all": [
+        "无蔗糖添加"
+      ]
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000002371"
+    ],
+    "gold_skus": [
+      "SKUHK-P000002371-DCHFOOD",
+      "SKUHK-P000002371-JASONS",
+      "SKUHK-P000002371-PARKNSHOP",
+      "SKUHK-P000002371-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "C02",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:U07",
+    "family": "purpose",
+    "query": "灶台上油腻腻的，想买厨房专用清洁剂",
+    "selector": {
+      "types": [
+        "厨房清洁剂"
+      ]
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000003243",
+      "P000003244"
+    ],
+    "gold_skus": [
+      "SKUHK-P000003243-JASONS",
+      "SKUHK-P000003243-PARKNSHOP",
+      "SKUHK-P000003243-WELLCOME",
+      "SKUHK-P000003244-JASONS",
+      "SKUHK-P000003244-PARKNSHOP",
+      "SKUHK-P000003244-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "U07",
+    "used_for_tuning": false
+  },
+  {
+    "id": "exact-v1:M04",
+    "family": "model",
+    "query": "找劲量的AAA电池，包装粒数不限",
+    "selector": {
+      "brand": "劲量",
+      "types": [
+        "AAA 电池"
+      ],
+      "title": null
+    },
+    "gold": [
+      "P000003034"
+    ],
+    "gold_skus": [
+      "SKUHK-P000003034-JASONS",
+      "SKUHK-P000003034-PARKNSHOP",
+      "SKUHK-P000003034-WELLCOME"
+    ],
+    "distractors": [
+      "P000003031",
+      "P000003416"
+    ],
+    "split": "diagnostic",
+    "category": "ALL",
+    "filters": {},
+    "product_type": "",
+    "source": "exact-v1",
+    "original_id": "M04",
+    "used_for_tuning": false
+  },
+  {
+    "id": "exact-v1:S08",
+    "family": "spec",
+    "query": "丹麦蓝罐牛油曲奇，908克装",
+    "selector": {
+      "brand": "丹麦蓝罐",
+      "types": [
+        "曲奇"
+      ],
+      "title": "牛油曲奇 908克"
+    },
+    "gold": [
+      "P000000990"
+    ],
+    "gold_skus": [
+      "SKUHK-P000000990-AEON",
+      "SKUHK-P000000990-LUNGFUNG",
+      "SKUHK-P000000990-PARKNSHOP",
+      "SKUHK-P000000990-WELLCOME"
+    ],
+    "distractors": [
+      "P000000967",
+      "P000001020",
+      "P000001867",
+      "P000001868"
+    ],
+    "split": "diagnostic",
+    "category": "ALL",
+    "filters": {},
+    "product_type": "",
+    "source": "exact-v1",
+    "original_id": "S08",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:U06",
+    "family": "purpose",
+    "query": "想把窗户玻璃擦干净，找专门的清洁液",
+    "selector": {
+      "types": [
+        "玻璃清洁剂"
+      ]
+    },
+    "split": "dev",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000001470",
+      "P000001471",
+      "P000002424",
+      "P000004517"
+    ],
+    "gold_skus": [
+      "SKUHK-P000001470-JASONS",
+      "SKUHK-P000001470-PARKNSHOP",
+      "SKUHK-P000001470-WATSONS",
+      "SKUHK-P000001470-WELLCOME",
+      "SKUHK-P000001471-LUNGFUNG",
+      "SKUHK-P000001471-PARKNSHOP",
+      "SKUHK-P000001471-WATSONS",
+      "SKUHK-P000001471-WELLCOME",
+      "SKUHK-P000002424-PARKNSHOP",
+      "SKUHK-P000002424-WELLCOME",
+      "SKUHK-P000004517-JASONS",
+      "SKUHK-P000004517-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "U06",
+    "used_for_tuning": true
+  },
+  {
+    "id": "natural-v1:C15",
+    "family": "paraphrase",
+    "query": "有没有给猫上厕所用的猫砂",
+    "selector": {
+      "types": [
+        "猫沙"
+      ],
+      "title_contains_all": []
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000002889",
+      "P000004822",
+      "P000004823"
+    ],
+    "gold_skus": [
+      "SKUHK-P000002889-DCHFOOD",
+      "SKUHK-P000002889-JASONS",
+      "SKUHK-P000002889-PARKNSHOP",
+      "SKUHK-P000002889-WELLCOME",
+      "SKUHK-P000004822-PARKNSHOP",
+      "SKUHK-P000004823-PARKNSHOP"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "C15",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:U04",
+    "family": "purpose",
+    "query": "烤箱烤东西，想买能包住食物的铝箔",
+    "selector": {
+      "types": [
+        "\"锡纸\" (铝箔)"
+      ]
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000000974",
+      "P000001381",
+      "P000004467"
+    ],
+    "gold_skus": [
+      "SKUHK-P000000974-JASONS",
+      "SKUHK-P000000974-PARKNSHOP",
+      "SKUHK-P000000974-WELLCOME",
+      "SKUHK-P000001381-JASONS",
+      "SKUHK-P000001381-PARKNSHOP",
+      "SKUHK-P000001381-WELLCOME",
+      "SKUHK-P000004467-JASONS",
+      "SKUHK-P000004467-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "U04",
+    "used_for_tuning": false
+  },
+  {
+    "id": "exact-v1:S01",
+    "family": "spec",
+    "query": "维记鲜牛奶，236毫升装",
+    "selector": {
+      "brand": "维记",
+      "types": [
+        "低温冷藏鲜奶/牛奶饮品"
+      ],
+      "title": "鲜牛奶 236毫升"
+    },
+    "gold": [
+      "P000000124"
+    ],
+    "gold_skus": [
+      "SKUHK-P000000124-AEON",
+      "SKUHK-P000000124-JASONS",
+      "SKUHK-P000000124-PARKNSHOP",
+      "SKUHK-P000000124-WELLCOME"
+    ],
+    "distractors": [
+      "P000000121",
+      "P000000122",
+      "P000000123",
+      "P000000891",
+      "P000000895",
+      "P000001615",
+      "P000001616",
+      "P000002528",
+      "P000002531",
+      "P000005253",
+      "P000005254"
+    ],
+    "split": "diagnostic",
+    "category": "ALL",
+    "filters": {},
+    "product_type": "",
+    "source": "exact-v1",
+    "original_id": "S01",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:C09",
+    "family": "paraphrase",
+    "query": "用于脸部日常清洁的洗面奶",
+    "selector": {
+      "types": [
+        "洗面膏 / 潔面乳 / 潔面啫喱"
+      ],
+      "title_contains_all": []
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000002277",
+      "P000003203",
+      "P000003204",
+      "P000003205",
+      "P000003206",
+      "P000005117",
+      "P000005118",
+      "P000005119",
+      "P000005120"
+    ],
+    "gold_skus": [
+      "SKUHK-P000002277-JASONS",
+      "SKUHK-P000002277-LUNGFUNG",
+      "SKUHK-P000002277-MANNINGS",
+      "SKUHK-P000002277-PARKNSHOP",
+      "SKUHK-P000002277-WATSONS",
+      "SKUHK-P000002277-WELLCOME",
+      "SKUHK-P000003203-LUNGFUNG",
+      "SKUHK-P000003203-MANNINGS",
+      "SKUHK-P000003203-PARKNSHOP",
+      "SKUHK-P000003203-WATSONS",
+      "SKUHK-P000003204-MANNINGS",
+      "SKUHK-P000003204-PARKNSHOP",
+      "SKUHK-P000003204-SASA",
+      "SKUHK-P000003204-WATSONS",
+      "SKUHK-P000003205-LUNGFUNG",
+      "SKUHK-P000003205-PARKNSHOP",
+      "SKUHK-P000003205-WELLCOME",
+      "SKUHK-P000003206-PARKNSHOP",
+      "SKUHK-P000005117-MANNINGS",
+      "SKUHK-P000005117-SASA",
+      "SKUHK-P000005117-WATSONS",
+      "SKUHK-P000005118-LUNGFUNG",
+      "SKUHK-P000005118-MANNINGS",
+      "SKUHK-P000005118-PARKNSHOP",
+      "SKUHK-P000005118-SASA",
+      "SKUHK-P000005118-WATSONS",
+      "SKUHK-P000005119-LUNGFUNG",
+      "SKUHK-P000005119-SASA",
+      "SKUHK-P000005119-WATSONS",
+      "SKUHK-P000005120-MANNINGS",
+      "SKUHK-P000005120-WATSONS"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "C09",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:N08",
+    "family": "named",
+    "query": "阿波罗 绿豆霸 (绿豆冰冻甜点) 4支装 (80毫升 x 4支) 320毫升",
+    "selector": {
+      "brand": "阿波罗",
+      "title": "绿豆霸 (绿豆冰冻甜点) 4支装 (80毫升 x 4支) 320毫升"
+    },
+    "split": "dev",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000003123"
+    ],
+    "gold_skus": [
+      "SKUHK-P000003123-JASONS",
+      "SKUHK-P000003123-PARKNSHOP",
+      "SKUHK-P000003123-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "N08",
+    "used_for_tuning": true
+  },
+  {
+    "id": "natural-v1:N06",
+    "family": "named",
+    "query": "心相印 茶语系列 (120抽 x 2层, HKH120) 盒装面纸 5盒装",
+    "selector": {
+      "brand": "心相印",
+      "title": "茶语系列 (120抽 x 2层, HKH120) 盒装面纸 5盒装"
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000002319"
+    ],
+    "gold_skus": [
+      "SKUHK-P000002319-PARKNSHOP"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "N06",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:N07",
+    "family": "named",
+    "query": "斧头牌 洗洁精 (维他命E柠檬护肤) 1300克",
+    "selector": {
+      "brand": "斧头牌",
+      "title": "洗洁精 (维他命E柠檬护肤) 1300克"
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000000068"
+    ],
+    "gold_skus": [
+      "SKUHK-P000000068-JASONS",
+      "SKUHK-P000000068-PARKNSHOP",
+      "SKUHK-P000000068-WATSONS",
+      "SKUHK-P000000068-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "N07",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:U05",
+    "family": "purpose",
+    "query": "打扫卫生时想戴清洁手套，隔开洗洁精和脏水",
+    "selector": {
+      "types": [
+        "手套"
+      ]
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000001588",
+      "P000002095",
+      "P000002096",
+      "P000002097",
+      "P000002098"
+    ],
+    "gold_skus": [
+      "SKUHK-P000001588-JASONS",
+      "SKUHK-P000001588-PARKNSHOP",
+      "SKUHK-P000001588-WELLCOME",
+      "SKUHK-P000002095-JASONS",
+      "SKUHK-P000002095-PARKNSHOP",
+      "SKUHK-P000002095-WELLCOME",
+      "SKUHK-P000002096-JASONS",
+      "SKUHK-P000002096-PARKNSHOP",
+      "SKUHK-P000002096-WELLCOME",
+      "SKUHK-P000002097-JASONS",
+      "SKUHK-P000002097-PARKNSHOP",
+      "SKUHK-P000002097-WELLCOME",
+      "SKUHK-P000002098-JASONS",
+      "SKUHK-P000002098-PARKNSHOP",
+      "SKUHK-P000002098-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "U05",
+    "used_for_tuning": false
+  },
+  {
+    "id": "exact-v1:B04",
+    "family": "brand",
+    "query": "只看总统牌牌的牛油，有盐无盐都可以，大小不限",
+    "selector": {
+      "brand": "总统牌",
+      "types": [
+        "牛油"
+      ],
+      "title": null
+    },
+    "gold": [
+      "P000001566",
+      "P000003120"
+    ],
+    "gold_skus": [
+      "SKUHK-P000001566-AEON",
+      "SKUHK-P000001566-JASONS",
+      "SKUHK-P000001566-PARKNSHOP",
+      "SKUHK-P000001566-WELLCOME",
+      "SKUHK-P000003120-AEON",
+      "SKUHK-P000003120-JASONS",
+      "SKUHK-P000003120-PARKNSHOP",
+      "SKUHK-P000003120-WELLCOME"
+    ],
+    "distractors": [
+      "P000000880",
+      "P000000931",
+      "P000000965",
+      "P000003119",
+      "P000003670",
+      "P000003920",
+      "P000004854"
+    ],
+    "split": "diagnostic",
+    "category": "ALL",
+    "filters": {},
+    "product_type": "",
+    "source": "exact-v1",
+    "original_id": "B04",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:N04",
+    "family": "named",
+    "query": "金霸王 碱性电池 (长效电力保证) AA (8+2) 10粒装",
+    "selector": {
+      "brand": "金霸王",
+      "title": "碱性电池 (长效电力保证) AA (8+2) 10粒装"
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000003032"
+    ],
+    "gold_skus": [
+      "SKUHK-P000003032-DCHFOOD",
+      "SKUHK-P000003032-JASONS",
+      "SKUHK-P000003032-PARKNSHOP",
+      "SKUHK-P000003032-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "N04",
+    "used_for_tuning": false
+  },
+  {
+    "id": "exact-v1:B03",
+    "family": "brand",
+    "query": "只看银宝牌的牛油，有盐无盐都可以，大小不限",
+    "selector": {
+      "brand": "银宝",
+      "types": [
+        "牛油"
+      ],
+      "title": null
+    },
+    "gold": [
+      "P000000931"
+    ],
+    "gold_skus": [
+      "SKUHK-P000000931-JASONS",
+      "SKUHK-P000000931-PARKNSHOP",
+      "SKUHK-P000000931-WELLCOME"
+    ],
+    "distractors": [
+      "P000000880",
+      "P000000965",
+      "P000001566",
+      "P000003119",
+      "P000003120",
+      "P000003670",
+      "P000003920",
+      "P000004854"
+    ],
+    "split": "diagnostic",
+    "category": "ALL",
+    "filters": {},
+    "product_type": "",
+    "source": "exact-v1",
+    "original_id": "B03",
+    "used_for_tuning": false
+  },
+  {
+    "id": "exact-v1:M03",
+    "family": "model",
+    "query": "找劲量的AA电池，包装粒数不限",
+    "selector": {
+      "brand": "劲量",
+      "types": [
+        "AA 电池"
+      ],
+      "title": null
+    },
+    "gold": [
+      "P000003031",
+      "P000003416"
+    ],
+    "gold_skus": [
+      "SKUHK-P000003031-JASONS",
+      "SKUHK-P000003031-PARKNSHOP",
+      "SKUHK-P000003031-WELLCOME",
+      "SKUHK-P000003416-PARKNSHOP",
+      "SKUHK-P000003416-WELLCOME"
+    ],
+    "distractors": [
+      "P000003034"
+    ],
+    "split": "diagnostic",
+    "category": "ALL",
+    "filters": {},
+    "product_type": "",
+    "source": "exact-v1",
+    "original_id": "M03",
+    "used_for_tuning": false
+  },
+  {
+    "id": "exact-v1:S03",
+    "family": "spec",
+    "query": "百福高钙低糖鲜豆浆，236毫升装",
+    "selector": {
+      "brand": "百福",
+      "types": [
+        "冷藏鲜豆浆"
+      ],
+      "title": "鲜豆浆 - 高钙低糖 236毫升"
+    },
+    "gold": [
+      "P000000923"
+    ],
+    "gold_skus": [
+      "SKUHK-P000000923-AEON",
+      "SKUHK-P000000923-JASONS",
+      "SKUHK-P000000923-PARKNSHOP",
+      "SKUHK-P000000923-WELLCOME"
+    ],
+    "distractors": [
+      "P000000108",
+      "P000000686",
+      "P000000922"
+    ],
+    "split": "diagnostic",
+    "category": "ALL",
+    "filters": {},
+    "product_type": "",
+    "source": "exact-v1",
+    "original_id": "S03",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:U14",
+    "family": "purpose",
+    "query": "外出时没水洗手，想带一瓶酒精免洗清洁液",
+    "selector": {
+      "types": [
+        "酒精搓手液"
+      ]
+    },
+    "split": "dev",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000002485",
+      "P000003545"
+    ],
+    "gold_skus": [
+      "SKUHK-P000002485-AEON",
+      "SKUHK-P000002485-JASONS",
+      "SKUHK-P000002485-MANNINGS",
+      "SKUHK-P000002485-PARKNSHOP",
+      "SKUHK-P000002485-WATSONS",
+      "SKUHK-P000002485-WELLCOME",
+      "SKUHK-P000003545-AEON",
+      "SKUHK-P000003545-JASONS",
+      "SKUHK-P000003545-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "U14",
+    "used_for_tuning": true
+  },
+  {
+    "id": "natural-v1:C05",
+    "family": "paraphrase",
+    "query": "吐司上抹的水果甜酱",
+    "selector": {
+      "types": [
+        "果酱"
+      ],
+      "title_contains_all": []
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000001301",
+      "P000001302",
+      "P000001399",
+      "P000002394",
+      "P000002397",
+      "P000003993",
+      "P000003994",
+      "P000004978",
+      "P000005435",
+      "P000005436",
+      "P000005437",
+      "P000005438",
+      "P000005439",
+      "P000005440",
+      "P000005441",
+      "P000005442",
+      "P000005443",
+      "P000005444"
+    ],
+    "gold_skus": [
+      "SKUHK-P000001301-AEON",
+      "SKUHK-P000001301-JASONS",
+      "SKUHK-P000001301-PARKNSHOP",
+      "SKUHK-P000001301-WELLCOME",
+      "SKUHK-P000001302-AEON",
+      "SKUHK-P000001302-JASONS",
+      "SKUHK-P000001302-PARKNSHOP",
+      "SKUHK-P000001302-WELLCOME",
+      "SKUHK-P000001399-JASONS",
+      "SKUHK-P000001399-PARKNSHOP",
+      "SKUHK-P000001399-WELLCOME",
+      "SKUHK-P000002394-AEON",
+      "SKUHK-P000002394-DCHFOOD",
+      "SKUHK-P000002394-JASONS",
+      "SKUHK-P000002394-PARKNSHOP",
+      "SKUHK-P000002394-WELLCOME",
+      "SKUHK-P000002397-JASONS",
+      "SKUHK-P000002397-PARKNSHOP",
+      "SKUHK-P000002397-WELLCOME",
+      "SKUHK-P000003993-PARKNSHOP",
+      "SKUHK-P000003994-PARKNSHOP",
+      "SKUHK-P000004978-PARKNSHOP",
+      "SKUHK-P000004978-WELLCOME",
+      "SKUHK-P000005435-JASONS",
+      "SKUHK-P000005435-PARKNSHOP",
+      "SKUHK-P000005435-WELLCOME",
+      "SKUHK-P000005436-JASONS",
+      "SKUHK-P000005436-PARKNSHOP",
+      "SKUHK-P000005436-WELLCOME",
+      "SKUHK-P000005437-JASONS",
+      "SKUHK-P000005437-PARKNSHOP",
+      "SKUHK-P000005437-WELLCOME",
+      "SKUHK-P000005438-AEON",
+      "SKUHK-P000005438-JASONS",
+      "SKUHK-P000005438-PARKNSHOP",
+      "SKUHK-P000005438-WELLCOME",
+      "SKUHK-P000005439-JASONS",
+      "SKUHK-P000005439-PARKNSHOP",
+      "SKUHK-P000005439-WELLCOME",
+      "SKUHK-P000005440-AEON",
+      "SKUHK-P000005440-DCHFOOD",
+      "SKUHK-P000005440-JASONS",
+      "SKUHK-P000005440-PARKNSHOP",
+      "SKUHK-P000005440-WELLCOME",
+      "SKUHK-P000005441-JASONS",
+      "SKUHK-P000005441-PARKNSHOP",
+      "SKUHK-P000005441-WELLCOME",
+      "SKUHK-P000005442-JASONS",
+      "SKUHK-P000005442-WELLCOME",
+      "SKUHK-P000005443-JASONS",
+      "SKUHK-P000005443-WELLCOME",
+      "SKUHK-P000005444-JASONS",
+      "SKUHK-P000005444-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "C05",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:N03",
+    "family": "named",
+    "query": "雄鸡标 矿泉水浸吞拿鱼块 150克",
+    "selector": {
+      "brand": "雄鸡标",
+      "title": "矿泉水浸吞拿鱼块 150克"
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000001933"
+    ],
+    "gold_skus": [
+      "SKUHK-P000001933-PARKNSHOP"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "N03",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:C07",
+    "family": "paraphrase",
+    "query": "我需要清理牙缝的那种细线",
+    "selector": {
+      "types": [
+        "牙线"
+      ],
+      "title_contains_all": []
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000001656",
+      "P000002686",
+      "P000003179",
+      "P000005149",
+      "P000005150",
+      "P000005151",
+      "P000005152"
+    ],
+    "gold_skus": [
+      "SKUHK-P000001656-PARKNSHOP",
+      "SKUHK-P000001656-WELLCOME",
+      "SKUHK-P000002686-JASONS",
+      "SKUHK-P000002686-PARKNSHOP",
+      "SKUHK-P000002686-WATSONS",
+      "SKUHK-P000002686-WELLCOME",
+      "SKUHK-P000003179-PARKNSHOP",
+      "SKUHK-P000005149-MANNINGS",
+      "SKUHK-P000005150-WATSONS",
+      "SKUHK-P000005151-WATSONS",
+      "SKUHK-P000005152-MANNINGS"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "C07",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:U13",
+    "family": "purpose",
+    "query": "想买涂身体皮肤的保湿乳，洗澡后用的",
+    "selector": {
+      "types": [
+        "身体润肤露/润肤乳霜"
+      ]
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000000947",
+      "P000001653",
+      "P000001654",
+      "P000002872",
+      "P000002874",
+      "P000002893",
+      "P000002908",
+      "P000002909",
+      "P000002911",
+      "P000003362",
+      "P000003632",
+      "P000003633",
+      "P000005115",
+      "P000005116"
+    ],
+    "gold_skus": [
+      "SKUHK-P000000947-JASONS",
+      "SKUHK-P000000947-LUNGFUNG",
+      "SKUHK-P000000947-MANNINGS",
+      "SKUHK-P000000947-PARKNSHOP",
+      "SKUHK-P000000947-SASA",
+      "SKUHK-P000000947-WATSONS",
+      "SKUHK-P000000947-WELLCOME",
+      "SKUHK-P000001653-JASONS",
+      "SKUHK-P000001653-MANNINGS",
+      "SKUHK-P000001653-PARKNSHOP",
+      "SKUHK-P000001653-SASA",
+      "SKUHK-P000001653-WATSONS",
+      "SKUHK-P000001653-WELLCOME",
+      "SKUHK-P000001654-PARKNSHOP",
+      "SKUHK-P000001654-WATSONS",
+      "SKUHK-P000002872-AEON",
+      "SKUHK-P000002872-LUNGFUNG",
+      "SKUHK-P000002872-PARKNSHOP",
+      "SKUHK-P000002872-SASA",
+      "SKUHK-P000002872-WATSONS",
+      "SKUHK-P000002874-LUNGFUNG",
+      "SKUHK-P000002874-MANNINGS",
+      "SKUHK-P000002874-PARKNSHOP",
+      "SKUHK-P000002874-WATSONS",
+      "SKUHK-P000002893-AEON",
+      "SKUHK-P000002893-LUNGFUNG",
+      "SKUHK-P000002893-PARKNSHOP",
+      "SKUHK-P000002908-DCHFOOD",
+      "SKUHK-P000002908-PARKNSHOP",
+      "SKUHK-P000002908-WATSONS",
+      "SKUHK-P000002909-AEON",
+      "SKUHK-P000002909-JASONS",
+      "SKUHK-P000002909-LUNGFUNG",
+      "SKUHK-P000002909-MANNINGS",
+      "SKUHK-P000002909-PARKNSHOP",
+      "SKUHK-P000002909-SASA",
+      "SKUHK-P000002909-WATSONS",
+      "SKUHK-P000002909-WELLCOME",
+      "SKUHK-P000002911-MANNINGS",
+      "SKUHK-P000002911-PARKNSHOP",
+      "SKUHK-P000002911-WATSONS",
+      "SKUHK-P000003362-JASONS",
+      "SKUHK-P000003362-LUNGFUNG",
+      "SKUHK-P000003362-SASA",
+      "SKUHK-P000003362-WATSONS",
+      "SKUHK-P000003362-WELLCOME",
+      "SKUHK-P000003632-LUNGFUNG",
+      "SKUHK-P000003632-MANNINGS",
+      "SKUHK-P000003632-PARKNSHOP",
+      "SKUHK-P000003632-WATSONS",
+      "SKUHK-P000003633-MANNINGS",
+      "SKUHK-P000003633-PARKNSHOP",
+      "SKUHK-P000003633-WATSONS",
+      "SKUHK-P000005115-JASONS",
+      "SKUHK-P000005115-PARKNSHOP",
+      "SKUHK-P000005115-SASA",
+      "SKUHK-P000005115-WATSONS",
+      "SKUHK-P000005115-WELLCOME",
+      "SKUHK-P000005116-JASONS",
+      "SKUHK-P000005116-LUNGFUNG",
+      "SKUHK-P000005116-PARKNSHOP",
+      "SKUHK-P000005116-SASA",
+      "SKUHK-P000005116-WATSONS",
+      "SKUHK-P000005116-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "U13",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:C13",
+    "family": "paraphrase",
+    "query": "想买给猫吃的罐头或者袋装湿粮",
+    "selector": {
+      "types": [
+        "罐装猫粮 / 湿猫粮"
+      ],
+      "title_contains_all": []
+    },
+    "split": "dev",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000002361",
+      "P000003131",
+      "P000003193",
+      "P000003553",
+      "P000003554",
+      "P000003555",
+      "P000003556"
+    ],
+    "gold_skus": [
+      "SKUHK-P000002361-AEON",
+      "SKUHK-P000002361-JASONS",
+      "SKUHK-P000002361-PARKNSHOP",
+      "SKUHK-P000002361-WATSONS",
+      "SKUHK-P000002361-WELLCOME",
+      "SKUHK-P000003131-AEON",
+      "SKUHK-P000003131-JASONS",
+      "SKUHK-P000003131-PARKNSHOP",
+      "SKUHK-P000003131-WATSONS",
+      "SKUHK-P000003131-WELLCOME",
+      "SKUHK-P000003193-AEON",
+      "SKUHK-P000003193-JASONS",
+      "SKUHK-P000003193-PARKNSHOP",
+      "SKUHK-P000003193-WELLCOME",
+      "SKUHK-P000003553-AEON",
+      "SKUHK-P000003553-JASONS",
+      "SKUHK-P000003553-PARKNSHOP",
+      "SKUHK-P000003553-WELLCOME",
+      "SKUHK-P000003554-PARKNSHOP",
+      "SKUHK-P000003554-WELLCOME",
+      "SKUHK-P000003555-JASONS",
+      "SKUHK-P000003555-PARKNSHOP",
+      "SKUHK-P000003555-WELLCOME",
+      "SKUHK-P000003556-PARKNSHOP"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "C13",
+    "used_for_tuning": true
+  },
+  {
+    "id": "natural-v1:U11",
+    "family": "purpose",
+    "query": "衣服局部有顽固污渍，想买专门去渍的用品",
+    "selector": {
+      "types": [
+        "去渍剂"
+      ]
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000000113",
+      "P000005346",
+      "P000005347",
+      "P000005348",
+      "P000005349"
+    ],
+    "gold_skus": [
+      "SKUHK-P000000113-JASONS",
+      "SKUHK-P000000113-PARKNSHOP",
+      "SKUHK-P000000113-WELLCOME",
+      "SKUHK-P000005346-JASONS",
+      "SKUHK-P000005346-PARKNSHOP",
+      "SKUHK-P000005346-WELLCOME",
+      "SKUHK-P000005347-JASONS",
+      "SKUHK-P000005347-PARKNSHOP",
+      "SKUHK-P000005347-WELLCOME",
+      "SKUHK-P000005348-JASONS",
+      "SKUHK-P000005348-WELLCOME",
+      "SKUHK-P000005349-JASONS",
+      "SKUHK-P000005349-PARKNSHOP",
+      "SKUHK-P000005349-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "U11",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:U03",
+    "family": "purpose",
+    "query": "想给剩饭碗口盖一层透明薄膜，放冰箱时用",
+    "selector": {
+      "types": [
+        "保鲜纸"
+      ]
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000000915",
+      "P000001153",
+      "P000001154",
+      "P000001639",
+      "P000003280",
+      "P000004165",
+      "P000004166",
+      "P000004167",
+      "P000004466",
+      "P000004496"
+    ],
+    "gold_skus": [
+      "SKUHK-P000000915-JASONS",
+      "SKUHK-P000000915-PARKNSHOP",
+      "SKUHK-P000000915-WELLCOME",
+      "SKUHK-P000001153-JASONS",
+      "SKUHK-P000001153-PARKNSHOP",
+      "SKUHK-P000001153-WATSONS",
+      "SKUHK-P000001153-WELLCOME",
+      "SKUHK-P000001154-AEON",
+      "SKUHK-P000001154-WATSONS",
+      "SKUHK-P000001639-JASONS",
+      "SKUHK-P000001639-LUNGFUNG",
+      "SKUHK-P000001639-PARKNSHOP",
+      "SKUHK-P000001639-WATSONS",
+      "SKUHK-P000001639-WELLCOME",
+      "SKUHK-P000003280-PARKNSHOP",
+      "SKUHK-P000004165-PARKNSHOP",
+      "SKUHK-P000004166-PARKNSHOP",
+      "SKUHK-P000004167-PARKNSHOP",
+      "SKUHK-P000004466-JASONS",
+      "SKUHK-P000004466-WELLCOME",
+      "SKUHK-P000004496-JASONS",
+      "SKUHK-P000004496-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "U03",
+    "used_for_tuning": false
+  },
+  {
+    "id": "exact-v1:M08",
+    "family": "model",
+    "query": "我要适齿美声波震动牙刷，刷头型号M",
+    "selector": {
+      "brand": "适齿美",
+      "types": [
+        "电动牙刷 (乾电池式)"
+      ],
+      "title": "声波震动牙刷 - 标准刷头 (M) 1支"
+    },
+    "gold": [
+      "P000002822"
+    ],
+    "gold_skus": [
+      "SKUHK-P000002822-JASONS",
+      "SKUHK-P000002822-MANNINGS",
+      "SKUHK-P000002822-WELLCOME"
+    ],
+    "distractors": [
+      "P000002823"
+    ],
+    "split": "diagnostic",
+    "category": "ALL",
+    "filters": {},
+    "product_type": "",
+    "source": "exact-v1",
+    "original_id": "M08",
+    "used_for_tuning": false
+  },
+  {
+    "id": "exact-v1:S02",
+    "family": "spec",
+    "query": "维记鲜牛奶，946毫升装",
+    "selector": {
+      "brand": "维记",
+      "types": [
+        "低温冷藏鲜奶/牛奶饮品"
+      ],
+      "title": "鲜牛奶 946毫升"
+    },
+    "gold": [
+      "P000000891"
+    ],
+    "gold_skus": [
+      "SKUHK-P000000891-AEON",
+      "SKUHK-P000000891-JASONS",
+      "SKUHK-P000000891-PARKNSHOP",
+      "SKUHK-P000000891-WELLCOME"
+    ],
+    "distractors": [
+      "P000000121",
+      "P000000122",
+      "P000000123",
+      "P000000124",
+      "P000000895",
+      "P000001615",
+      "P000001616",
+      "P000002528",
+      "P000002531",
+      "P000005253",
+      "P000005254"
+    ],
+    "split": "diagnostic",
+    "category": "ALL",
+    "filters": {},
+    "product_type": "",
+    "source": "exact-v1",
+    "original_id": "S02",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:C06",
+    "family": "paraphrase",
+    "query": "买些刷牙后含漱清洁口腔的液体",
+    "selector": {
+      "types": [
+        "漱口水"
+      ],
+      "title_contains_all": []
+    },
+    "split": "dev",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000000979",
+      "P000002714",
+      "P000003478",
+      "P000003722",
+      "P000004900",
+      "P000004901",
+      "P000004903",
+      "P000004904",
+      "P000004905",
+      "P000005113",
+      "P000005148"
+    ],
+    "gold_skus": [
+      "SKUHK-P000000979-AEON",
+      "SKUHK-P000000979-JASONS",
+      "SKUHK-P000000979-LUNGFUNG",
+      "SKUHK-P000000979-WATSONS",
+      "SKUHK-P000000979-WELLCOME",
+      "SKUHK-P000002714-LUNGFUNG",
+      "SKUHK-P000002714-WELLCOME",
+      "SKUHK-P000003478-AEON",
+      "SKUHK-P000003478-JASONS",
+      "SKUHK-P000003478-MANNINGS",
+      "SKUHK-P000003478-PARKNSHOP",
+      "SKUHK-P000003478-SASA",
+      "SKUHK-P000003478-WATSONS",
+      "SKUHK-P000003478-WELLCOME",
+      "SKUHK-P000003722-PARKNSHOP",
+      "SKUHK-P000003722-WATSONS",
+      "SKUHK-P000004900-PARKNSHOP",
+      "SKUHK-P000004901-MANNINGS",
+      "SKUHK-P000004901-PARKNSHOP",
+      "SKUHK-P000004901-WATSONS",
+      "SKUHK-P000004903-JASONS",
+      "SKUHK-P000004903-MANNINGS",
+      "SKUHK-P000004903-PARKNSHOP",
+      "SKUHK-P000004903-WATSONS",
+      "SKUHK-P000004903-WELLCOME",
+      "SKUHK-P000004904-PARKNSHOP",
+      "SKUHK-P000004905-AEON",
+      "SKUHK-P000004905-JASONS",
+      "SKUHK-P000004905-MANNINGS",
+      "SKUHK-P000004905-PARKNSHOP",
+      "SKUHK-P000004905-SASA",
+      "SKUHK-P000004905-WATSONS",
+      "SKUHK-P000004905-WELLCOME",
+      "SKUHK-P000005113-JASONS",
+      "SKUHK-P000005113-LUNGFUNG",
+      "SKUHK-P000005113-MANNINGS",
+      "SKUHK-P000005113-PARKNSHOP",
+      "SKUHK-P000005113-SASA",
+      "SKUHK-P000005113-WATSONS",
+      "SKUHK-P000005113-WELLCOME",
+      "SKUHK-P000005148-JASONS",
+      "SKUHK-P000005148-MANNINGS",
+      "SKUHK-P000005148-PARKNSHOP",
+      "SKUHK-P000005148-WATSONS",
+      "SKUHK-P000005148-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "C06",
+    "used_for_tuning": true
+  },
+  {
+    "id": "exact-v1:M07",
+    "family": "model",
+    "query": "我要适齿美声波震动牙刷，刷头型号SS",
+    "selector": {
+      "brand": "适齿美",
+      "types": [
+        "电动牙刷 (乾电池式)"
+      ],
+      "title": "声波震动牙刷 - 超细刷头 (SS) 1支"
+    },
+    "gold": [
+      "P000002823"
+    ],
+    "gold_skus": [
+      "SKUHK-P000002823-AEON",
+      "SKUHK-P000002823-MANNINGS",
+      "SKUHK-P000002823-WATSONS",
+      "SKUHK-P000002823-WELLCOME"
+    ],
+    "distractors": [
+      "P000002822"
+    ],
+    "split": "diagnostic",
+    "category": "ALL",
+    "filters": {},
+    "product_type": "",
+    "source": "exact-v1",
+    "original_id": "M07",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:C14",
+    "family": "paraphrase",
+    "query": "看看给狗吃的袋装干粮",
+    "selector": {
+      "types": [
+        "乾狗粮"
+      ],
+      "title_contains_all": []
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000002173",
+      "P000005389",
+      "P000005390"
+    ],
+    "gold_skus": [
+      "SKUHK-P000002173-DCHFOOD",
+      "SKUHK-P000002173-PARKNSHOP",
+      "SKUHK-P000002173-WELLCOME",
+      "SKUHK-P000005389-JASONS",
+      "SKUHK-P000005389-WELLCOME",
+      "SKUHK-P000005390-DCHFOOD",
+      "SKUHK-P000005390-JASONS",
+      "SKUHK-P000005390-PARKNSHOP",
+      "SKUHK-P000005390-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "C14",
+    "used_for_tuning": false
+  },
+  {
+    "id": "exact-v1:S06",
+    "family": "spec",
+    "query": "雀巢咖啡醇品即溶咖啡，500克装",
+    "selector": {
+      "brand": "雀巢咖啡",
+      "types": [
+        "即溶咖啡"
+      ],
+      "title": "醇品即溶咖啡 - 罐装 500克"
+    },
+    "gold": [
+      "P000000166"
+    ],
+    "gold_skus": [
+      "SKUHK-P000000166-JASONS",
+      "SKUHK-P000000166-PARKNSHOP",
+      "SKUHK-P000000166-WELLCOME"
+    ],
+    "distractors": [
+      "P000000857",
+      "P000000858",
+      "P000002282",
+      "P000002707",
+      "P000002708",
+      "P000003505"
+    ],
+    "split": "diagnostic",
+    "category": "ALL",
+    "filters": {},
+    "product_type": "",
+    "source": "exact-v1",
+    "original_id": "S06",
+    "used_for_tuning": false
+  },
+  {
+    "id": "exact-v1:B07",
+    "family": "brand",
+    "query": "洗洁精只看Ecostore这个品牌，香味和包装不限",
+    "selector": {
+      "brand": "Ecostore",
+      "types": [
+        "洗洁精"
+      ],
+      "title": null
+    },
+    "gold": [
+      "P000003098"
+    ],
+    "gold_skus": [
+      "SKUHK-P000003098-PARKNSHOP"
+    ],
+    "distractors": [
+      "P000000068",
+      "P000000831",
+      "P000000897",
+      "P000001199",
+      "P000001247",
+      "P000001915",
+      "P000003096",
+      "P000003097",
+      "P000003099",
+      "P000003109",
+      "P000003620",
+      "P000004494",
+      "P000004508",
+      "P000004511",
+      "P000004615"
+    ],
+    "split": "diagnostic",
+    "category": "ALL",
+    "filters": {},
+    "product_type": "",
+    "source": "exact-v1",
+    "original_id": "B07",
+    "used_for_tuning": false
+  },
+  {
+    "id": "exact-v1:S04",
+    "family": "spec",
+    "query": "百福高钙低糖鲜豆浆，946毫升装",
+    "selector": {
+      "brand": "百福",
+      "types": [
+        "冷藏鲜豆浆"
+      ],
+      "title": "鲜豆浆 - 高钙低糖 946毫升"
+    },
+    "gold": [
+      "P000000108"
+    ],
+    "gold_skus": [
+      "SKUHK-P000000108-AEON",
+      "SKUHK-P000000108-JASONS",
+      "SKUHK-P000000108-PARKNSHOP",
+      "SKUHK-P000000108-WELLCOME"
+    ],
+    "distractors": [
+      "P000000686",
+      "P000000922",
+      "P000000923"
+    ],
+    "split": "diagnostic",
+    "category": "ALL",
+    "filters": {},
+    "product_type": "",
+    "source": "exact-v1",
+    "original_id": "S04",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:U09",
+    "family": "purpose",
+    "query": "卫生间马桶里面的污渍，想买专用清洁剂",
+    "selector": {
+      "types": [
+        "洁厕剂"
+      ]
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000001269",
+      "P000001893",
+      "P000001914",
+      "P000003154",
+      "P000003290",
+      "P000003734",
+      "P000003736"
+    ],
+    "gold_skus": [
+      "SKUHK-P000001269-JASONS",
+      "SKUHK-P000001269-PARKNSHOP",
+      "SKUHK-P000001269-WELLCOME",
+      "SKUHK-P000001893-PARKNSHOP",
+      "SKUHK-P000001893-WELLCOME",
+      "SKUHK-P000001914-JASONS",
+      "SKUHK-P000001914-PARKNSHOP",
+      "SKUHK-P000001914-WELLCOME",
+      "SKUHK-P000003154-PARKNSHOP",
+      "SKUHK-P000003154-WELLCOME",
+      "SKUHK-P000003290-JASONS",
+      "SKUHK-P000003290-PARKNSHOP",
+      "SKUHK-P000003290-WELLCOME",
+      "SKUHK-P000003734-PARKNSHOP",
+      "SKUHK-P000003734-WATSONS",
+      "SKUHK-P000003734-WELLCOME",
+      "SKUHK-P000003736-PARKNSHOP"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "U09",
+    "used_for_tuning": false
+  },
+  {
+    "id": "exact-v1:S05",
+    "family": "spec",
+    "query": "雀巢咖啡醇品即溶咖啡，200克装",
+    "selector": {
+      "brand": "雀巢咖啡",
+      "types": [
+        "即溶咖啡"
+      ],
+      "title": "醇品即溶咖啡 200克"
+    },
+    "gold": [
+      "P000000857"
+    ],
+    "gold_skus": [
+      "SKUHK-P000000857-AEON",
+      "SKUHK-P000000857-JASONS",
+      "SKUHK-P000000857-PARKNSHOP",
+      "SKUHK-P000000857-WELLCOME"
+    ],
+    "distractors": [
+      "P000000166",
+      "P000000858",
+      "P000002282",
+      "P000002707",
+      "P000002708",
+      "P000003505"
+    ],
+    "split": "diagnostic",
+    "category": "ALL",
+    "filters": {},
+    "product_type": "",
+    "source": "exact-v1",
+    "original_id": "S05",
+    "used_for_tuning": false
+  },
+  {
+    "id": "exact-v1:M05",
+    "family": "model",
+    "query": "找超霸的AA电池，包装粒数不限",
+    "selector": {
+      "brand": "超霸",
+      "types": [
+        "AA 电池"
+      ],
+      "title": null
+    },
+    "gold": [
+      "P000003033",
+      "P000003418"
+    ],
+    "gold_skus": [
+      "SKUHK-P000003033-JASONS",
+      "SKUHK-P000003033-PARKNSHOP",
+      "SKUHK-P000003033-WELLCOME",
+      "SKUHK-P000003418-JASONS",
+      "SKUHK-P000003418-PARKNSHOP",
+      "SKUHK-P000003418-WELLCOME"
+    ],
+    "distractors": [
+      "P000003036",
+      "P000003420",
+      "P000003421"
+    ],
+    "split": "diagnostic",
+    "category": "ALL",
+    "filters": {},
+    "product_type": "",
+    "source": "exact-v1",
+    "original_id": "M05",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:C03",
+    "family": "paraphrase",
+    "query": "想买奶酪，切片、碎的或者整块都行",
+    "selector": {
+      "types": [
+        "片装芝士 / 碎芝士 / 硬芝士"
+      ],
+      "title_contains_all": []
+    },
+    "split": "dev",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000000025",
+      "P000000213",
+      "P000000645",
+      "P000000729",
+      "P000001016",
+      "P000001084",
+      "P000001085",
+      "P000001088",
+      "P000001089",
+      "P000001095",
+      "P000001130",
+      "P000002621",
+      "P000003536",
+      "P000003537",
+      "P000003539"
+    ],
+    "gold_skus": [
+      "SKUHK-P000000025-AEON",
+      "SKUHK-P000000025-JASONS",
+      "SKUHK-P000000025-PARKNSHOP",
+      "SKUHK-P000000025-WELLCOME",
+      "SKUHK-P000000213-JASONS",
+      "SKUHK-P000000213-PARKNSHOP",
+      "SKUHK-P000000213-WELLCOME",
+      "SKUHK-P000000645-AEON",
+      "SKUHK-P000000645-JASONS",
+      "SKUHK-P000000645-PARKNSHOP",
+      "SKUHK-P000000645-WELLCOME",
+      "SKUHK-P000000729-JASONS",
+      "SKUHK-P000000729-PARKNSHOP",
+      "SKUHK-P000000729-WELLCOME",
+      "SKUHK-P000001016-AEON",
+      "SKUHK-P000001016-JASONS",
+      "SKUHK-P000001016-PARKNSHOP",
+      "SKUHK-P000001016-WELLCOME",
+      "SKUHK-P000001084-AEON",
+      "SKUHK-P000001084-JASONS",
+      "SKUHK-P000001084-PARKNSHOP",
+      "SKUHK-P000001084-WELLCOME",
+      "SKUHK-P000001085-AEON",
+      "SKUHK-P000001085-JASONS",
+      "SKUHK-P000001085-PARKNSHOP",
+      "SKUHK-P000001085-WELLCOME",
+      "SKUHK-P000001088-JASONS",
+      "SKUHK-P000001088-PARKNSHOP",
+      "SKUHK-P000001088-WELLCOME",
+      "SKUHK-P000001089-JASONS",
+      "SKUHK-P000001089-PARKNSHOP",
+      "SKUHK-P000001089-WELLCOME",
+      "SKUHK-P000001095-AEON",
+      "SKUHK-P000001095-PARKNSHOP",
+      "SKUHK-P000001130-AEON",
+      "SKUHK-P000001130-JASONS",
+      "SKUHK-P000001130-PARKNSHOP",
+      "SKUHK-P000001130-WELLCOME",
+      "SKUHK-P000002621-JASONS",
+      "SKUHK-P000002621-PARKNSHOP",
+      "SKUHK-P000002621-WELLCOME",
+      "SKUHK-P000003536-AEON",
+      "SKUHK-P000003536-JASONS",
+      "SKUHK-P000003536-PARKNSHOP",
+      "SKUHK-P000003536-WELLCOME",
+      "SKUHK-P000003537-PARKNSHOP",
+      "SKUHK-P000003537-WELLCOME",
+      "SKUHK-P000003539-PARKNSHOP",
+      "SKUHK-P000003539-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "C03",
+    "used_for_tuning": true
+  },
+  {
+    "id": "exact-v1:B01",
+    "family": "brand",
+    "query": "只看安佳牌的牛油，有盐无盐都可以，大小不限",
+    "selector": {
+      "brand": "安佳",
+      "types": [
+        "牛油"
+      ],
+      "title": null
+    },
+    "gold": [
+      "P000000965",
+      "P000003119"
+    ],
+    "gold_skus": [
+      "SKUHK-P000000965-JASONS",
+      "SKUHK-P000000965-PARKNSHOP",
+      "SKUHK-P000000965-WELLCOME",
+      "SKUHK-P000003119-DCHFOOD",
+      "SKUHK-P000003119-JASONS",
+      "SKUHK-P000003119-PARKNSHOP",
+      "SKUHK-P000003119-WELLCOME"
+    ],
+    "distractors": [
+      "P000000880",
+      "P000000931",
+      "P000001566",
+      "P000003120",
+      "P000003670",
+      "P000003920",
+      "P000004854"
+    ],
+    "split": "diagnostic",
+    "category": "ALL",
+    "filters": {},
+    "product_type": "",
+    "source": "exact-v1",
+    "original_id": "B01",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:N01",
+    "family": "named",
+    "query": "百得利 特纯初榨橄榄油 Extra Virgin 1公升",
+    "selector": {
+      "brand": "百得利",
+      "title": "特纯初榨橄榄油 Extra Virgin 1公升"
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000000790"
+    ],
+    "gold_skus": [
+      "SKUHK-P000000790-JASONS",
+      "SKUHK-P000000790-PARKNSHOP",
+      "SKUHK-P000000790-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "N01",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:U12",
+    "family": "purpose",
+    "query": "刚洗好脸，想找脸上用的保湿霜或保湿凝露",
+    "selector": {
+      "types": [
+        "面部保濕霜/保濕凝露/保濕凝膠/保濕啫喱"
+      ]
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000002849",
+      "P000002852"
+    ],
+    "gold_skus": [
+      "SKUHK-P000002849-MANNINGS",
+      "SKUHK-P000002849-PARKNSHOP",
+      "SKUHK-P000002849-WATSONS",
+      "SKUHK-P000002849-WELLCOME",
+      "SKUHK-P000002852-MANNINGS",
+      "SKUHK-P000002852-PARKNSHOP",
+      "SKUHK-P000002852-SASA",
+      "SKUHK-P000002852-WATSONS"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "U12",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:C11",
+    "family": "paraphrase",
+    "query": "想买卷起来的厕所用纸",
+    "selector": {
+      "types": [
+        "卫生纸 / 厕纸"
+      ],
+      "title_contains_all": []
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000000006",
+      "P000000881",
+      "P000000986",
+      "P000001116",
+      "P000001117",
+      "P000001388",
+      "P000002020",
+      "P000002021",
+      "P000002027",
+      "P000002028",
+      "P000002029",
+      "P000002032",
+      "P000002034",
+      "P000003026",
+      "P000003133",
+      "P000003135",
+      "P000003136",
+      "P000003292",
+      "P000003610",
+      "P000003857",
+      "P000004157",
+      "P000005040",
+      "P000005041",
+      "P000005042",
+      "P000005043"
+    ],
+    "gold_skus": [
+      "SKUHK-P000000006-AEON",
+      "SKUHK-P000000006-PARKNSHOP",
+      "SKUHK-P000000006-WATSONS",
+      "SKUHK-P000000881-AEON",
+      "SKUHK-P000000881-PARKNSHOP",
+      "SKUHK-P000000881-WATSONS",
+      "SKUHK-P000000881-WELLCOME",
+      "SKUHK-P000000986-PARKNSHOP",
+      "SKUHK-P000000986-WELLCOME",
+      "SKUHK-P000001116-AEON",
+      "SKUHK-P000001116-JASONS",
+      "SKUHK-P000001116-PARKNSHOP",
+      "SKUHK-P000001116-WATSONS",
+      "SKUHK-P000001116-WELLCOME",
+      "SKUHK-P000001117-AEON",
+      "SKUHK-P000001117-PARKNSHOP",
+      "SKUHK-P000001388-PARKNSHOP",
+      "SKUHK-P000002020-AEON",
+      "SKUHK-P000002020-JASONS",
+      "SKUHK-P000002020-PARKNSHOP",
+      "SKUHK-P000002020-WATSONS",
+      "SKUHK-P000002020-WELLCOME",
+      "SKUHK-P000002021-PARKNSHOP",
+      "SKUHK-P000002021-WELLCOME",
+      "SKUHK-P000002027-PARKNSHOP",
+      "SKUHK-P000002028-PARKNSHOP",
+      "SKUHK-P000002029-JASONS",
+      "SKUHK-P000002029-WELLCOME",
+      "SKUHK-P000002032-JASONS",
+      "SKUHK-P000002032-WELLCOME",
+      "SKUHK-P000002034-PARKNSHOP",
+      "SKUHK-P000003026-AEON",
+      "SKUHK-P000003026-JASONS",
+      "SKUHK-P000003026-PARKNSHOP",
+      "SKUHK-P000003026-WATSONS",
+      "SKUHK-P000003026-WELLCOME",
+      "SKUHK-P000003133-AEON",
+      "SKUHK-P000003133-JASONS",
+      "SKUHK-P000003133-PARKNSHOP",
+      "SKUHK-P000003133-WELLCOME",
+      "SKUHK-P000003135-PARKNSHOP",
+      "SKUHK-P000003136-JASONS",
+      "SKUHK-P000003136-WELLCOME",
+      "SKUHK-P000003292-AEON",
+      "SKUHK-P000003292-JASONS",
+      "SKUHK-P000003292-PARKNSHOP",
+      "SKUHK-P000003292-WATSONS",
+      "SKUHK-P000003292-WELLCOME",
+      "SKUHK-P000003610-PARKNSHOP",
+      "SKUHK-P000003857-JASONS",
+      "SKUHK-P000003857-WELLCOME",
+      "SKUHK-P000004157-PARKNSHOP",
+      "SKUHK-P000005040-AEON",
+      "SKUHK-P000005040-JASONS",
+      "SKUHK-P000005040-PARKNSHOP",
+      "SKUHK-P000005040-WATSONS",
+      "SKUHK-P000005040-WELLCOME",
+      "SKUHK-P000005041-AEON",
+      "SKUHK-P000005041-JASONS",
+      "SKUHK-P000005041-PARKNSHOP",
+      "SKUHK-P000005041-WATSONS",
+      "SKUHK-P000005041-WELLCOME",
+      "SKUHK-P000005042-PARKNSHOP",
+      "SKUHK-P000005042-WATSONS",
+      "SKUHK-P000005043-JASONS",
+      "SKUHK-P000005043-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "C11",
+    "used_for_tuning": false
+  },
+  {
+    "id": "exact-v1:M02",
+    "family": "model",
+    "query": "找金霸王的AAA电池，包装粒数不限",
+    "selector": {
+      "brand": "金霸王",
+      "types": [
+        "AAA 电池"
+      ],
+      "title": null
+    },
+    "gold": [
+      "P000003035",
+      "P000003422"
+    ],
+    "gold_skus": [
+      "SKUHK-P000003035-PARKNSHOP",
+      "SKUHK-P000003035-WELLCOME",
+      "SKUHK-P000003422-DCHFOOD",
+      "SKUHK-P000003422-PARKNSHOP",
+      "SKUHK-P000003422-WELLCOME"
+    ],
+    "distractors": [
+      "P000003032",
+      "P000003417"
+    ],
+    "split": "diagnostic",
+    "category": "ALL",
+    "filters": {},
+    "product_type": "",
+    "source": "exact-v1",
+    "original_id": "M02",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:U08",
+    "family": "purpose",
+    "query": "洗澡间想做一次清洁，有专门用的清洁液吗",
+    "selector": {
+      "types": [
+        "浴室清洁剂"
+      ]
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000001389",
+      "P000001390",
+      "P000002426",
+      "P000003731",
+      "P000003733"
+    ],
+    "gold_skus": [
+      "SKUHK-P000001389-JASONS",
+      "SKUHK-P000001389-PARKNSHOP",
+      "SKUHK-P000001389-WATSONS",
+      "SKUHK-P000001389-WELLCOME",
+      "SKUHK-P000001390-JASONS",
+      "SKUHK-P000001390-PARKNSHOP",
+      "SKUHK-P000001390-WELLCOME",
+      "SKUHK-P000002426-PARKNSHOP",
+      "SKUHK-P000002426-WELLCOME",
+      "SKUHK-P000003731-AEON",
+      "SKUHK-P000003731-JASONS",
+      "SKUHK-P000003731-PARKNSHOP",
+      "SKUHK-P000003731-WATSONS",
+      "SKUHK-P000003731-WELLCOME",
+      "SKUHK-P000003733-PARKNSHOP"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "U08",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:C12",
+    "family": "paraphrase",
+    "query": "有没有七号电池",
+    "selector": {
+      "types": [
+        "AAA 电池"
+      ],
+      "title_contains_all": []
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000003034",
+      "P000003035",
+      "P000003036",
+      "P000003420",
+      "P000003421",
+      "P000003422"
+    ],
+    "gold_skus": [
+      "SKUHK-P000003034-JASONS",
+      "SKUHK-P000003034-PARKNSHOP",
+      "SKUHK-P000003034-WELLCOME",
+      "SKUHK-P000003035-PARKNSHOP",
+      "SKUHK-P000003035-WELLCOME",
+      "SKUHK-P000003036-PARKNSHOP",
+      "SKUHK-P000003036-WELLCOME",
+      "SKUHK-P000003420-PARKNSHOP",
+      "SKUHK-P000003421-PARKNSHOP",
+      "SKUHK-P000003422-DCHFOOD",
+      "SKUHK-P000003422-PARKNSHOP",
+      "SKUHK-P000003422-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "C12",
+    "used_for_tuning": false
+  },
+  {
+    "id": "exact-v1:S07",
+    "family": "spec",
+    "query": "丹麦蓝罐牛油曲奇，125克装",
+    "selector": {
+      "brand": "丹麦蓝罐",
+      "types": [
+        "曲奇"
+      ],
+      "title": "牛油曲奇 125克"
+    },
+    "gold": [
+      "P000001868"
+    ],
+    "gold_skus": [
+      "SKUHK-P000001868-PARKNSHOP"
+    ],
+    "distractors": [
+      "P000000967",
+      "P000000990",
+      "P000001020",
+      "P000001867"
+    ],
+    "split": "diagnostic",
+    "category": "ALL",
+    "filters": {},
+    "product_type": "",
+    "source": "exact-v1",
+    "original_id": "S07",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:U01",
+    "family": "purpose",
+    "query": "厨房水槽下水不通，找专门疏通管道的清洁剂",
+    "selector": {
+      "types": [
+        "渠道清洁剂"
+      ]
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000001424",
+      "P000004924",
+      "P000004926"
+    ],
+    "gold_skus": [
+      "SKUHK-P000001424-JASONS",
+      "SKUHK-P000001424-LUNGFUNG",
+      "SKUHK-P000001424-PARKNSHOP",
+      "SKUHK-P000001424-WELLCOME",
+      "SKUHK-P000004924-JASONS",
+      "SKUHK-P000004924-PARKNSHOP",
+      "SKUHK-P000004924-WATSONS",
+      "SKUHK-P000004924-WELLCOME",
+      "SKUHK-P000004926-AEON",
+      "SKUHK-P000004926-PARKNSHOP",
+      "SKUHK-P000004926-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "U01",
+    "used_for_tuning": false
+  },
+  {
+    "id": "exact-v1:M01",
+    "family": "model",
+    "query": "找金霸王的AA电池，包装粒数不限",
+    "selector": {
+      "brand": "金霸王",
+      "types": [
+        "AA 电池"
+      ],
+      "title": null
+    },
+    "gold": [
+      "P000003032",
+      "P000003417"
+    ],
+    "gold_skus": [
+      "SKUHK-P000003032-DCHFOOD",
+      "SKUHK-P000003032-JASONS",
+      "SKUHK-P000003032-PARKNSHOP",
+      "SKUHK-P000003032-WELLCOME",
+      "SKUHK-P000003417-DCHFOOD"
+    ],
+    "distractors": [
+      "P000003035",
+      "P000003422"
+    ],
+    "split": "diagnostic",
+    "category": "ALL",
+    "filters": {},
+    "product_type": "",
+    "source": "exact-v1",
+    "original_id": "M01",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:C04",
+    "family": "paraphrase",
+    "query": "帮我找花生做的抹面包酱",
+    "selector": {
+      "types": [
+        "花生酱"
+      ],
+      "title_contains_all": []
+    },
+    "split": "test",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000001137",
+      "P000001139",
+      "P000002121",
+      "P000002390",
+      "P000002507",
+      "P000003058",
+      "P000003059",
+      "P000003681",
+      "P000003682",
+      "P000003990",
+      "P000003992",
+      "P000004177",
+      "P000004178",
+      "P000004179",
+      "P000004727",
+      "P000004728",
+      "P000005425",
+      "P000005426",
+      "P000005427",
+      "P000005428",
+      "P000005429",
+      "P000005430",
+      "P000005431",
+      "P000005432",
+      "P000005433"
+    ],
+    "gold_skus": [
+      "SKUHK-P000001137-JASONS",
+      "SKUHK-P000001137-PARKNSHOP",
+      "SKUHK-P000001137-WELLCOME",
+      "SKUHK-P000001139-JASONS",
+      "SKUHK-P000001139-PARKNSHOP",
+      "SKUHK-P000001139-WELLCOME",
+      "SKUHK-P000002121-AEON",
+      "SKUHK-P000002121-JASONS",
+      "SKUHK-P000002121-PARKNSHOP",
+      "SKUHK-P000002121-WELLCOME",
+      "SKUHK-P000002390-PARKNSHOP",
+      "SKUHK-P000002507-JASONS",
+      "SKUHK-P000002507-PARKNSHOP",
+      "SKUHK-P000002507-WELLCOME",
+      "SKUHK-P000003058-AEON",
+      "SKUHK-P000003058-JASONS",
+      "SKUHK-P000003058-WELLCOME",
+      "SKUHK-P000003059-AEON",
+      "SKUHK-P000003059-JASONS",
+      "SKUHK-P000003059-PARKNSHOP",
+      "SKUHK-P000003059-WELLCOME",
+      "SKUHK-P000003681-JASONS",
+      "SKUHK-P000003681-WELLCOME",
+      "SKUHK-P000003682-JASONS",
+      "SKUHK-P000003682-WELLCOME",
+      "SKUHK-P000003990-PARKNSHOP",
+      "SKUHK-P000003992-PARKNSHOP",
+      "SKUHK-P000004177-JASONS",
+      "SKUHK-P000004177-WELLCOME",
+      "SKUHK-P000004178-JASONS",
+      "SKUHK-P000004178-WELLCOME",
+      "SKUHK-P000004179-JASONS",
+      "SKUHK-P000004179-WELLCOME",
+      "SKUHK-P000004727-PARKNSHOP",
+      "SKUHK-P000004728-PARKNSHOP",
+      "SKUHK-P000005425-JASONS",
+      "SKUHK-P000005425-PARKNSHOP",
+      "SKUHK-P000005425-WELLCOME",
+      "SKUHK-P000005426-JASONS",
+      "SKUHK-P000005426-PARKNSHOP",
+      "SKUHK-P000005426-WELLCOME",
+      "SKUHK-P000005427-JASONS",
+      "SKUHK-P000005427-PARKNSHOP",
+      "SKUHK-P000005427-WELLCOME",
+      "SKUHK-P000005428-JASONS",
+      "SKUHK-P000005428-PARKNSHOP",
+      "SKUHK-P000005428-WELLCOME",
+      "SKUHK-P000005429-JASONS",
+      "SKUHK-P000005429-PARKNSHOP",
+      "SKUHK-P000005429-WELLCOME",
+      "SKUHK-P000005430-JASONS",
+      "SKUHK-P000005430-PARKNSHOP",
+      "SKUHK-P000005430-WELLCOME",
+      "SKUHK-P000005431-PARKNSHOP",
+      "SKUHK-P000005432-PARKNSHOP",
+      "SKUHK-P000005433-AEON",
+      "SKUHK-P000005433-JASONS",
+      "SKUHK-P000005433-PARKNSHOP",
+      "SKUHK-P000005433-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "C04",
+    "used_for_tuning": false
+  },
+  {
+    "id": "exact-v1:B05",
+    "family": "brand",
+    "query": "洗洁精只看斧头牌这个品牌，香味和包装不限",
+    "selector": {
+      "brand": "斧头牌",
+      "types": [
+        "洗洁精"
+      ],
+      "title": null
+    },
+    "gold": [
+      "P000000068",
+      "P000000831"
+    ],
+    "gold_skus": [
+      "SKUHK-P000000068-JASONS",
+      "SKUHK-P000000068-PARKNSHOP",
+      "SKUHK-P000000068-WATSONS",
+      "SKUHK-P000000068-WELLCOME",
+      "SKUHK-P000000831-JASONS",
+      "SKUHK-P000000831-WELLCOME"
+    ],
+    "distractors": [
+      "P000000897",
+      "P000001199",
+      "P000001247",
+      "P000001915",
+      "P000003096",
+      "P000003097",
+      "P000003098",
+      "P000003099",
+      "P000003109",
+      "P000003620",
+      "P000004494",
+      "P000004508",
+      "P000004511",
+      "P000004615"
+    ],
+    "split": "diagnostic",
+    "category": "ALL",
+    "filters": {},
+    "product_type": "",
+    "source": "exact-v1",
+    "original_id": "B05",
+    "used_for_tuning": false
+  },
+  {
+    "id": "natural-v1:U02",
+    "family": "purpose",
+    "query": "衣柜里潮潮的，想放不用插电的吸湿用品",
+    "selector": {
+      "types": [
+        "吸湿器 / 吸湿剂 - 盒装",
+        "吸湿器 / 吸湿剂 - 袋装"
+      ]
+    },
+    "split": "dev",
+    "category": "ALL",
+    "filters": {},
+    "gold": [
+      "P000001425",
+      "P000001427",
+      "P000001545",
+      "P000001546",
+      "P000001547",
+      "P000001548",
+      "P000001597",
+      "P000003481",
+      "P000004486",
+      "P000005137"
+    ],
+    "gold_skus": [
+      "SKUHK-P000001425-PARKNSHOP",
+      "SKUHK-P000001425-WATSONS",
+      "SKUHK-P000001425-WELLCOME",
+      "SKUHK-P000001427-JASONS",
+      "SKUHK-P000001427-PARKNSHOP",
+      "SKUHK-P000001545-PARKNSHOP",
+      "SKUHK-P000001546-PARKNSHOP",
+      "SKUHK-P000001547-PARKNSHOP",
+      "SKUHK-P000001548-AEON",
+      "SKUHK-P000001548-PARKNSHOP",
+      "SKUHK-P000001548-WELLCOME",
+      "SKUHK-P000001597-AEON",
+      "SKUHK-P000001597-JASONS",
+      "SKUHK-P000001597-LUNGFUNG",
+      "SKUHK-P000001597-PARKNSHOP",
+      "SKUHK-P000001597-WATSONS",
+      "SKUHK-P000001597-WELLCOME",
+      "SKUHK-P000003481-PARKNSHOP",
+      "SKUHK-P000004486-JASONS",
+      "SKUHK-P000004486-WELLCOME",
+      "SKUHK-P000005137-JASONS",
+      "SKUHK-P000005137-WELLCOME"
+    ],
+    "product_type": null,
+    "source": "natural-v1",
+    "original_id": "U02",
+    "used_for_tuning": true
+  }
+]

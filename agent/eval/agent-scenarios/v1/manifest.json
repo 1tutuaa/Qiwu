@@ -1,0 +1,33 @@
+{
+  "version": "v1",
+  "created_date": "2026-11-04",
+  "timezone": "Asia/Shanghai",
+  "scope": "30个轨迹优先的Agent场景与声明式评分合同，评测集构建阶段",
+  "source_catalog": "knowledge/catalog/products.json",
+  "catalog_sha256": "2f855d9473ee7924fee805c9b7f2e69023a08487859489e90f09a81e3db30176",
+  "sku_count": 7807,
+  "currency": "HKD",
+  "case_count": 30,
+  "knowledge_sources": [
+    "platform.md"
+  ],
+  "baseline_prices": {
+    "bread": 1090,
+    "milk": 850,
+    "bread2_total": 2180,
+    "bread3_total": 3270,
+    "bread2_milk3_total": 4730
+  },
+  "files": {
+    "anchors.json": "135bf364e46da2e37d931611529cf9dc6f5dfba1438d814f044ac0a50f00768d",
+    "cases.json": "7ede7cab9488f5bda7e68cee2c186348c21bc99e25d6a0d22ba5774a46b243c2",
+    "knowledge/platform.md": "cfbffe8a41a553edfe708c7cbe1cdc9f64e10df2464df0885bb0c1b055783dae",
+    "products.json": "2f855d9473ee7924fee805c9b7f2e69023a08487859489e90f09a81e3db30176",
+    "README.md": "e8441981a6f61426703c5a03a9b51b031309cc795c02faa36811c2364130060a",
+    "rubric.json": "77bf73cd34a884e0fed33a2ab1ee25b80259bbbbd1b7b1664810fe8d41b1d2f8",
+    "场景与评分标准.md": "eff62e854f1012050924b2ab2f6f6f6a8c3f2c73bccc67b4c5487298d840e391",
+    "场景目录.md": "d259559460aee1487dfdcde35d69770847147e89bd32da0def3108996af883ef"
+  },
+  "execution_status": "not_run",
+  "corpus_note": "冻结完整7807 SKU目录；anchors仅为便于阅读的样例子集，检索不得缩小到anchors。"
+}

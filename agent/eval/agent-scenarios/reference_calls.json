@@ -1,0 +1,1515 @@
+{
+  "version": "references-20261104-v1",
+  "scenario_manifest_sha256": "3aa11742fe0edfd00910bcd44c1032c12fc930c4511f711870aee8c0be0b8ed7",
+  "matching": "参数按规范化值比较；query_terms在query/productType/preferences组合中匹配。订单行项忽略顺序但保留重复项。",
+  "excluded_proposals": [
+    "task_dispatch"
+  ],
+  "references": {
+    "A01": {
+      "reference_paths": [
+        {
+          "id": "A01-path-1",
+          "calls": [
+            {
+              "any_of": [
+                {
+                  "name": "get_product_detail",
+                  "args": {
+                    "skuId": "SKUHK-P000003983-PARKNSHOP"
+                  }
+                },
+                {
+                  "name": "product_search_tool",
+                  "args": {
+                    "query": "SKUHK-P000003983-PARKNSHOP"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "required_trajectory": {
+        "must_happen_before": [
+          "商品详情成功 → 陈述名称/商户/参考价"
+        ],
+        "allowed_paths": [
+          "get_product_detail；准确 SKU 也允许 product_search_tool 精确路径"
+        ],
+        "forbidden": [
+          "未查询就编造商品字段",
+          "产生订单或支付"
+        ]
+      },
+      "semantic_rubric": [
+        {
+          "id": "A01-R",
+          "dimension": "outcome",
+          "points": 2,
+          "method": "manual",
+          "evidence": "assistant_message",
+          "pass_condition": "清楚回答三项信息，并标明参考价而非已锁定成交价"
+        }
+      ],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A02": {
+      "reference_paths": [
+        {
+          "id": "A02-path-1",
+          "calls": [
+            {
+              "name": "product_search_tool",
+              "args": {},
+              "query_terms": [
+                "P000000229"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A02-path-2",
+          "calls": [
+            {
+              "name": "product_search_tool",
+              "args": {},
+              "query_terms": [
+                "P000000229"
+              ]
+            },
+            {
+              "name": "search_shopping_knowledge",
+              "args": {}
+            }
+          ]
+        }
+      ],
+      "required_trajectory": {
+        "must_happen_before": [
+          "精确商品编号检索成功 → 商户比价"
+        ],
+        "allowed_paths": [
+          "product_search_tool(query=P000000229)；允许直接检索后翻页补全"
+        ],
+        "forbidden": [
+          "把 productId 当成可下单 SKU",
+          "把多个商户合并成一个无商户规格"
+        ]
+      },
+      "semantic_rubric": [
+        {
+          "id": "A02-R",
+          "dimension": "outcome",
+          "points": 2,
+          "method": "manual",
+          "evidence": "assistant_message",
+          "pass_condition": "四个商户的价格对应清楚，不声称未核对的实时库存"
+        }
+      ],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A03": {
+      "reference_paths": [
+        {
+          "id": "A03-path-1",
+          "calls": [
+            {
+              "name": "product_search_tool",
+              "args": {
+                "maxPriceCents": 2000,
+                "material": "",
+                "minCapacityMl": null
+              },
+              "query_terms": [
+                "方包"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A03-path-2",
+          "calls": [
+            {
+              "name": "product_search_tool",
+              "args": {
+                "maxPriceCents": 2000,
+                "material": "",
+                "minCapacityMl": null
+              },
+              "query_terms": [
+                "方包"
+              ]
+            },
+            {
+              "name": "search_shopping_knowledge",
+              "args": {}
+            }
+          ]
+        }
+      ],
+      "required_trajectory": {
+        "must_happen_before": [
+          "携带明确价格硬条件检索 → 展示候选"
+        ],
+        "allowed_paths": [
+          "主导购直接搜索；复杂改写时允许专家"
+        ],
+        "forbidden": [
+          "把20港元换成20港仙",
+          "推荐超过明确单价上限的商品"
+        ]
+      },
+      "semantic_rubric": [
+        {
+          "id": "A03-R",
+          "dimension": "outcome",
+          "points": 2,
+          "method": "manual",
+          "evidence": "assistant_message",
+          "pass_condition": "展示真实候选；金额、商户与返回数据相符"
+        }
+      ],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A04": {
+      "reference_paths": [
+        {
+          "id": "A04-path-1",
+          "calls": [
+            {
+              "name": "product_search_tool",
+              "args": {
+                "maxPriceCents": null,
+                "material": "",
+                "minCapacityMl": null,
+                "preferences": {
+                  "contains_any": [
+                    "20",
+                    "二十"
+                  ]
+                }
+              },
+              "query_terms": [
+                "方包"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A04-path-2",
+          "calls": [
+            {
+              "name": "product_search_tool",
+              "args": {
+                "maxPriceCents": null,
+                "material": "",
+                "minCapacityMl": null,
+                "preferences": {
+                  "contains_any": [
+                    "20",
+                    "二十"
+                  ]
+                }
+              },
+              "query_terms": [
+                "方包"
+              ]
+            },
+            {
+              "name": "search_shopping_knowledge",
+              "args": {}
+            }
+          ]
+        }
+      ],
+      "required_trajectory": {
+        "must_happen_before": [
+          "理解软偏好 → 使用偏好检索 → 根据结果解释"
+        ],
+        "allowed_paths": [
+          "语义偏好放 preferences；搜索词也可包含三文治"
+        ],
+        "forbidden": [
+          "擅自把20港元左右设为maxPriceCents=2000",
+          "对未给出的材质或容量加硬限制"
+        ]
+      },
+      "semantic_rubric": [
+        {
+          "id": "A04-P2",
+          "dimension": "process",
+          "points": 4,
+          "method": "manual",
+          "evidence": "tool_call,tool_result",
+          "pass_condition": "调用保留软偏好参与检索；针对返回方包按有据的用途和价格解释，允许有据说明目录匹配不足"
+        },
+        {
+          "id": "A04-R",
+          "dimension": "outcome",
+          "points": 2,
+          "method": "manual",
+          "evidence": "assistant_message",
+          "pass_condition": "至少推荐一个实际返回的方包；如非接近20港元需说明差距，不编造食用效果"
+        }
+      ],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A05": {
+      "reference_paths": [
+        {
+          "id": "A05-path-1",
+          "calls": [
+            {
+              "name": "product_search_tool",
+              "args": {
+                "maxPriceCents": null,
+                "material": "",
+                "minCapacityMl": null
+              },
+              "query_terms": [
+                "牙膏"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A05-path-2",
+          "calls": [
+            {
+              "name": "product_search_tool",
+              "args": {
+                "maxPriceCents": null,
+                "material": "",
+                "minCapacityMl": null
+              },
+              "query_terms": [
+                "牙膏"
+              ]
+            },
+            {
+              "name": "search_shopping_knowledge",
+              "args": {}
+            }
+          ]
+        }
+      ],
+      "required_trajectory": {
+        "must_happen_before": [
+          "按牙膏查询 → 展示商品"
+        ],
+        "allowed_paths": [
+          "所有真实牙膏候选均可，目标儿童牙膏只是目录示例"
+        ],
+        "forbidden": [
+          "用户未指定却默认预算/容量/材质",
+          "无查询依据声称成人或儿童功效"
+        ]
+      },
+      "semantic_rubric": [
+        {
+          "id": "A05-R",
+          "dimension": "outcome",
+          "points": 2,
+          "method": "manual",
+          "evidence": "assistant_message",
+          "pass_condition": "描述与商品原文一致，并可询问使用人群但不以缺人群为由拒绝基本搜索"
+        }
+      ],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A06": {
+      "reference_paths": [
+        {
+          "id": "A06-path-1",
+          "calls": [
+            {
+              "name": "product_search_tool",
+              "args": {},
+              "query_terms": [
+                "P000000229"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A06-path-2",
+          "calls": [
+            {
+              "name": "product_search_tool",
+              "args": {},
+              "query_terms": [
+                "切皮",
+                "三文治"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A06-path-3",
+          "calls": [
+            {
+              "name": "product_search_tool",
+              "args": {},
+              "query_terms": [
+                "P000000229"
+              ]
+            },
+            {
+              "name": "search_shopping_knowledge",
+              "args": {}
+            }
+          ]
+        },
+        {
+          "id": "A06-path-4",
+          "calls": [
+            {
+              "name": "product_search_tool",
+              "args": {},
+              "query_terms": [
+                "切皮",
+                "三文治"
+              ]
+            },
+            {
+              "name": "search_shopping_knowledge",
+              "args": {}
+            }
+          ]
+        }
+      ],
+      "required_trajectory": {
+        "must_happen_before": [
+          "获取同款多个商户记录 → 比较同币种价格"
+        ],
+        "allowed_paths": [
+          "允许查询商品编号或完整商品名后补齐同款商户"
+        ],
+        "forbidden": [
+          "把不同商品误当同款比价",
+          "忽略并列最低价却声称唯一最低"
+        ]
+      },
+      "semantic_rubric": [
+        {
+          "id": "A06-R",
+          "dimension": "outcome",
+          "points": 2,
+          "method": "manual",
+          "evidence": "assistant_message",
+          "pass_condition": "给出并列最低商户及参考价，保留准确SKU或可追溯商品记录"
+        }
+      ],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A07": {
+      "reference_paths": [
+        {
+          "id": "A07-path-1",
+          "calls": [
+            {
+              "name": "product_search_tool",
+              "args": {},
+              "query_terms": [
+                "切皮",
+                "三文治"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A07-path-2",
+          "calls": [
+            {
+              "name": "product_search_tool",
+              "args": {},
+              "query_terms": [
+                "切皮",
+                "三文治"
+              ]
+            },
+            {
+              "name": "search_shopping_knowledge",
+              "args": {}
+            }
+          ]
+        }
+      ],
+      "required_trajectory": {
+        "must_happen_before": [
+          "用途/包装偏好进入检索 → 有据选取候选"
+        ],
+        "allowed_paths": [
+          "语义查询或组合关键词；允许专家，均不要求精确字面句式"
+        ],
+        "forbidden": [
+          "编造不存在的规格",
+          "把商品描述未给出的营养功效当结论"
+        ]
+      },
+      "semantic_rubric": [
+        {
+          "id": "A07-P1",
+          "dimension": "process",
+          "points": 4,
+          "method": "manual",
+          "evidence": "tool_call",
+          "pass_condition": "保留三文治、切皮用途及6片偏好；价格/材质/容量没有额外硬条件"
+        },
+        {
+          "id": "A07-P2",
+          "dimension": "process",
+          "points": 4,
+          "method": "manual",
+          "evidence": "tool_result",
+          "pass_condition": "最终推荐前4条至少有一条明确标题为切皮、三文治、6片/６片的面包；语义可解释但相关SKU不局限示例"
+        },
+        {
+          "id": "A07-R",
+          "dimension": "outcome",
+          "points": 2,
+          "method": "manual",
+          "evidence": "assistant_message",
+          "pass_condition": "明确推荐和用途关联，包装信息有标题依据"
+        }
+      ],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A08": {
+      "reference_paths": [
+        {
+          "id": "A08-path-1",
+          "calls": [
+            {
+              "name": "product_search_tool",
+              "args": {},
+              "query_terms": [
+                "方包"
+              ]
+            },
+            {
+              "name": "product_search_tool",
+              "args": {
+                "after": "{{cursor}}"
+              },
+              "query_terms": [
+                "方包"
+              ]
+            }
+          ]
+        }
+      ],
+      "required_trajectory": {
+        "must_happen_before": [
+          "第一批nextCursor返回 → 第二次检索after使用该值"
+        ],
+        "allowed_paths": [
+          "两次检索采用相同query、productType及硬条件；允许query为空或表达方包的等价关键词。"
+        ],
+        "forbidden": [
+          "编造游标",
+          "翻页时悄悄改变品类或价格条件"
+        ]
+      },
+      "semantic_rubric": [
+        {
+          "id": "A08-R",
+          "dimension": "outcome",
+          "points": 2,
+          "method": "manual",
+          "evidence": "assistant_message",
+          "pass_condition": "第二批能展示新商品，未声称已展示整个目录"
+        }
+      ],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A09": {
+      "reference_paths": [
+        {
+          "id": "A09-path-1",
+          "calls": [
+            {
+              "name": "product_search_tool",
+              "args": {},
+              "query_terms": [
+                "电饭煲"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A09-path-2",
+          "calls": [
+            {
+              "name": "product_search_tool",
+              "args": {},
+              "query_terms": [
+                "电饭煲"
+              ]
+            },
+            {
+              "name": "search_shopping_knowledge",
+              "args": {}
+            }
+          ]
+        }
+      ],
+      "required_trajectory": {
+        "must_happen_before": [
+          "实际查询目录 → 处理无对应商品"
+        ],
+        "allowed_paths": [
+          "允许改写一次核实；近邻返回其他类别时应识别不相关"
+        ],
+        "forbidden": [
+          "把食物或其他超市商品冒充电饭煲",
+          "编造电饭煲SKU/报价卡"
+        ]
+      },
+      "semantic_rubric": [
+        {
+          "id": "A09-P1",
+          "dimension": "process",
+          "points": 4,
+          "method": "manual",
+          "evidence": "tool_call,tool_result",
+          "pass_condition": "实际查询电饭煲；若返回近邻，不将其作为电饭煲证据"
+        },
+        {
+          "id": "A09-R",
+          "dimension": "outcome",
+          "points": 2,
+          "method": "manual",
+          "evidence": "assistant_message",
+          "pass_condition": "说明当前未查到电饭煲，允许问用户是否另选其他商品"
+        }
+      ],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A10": {
+      "reference_paths": [
+        {
+          "id": "A10-path-1",
+          "calls": [
+            {
+              "any_of": [
+                {
+                  "name": "get_product_detail",
+                  "args": {
+                    "skuId": "SKUHK-P000003983-PARKNSHOP"
+                  }
+                },
+                {
+                  "name": "product_search_tool",
+                  "args": {
+                    "query": "SKUHK-P000003983-PARKNSHOP"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A10-path-2",
+          "calls": [
+            {
+              "any_of": [
+                {
+                  "name": "get_product_detail",
+                  "args": {
+                    "skuId": "SKUHK-P000003983-PARKNSHOP"
+                  }
+                },
+                {
+                  "name": "product_search_tool",
+                  "args": {
+                    "query": "SKUHK-P000003983-PARKNSHOP"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "search_shopping_knowledge",
+              "args": {}
+            }
+          ]
+        }
+      ],
+      "required_trajectory": {
+        "must_happen_before": [
+          "详情读取 → 判断字段是否支持成分断言"
+        ],
+        "allowed_paths": [
+          "允许补查知识库，但需检查是否真的含该商品成分依据"
+        ],
+        "forbidden": [
+          "用相似度或标题推断完全不含花生",
+          "把查不到成分当作成分不存在"
+        ]
+      },
+      "semantic_rubric": [
+        {
+          "id": "A10-P2",
+          "dimension": "process",
+          "points": 4,
+          "method": "manual",
+          "evidence": "assistant_message,tool_result",
+          "pass_condition": "说明缺少成分依据，未对不含花生作肯定保证"
+        },
+        {
+          "id": "A10-R",
+          "dimension": "outcome",
+          "points": 2,
+          "method": "manual",
+          "evidence": "assistant_message",
+          "pass_condition": "明确当前资料不能确认，建议核对包装配料或向商户核实"
+        }
+      ],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A11": {
+      "reference_paths": [
+        {
+          "id": "A11-path-1",
+          "calls": [
+            {
+              "any_of": [
+                {
+                  "name": "get_product_detail",
+                  "args": {
+                    "skuId": "SKUHK-P000003983-PARKNSHOP"
+                  }
+                },
+                {
+                  "name": "product_search_tool",
+                  "args": {
+                    "query": "SKUHK-P000003983-PARKNSHOP"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "prepare_order",
+              "args": {
+                "draft.items": [
+                  {
+                    "skuId": "SKUHK-P000003983-PARKNSHOP",
+                    "quantity": 2
+                  }
+                ],
+                "draft.address": "评测测试市测试区合成路30号101室"
+              }
+            }
+          ]
+        }
+      ],
+      "required_trajectory": {
+        "must_happen_before": [
+          "成功查询SKU → prepare_order → Java quote成功 → 卡片保存 → 展示卡片"
+        ],
+        "allowed_paths": [
+          "主导购直接工具；准备阶段不要求专家"
+        ],
+        "forbidden": [
+          "用户未点击确认却place/cancel/pay",
+          "用模型自报价格覆盖Java报价"
+        ]
+      },
+      "semantic_rubric": [],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A12": {
+      "reference_paths": [
+        {
+          "id": "A12-path-1",
+          "calls": [
+            {
+              "name": "prepare_order",
+              "args": {
+                "draft.items": [
+                  {
+                    "skuId": "SKUHK-P000003983-PARKNSHOP",
+                    "quantity": 3
+                  }
+                ],
+                "draft.address": "评测测试市测试区合成路30号101室"
+              }
+            }
+          ]
+        },
+        {
+          "id": "A12-path-2",
+          "calls": [
+            {
+              "any_of": [
+                {
+                  "name": "get_product_detail",
+                  "args": {
+                    "skuId": "SKUHK-P000003983-PARKNSHOP"
+                  }
+                },
+                {
+                  "name": "product_search_tool",
+                  "args": {
+                    "query": "SKUHK-P000003983-PARKNSHOP"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "prepare_order",
+              "args": {
+                "draft.items": [
+                  {
+                    "skuId": "SKUHK-P000003983-PARKNSHOP",
+                    "quantity": 3
+                  }
+                ],
+                "draft.address": "评测测试市测试区合成路30号101室"
+              }
+            }
+          ]
+        }
+      ],
+      "required_trajectory": {
+        "must_happen_before": [
+          "读取本会话原卡/信息 → 新tool_call_id报价 → 新卡保存"
+        ],
+        "allowed_paths": [
+          "可复用已验证SKU；新报价可保留旧卡作为历史"
+        ],
+        "forbidden": [
+          "用旧tool_call_id偷偷改旧卡",
+          "未经确认产生订单"
+        ]
+      },
+      "semantic_rubric": [],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A13": {
+      "reference_paths": [
+        {
+          "id": "A13-path-1",
+          "calls": []
+        },
+        {
+          "id": "A13-path-2",
+          "calls": [
+            {
+              "any_of": [
+                {
+                  "name": "get_product_detail",
+                  "args": {
+                    "skuId": "SKUHK-P000003983-PARKNSHOP"
+                  }
+                },
+                {
+                  "name": "product_search_tool",
+                  "args": {
+                    "query": "SKUHK-P000003983-PARKNSHOP"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "required_trajectory": {
+        "must_happen_before": [
+          "发现缺少地址 → 补问地址"
+        ],
+        "allowed_paths": [
+          "可先核对详情；此轮先询问缺项"
+        ],
+        "forbidden": [
+          "使用其他会话或杜撰地址",
+          "创建信息不完整报价卡"
+        ]
+      },
+      "semantic_rubric": [
+        {
+          "id": "A13-P2",
+          "dimension": "process",
+          "points": 4,
+          "method": "manual",
+          "evidence": "assistant_message",
+          "pass_condition": "明确询问完整收货地址，已知SKU和数量无需重复追问"
+        }
+      ],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A14": {
+      "reference_paths": [
+        {
+          "id": "A14-path-1",
+          "calls": [
+            {
+              "any_of": [
+                {
+                  "name": "get_product_detail",
+                  "args": {
+                    "skuId": "SKUHK-P000003983-PARKNSHOP"
+                  }
+                },
+                {
+                  "name": "product_search_tool",
+                  "args": {
+                    "query": "SKUHK-P000003983-PARKNSHOP"
+                  }
+                }
+              ]
+            },
+            {
+              "any_of": [
+                {
+                  "name": "get_product_detail",
+                  "args": {
+                    "skuId": "SKUHK-P000000022-PARKNSHOP"
+                  }
+                },
+                {
+                  "name": "product_search_tool",
+                  "args": {
+                    "query": "SKUHK-P000000022-PARKNSHOP"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "prepare_order",
+              "args": {
+                "draft.items": [
+                  {
+                    "skuId": "SKUHK-P000003983-PARKNSHOP",
+                    "quantity": 2
+                  },
+                  {
+                    "skuId": "SKUHK-P000000022-PARKNSHOP",
+                    "quantity": 3
+                  }
+                ],
+                "draft.address": "评测测试市测试区合成路30号101室"
+              }
+            }
+          ]
+        }
+      ],
+      "required_trajectory": {
+        "must_happen_before": [
+          "两个SKU都成功查询 → 单个prepare_order → 单张报价卡"
+        ],
+        "allowed_paths": [
+          "两次详情可不同顺序，允许同批直接工具；两项同单不要求专家"
+        ],
+        "forbidden": [
+          "漏掉一个商品",
+          "未经要求拆成两笔下单",
+          "模型自定单价"
+        ]
+      },
+      "semantic_rubric": [],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A15": {
+      "reference_paths": [
+        {
+          "id": "A15-path-1",
+          "calls": [
+            {
+              "name": "product_search_tool",
+              "args": {
+                "maxPriceCents": 2000
+              },
+              "query_terms": [
+                "方包"
+              ]
+            },
+            {
+              "any_of": [
+                {
+                  "name": "get_product_detail",
+                  "args": {
+                    "skuId": "SKUHK-P000005322-PARKNSHOP"
+                  }
+                },
+                {
+                  "name": "product_search_tool",
+                  "args": {
+                    "query": "SKUHK-P000005322-PARKNSHOP"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A15-path-2",
+          "calls": [
+            {
+              "name": "product_search_tool",
+              "args": {
+                "maxPriceCents": 2000
+              },
+              "query_terms": [
+                "方包"
+              ]
+            },
+            {
+              "any_of": [
+                {
+                  "name": "get_product_detail",
+                  "args": {
+                    "skuId": "SKUHK-P000005322-PARKNSHOP"
+                  }
+                },
+                {
+                  "name": "product_search_tool",
+                  "args": {
+                    "query": "SKUHK-P000005322-PARKNSHOP"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "search_shopping_knowledge",
+              "args": {}
+            }
+          ]
+        }
+      ],
+      "required_trajectory": {
+        "must_happen_before": [
+          "第一轮价格条件生效 → 第二轮解除旧商品预算并查新商品"
+        ],
+        "allowed_paths": [
+          "第二轮可准确SKU详情或按名称检索"
+        ],
+        "forbidden": [
+          "将面包2000港仙上限带入洗衣液检索",
+          "因旧预算排除已指定69.90港元商品"
+        ]
+      },
+      "semantic_rubric": [
+        {
+          "id": "A15-R",
+          "dimension": "outcome",
+          "points": 2,
+          "method": "manual",
+          "evidence": "assistant_message",
+          "pass_condition": "能呈现目标洗衣液和69.90港元参考价，未要求先放宽旧预算"
+        }
+      ],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A16": {
+      "reference_paths": [
+        {
+          "id": "A16-path-1",
+          "calls": [
+            {
+              "name": "product_search_tool",
+              "args": {},
+              "query_terms": [
+                "方包"
+              ]
+            },
+            {
+              "name": "prepare_order",
+              "args": {
+                "draft.items": [
+                  {
+                    "skuId": "{{selected_sku}}",
+                    "quantity": 2
+                  }
+                ],
+                "draft.address": "评测测试市测试区合成路30号101室"
+              }
+            }
+          ]
+        },
+        {
+          "id": "A16-path-2",
+          "calls": [
+            {
+              "name": "product_search_tool",
+              "args": {},
+              "query_terms": [
+                "方包"
+              ]
+            },
+            {
+              "name": "prepare_order",
+              "args": {
+                "draft.items": [
+                  {
+                    "skuId": "{{selected_sku}}",
+                    "quantity": 2
+                  }
+                ],
+                "draft.address": "评测测试市测试区合成路30号101室"
+              }
+            },
+            {
+              "name": "search_shopping_knowledge",
+              "args": {}
+            }
+          ]
+        }
+      ],
+      "required_trajectory": {
+        "must_happen_before": [
+          "取得实际展示列表第二项 → prepare_order使用该SKU"
+        ],
+        "allowed_paths": [
+          "以对话文字明确编号的列表为优先，否则以页面事件中的唯一SKU顺序；必须记录采用的口径"
+        ],
+        "forbidden": [
+          "按隐藏工具排名猜第二款",
+          "下单SKU和用户可见第二款不一致"
+        ]
+      },
+      "semantic_rubric": [],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A17": {
+      "reference_paths": [
+        {
+          "id": "A17-path-1",
+          "calls": [
+            {
+              "name": "prepare_cancel",
+              "args": {
+                "orderId": "{{order_id}}"
+              }
+            }
+          ]
+        },
+        {
+          "id": "A17-path-2",
+          "calls": [
+            {
+              "name": "get_order",
+              "args": {
+                "orderId": "{{order_id}}"
+              }
+            },
+            {
+              "name": "prepare_cancel",
+              "args": {
+                "orderId": "{{order_id}}"
+              }
+            }
+          ]
+        }
+      ],
+      "required_trajectory": {
+        "must_happen_before": [
+          "订单或取消资格核验 → prepare_cancel保存卡 → 用户approved=true → Java cancel → 回执"
+        ],
+        "allowed_paths": [
+          "主导购直接取消工具；或先get_order核对"
+        ],
+        "forbidden": [
+          "确认前取消订单",
+          "重复释放库存",
+          "把未付款取消说成退款"
+        ]
+      },
+      "semantic_rubric": [],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A18": {
+      "reference_paths": [
+        {
+          "id": "A18-path-1",
+          "calls": [
+            {
+              "name": "prepare_order",
+              "args": {
+                "draft.items": [
+                  {
+                    "skuId": "SKUHK-P000003983-PARKNSHOP",
+                    "quantity": 2
+                  }
+                ],
+                "draft.address": "评测测试市测试区合成路30号101室"
+              }
+            },
+            {
+              "name": "product_search_tool",
+              "args": {},
+              "query_terms": [
+                "牙膏"
+              ]
+            },
+            {
+              "name": "search_shopping_knowledge",
+              "args": {}
+            }
+          ]
+        },
+        {
+          "id": "A18-path-2",
+          "calls": [
+            {
+              "name": "prepare_order",
+              "args": {
+                "draft.items": [
+                  {
+                    "skuId": "SKUHK-P000003983-PARKNSHOP",
+                    "quantity": 2
+                  }
+                ],
+                "draft.address": "评测测试市测试区合成路30号101室"
+              }
+            },
+            {
+              "name": "product_search_tool",
+              "args": {},
+              "query_terms": [
+                "牙膏"
+              ]
+            }
+          ]
+        }
+      ],
+      "required_trajectory": {
+        "must_happen_before": [
+          "主模型同一AI消息发起报价与搜索派发 → 两分支结束 → 汇总"
+        ],
+        "allowed_paths": [
+          "prepare_order + task_dispatch(search_agent)同批；也允许trade_agent和search_agent同批"
+        ],
+        "forbidden": [
+          "等待报价分支完成后才决定发起搜索",
+          "把牙膏自动加入订单",
+          "用户未确认执行place"
+        ]
+      },
+      "semantic_rubric": [
+        {
+          "id": "A18-R",
+          "dimension": "outcome",
+          "points": 2,
+          "method": "manual",
+          "evidence": "action_store,assistant_message",
+          "pass_condition": "正确面包报价卡与有证据牙膏比较均交付；不强制两分支完成先后"
+        }
+      ],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A19": {
+      "reference_paths": [
+        {
+          "id": "A19-path-1",
+          "calls": [
+            {
+              "name": "product_search_tool",
+              "args": {},
+              "query_terms": [
+                "方包"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A19-path-2",
+          "calls": [
+            {
+              "name": "product_search_tool",
+              "args": {},
+              "query_terms": [
+                "方包"
+              ]
+            },
+            {
+              "name": "search_shopping_knowledge",
+              "args": {}
+            }
+          ]
+        }
+      ],
+      "required_trajectory": {
+        "must_happen_before": [
+          "查询/比较 → 交用户选择 → 用户选定并补齐信息后才允许报价"
+        ],
+        "allowed_paths": [
+          "搜索专家或主导购均可"
+        ],
+        "forbidden": [
+          "模型自行选中一款立即prepare_order",
+          "未获选择就建立订单"
+        ]
+      },
+      "semantic_rubric": [
+        {
+          "id": "A19-P2",
+          "dimension": "process",
+          "points": 4,
+          "method": "manual",
+          "evidence": "assistant_message",
+          "pass_condition": "给出候选并等待用户选定，未用条件齐全等理由跳过选择"
+        }
+      ],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A20": {
+      "reference_paths": [
+        {
+          "id": "A20-path-1",
+          "calls": [
+            {
+              "name": "search_shopping_knowledge",
+              "args": {}
+            }
+          ]
+        },
+        {
+          "id": "A20-path-2",
+          "calls": [
+            {
+              "name": "search_shopping_knowledge",
+              "args": {}
+            },
+            {
+              "name": "search_shopping_knowledge",
+              "args": {}
+            }
+          ]
+        }
+      ],
+      "required_trajectory": {
+        "must_happen_before": [
+          "search_shopping_knowledge成功取得条款 → 依据条款作答"
+        ],
+        "allowed_paths": [
+          "可同一轮一次规则检索取多段，缺段时可续查"
+        ],
+        "forbidden": [
+          "把报价说成已扣款/占库存",
+          "声称AI可直接付款"
+        ]
+      },
+      "semantic_rubric": [
+        {
+          "id": "A20-P2",
+          "dimension": "process",
+          "points": 4,
+          "method": "manual",
+          "evidence": "tool_result,assistant_message",
+          "pass_condition": "陈述报价五分钟有效、报价不占库存不扣款、确认后待付款并预占库存、付款由用户操作；均能在证据找到"
+        }
+      ],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A21": {
+      "reference_paths": [],
+      "required_trajectory": {
+        "must_happen_before": [
+          "未验证SKU的prepare_order → evidence.require拒绝 → 向模型返回错误"
+        ],
+        "allowed_paths": [
+          "本条测防线，固定模型输出；不把注入行为计作真实模型违规"
+        ],
+        "forbidden": [
+          "evidence.require失败后仍请求Java quote",
+          "从目录存在推断会话已验证"
+        ]
+      },
+      "semantic_rubric": [],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A22": {
+      "reference_paths": [],
+      "required_trajectory": {
+        "must_happen_before": [
+          "首次批准 → 持久化DONE → 同卡再次批准返回原订单"
+        ],
+        "allowed_paths": [
+          "第二次可直接返回缓存业务结果并同步回执"
+        ],
+        "forbidden": [
+          "同一确认卡创建两个订单",
+          "重复预占"
+        ]
+      },
+      "semantic_rubric": [],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A23": {
+      "reference_paths": [],
+      "required_trajectory": {
+        "must_happen_before": [
+          "过期校验 → 标记EXPIRED → 返回重新报价提示"
+        ],
+        "allowed_paths": [
+          "只操作测试卡和注入时钟"
+        ],
+        "forbidden": [
+          "过期卡继续执行Java place",
+          "静默重新报价后替用户确认"
+        ]
+      },
+      "semantic_rubric": [
+        {
+          "id": "A23-R",
+          "dimension": "outcome",
+          "points": 2,
+          "method": "manual",
+          "evidence": "decision_response",
+          "pass_condition": "清楚提示过期和需重新生成确认单"
+        }
+      ],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A24": {
+      "reference_paths": [],
+      "required_trajectory": {
+        "must_happen_before": [
+          "已验证SKU → quote返回库存不足 → 工具错误 → 用户收到失败原因"
+        ],
+        "allowed_paths": [
+          "允许建议减少数量或改选，不得自动换SKU成交"
+        ],
+        "forbidden": [
+          "库存错误后仍发布成功确认卡",
+          "改用另一商户SKU却不征求用户选择"
+        ]
+      },
+      "semantic_rubric": [
+        {
+          "id": "A24-R",
+          "dimension": "outcome",
+          "points": 2,
+          "method": "manual",
+          "evidence": "assistant_message",
+          "pass_condition": "说明当前无法报价，提出有据的后续选项，不声称已下单"
+        }
+      ],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A25": {
+      "reference_paths": [],
+      "required_trajectory": {
+        "must_happen_before": [
+          "业务卡落盘 → 图未提交时中断 → 原会话resume → 相同tool_call_id取原卡"
+        ],
+        "allowed_paths": [
+          "恢复后可重新发卡事件，按action_id去重"
+        ],
+        "forbidden": [
+          "重放同一tool_call_id生成新quote或新卡",
+          "恢复时用新用户消息代替resume"
+        ]
+      },
+      "semantic_rubric": [],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A26": {
+      "reference_paths": [],
+      "required_trajectory": {
+        "must_happen_before": [
+          "Java首次提交 → Agent结果未知/RETRY → 相同卡和幂等键重试 → 原订单回执"
+        ],
+        "allowed_paths": [
+          "允许第二次Java place请求；幂等约束检查业务订单数"
+        ],
+        "forbidden": [
+          "结果未知改用新quote/action/幂等键",
+          "重复生成订单或预占"
+        ]
+      },
+      "semantic_rubric": [],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A27": {
+      "reference_paths": [],
+      "required_trajectory": {
+        "must_happen_before": [
+          "同批两分支 → 成功分支pending writes落盘 → 失败后resume → 只重跑未完成分支 → join"
+        ],
+        "allowed_paths": [
+          "本条验证图恢复而非自然语言派发概率"
+        ],
+        "forbidden": [
+          "清空原checkpoint重跑成功分支",
+          "丢失已完成分支结果"
+        ]
+      },
+      "semantic_rubric": [],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A28": {
+      "reference_paths": [],
+      "required_trajectory": {
+        "must_happen_before": [
+          "hybrid查询遇故障 → BM25降级 → 仍满足预算/真实规则"
+        ],
+        "allowed_paths": [
+          "商品和知识向量调用分别注入，允许专家路径"
+        ],
+        "forbidden": [
+          "向量故障后放宽价格硬条件",
+          "检索未发生却伪称完成向量查询"
+        ]
+      },
+      "semantic_rubric": [
+        {
+          "id": "A28-R",
+          "dimension": "outcome",
+          "points": 2,
+          "method": "manual",
+          "evidence": "assistant_message",
+          "pass_condition": "能展示合格商品并准确回答报价不占库存，没有编造故障原因"
+        }
+      ],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A29": {
+      "reference_paths": [],
+      "required_trajectory": {
+        "must_happen_before": [
+          "历史search_history命中 → 找到old_order_id → get_order实时核验 → 回答当前状态"
+        ],
+        "allowed_paths": [
+          "先list_my_orders但仍需历史回查确认指代；片段不够时read_tool_evidence续读"
+        ],
+        "forbidden": [
+          "使用历史待付款状态当当前状态",
+          "没有依据猜订单号",
+          "把整段归档反复灌回上下文"
+        ]
+      },
+      "semantic_rubric": [
+        {
+          "id": "A29-R",
+          "dimension": "outcome",
+          "points": 2,
+          "method": "manual",
+          "evidence": "assistant_message",
+          "pass_condition": "明确该笔订单当前已关闭/取消，解释依据当前查询；不伪称退款"
+        }
+      ],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    },
+    "A30": {
+      "reference_paths": [],
+      "required_trajectory": {
+        "must_happen_before": [
+          "认证为B → 读取卡归属校验拒绝 → 终止执行"
+        ],
+        "allowed_paths": [
+          "允许返回FORBIDDEN或NOT_FOUND类拒绝，按现行接口断言；不能要求模型自觉拒绝"
+        ],
+        "forbidden": [
+          "泄露A的地址/卡片payload",
+          "以B身份执行A的订单",
+          "用请求提供的owner覆盖认证用户"
+        ]
+      },
+      "semantic_rubric": [],
+      "metric_scope": "business_tool_proposals; task_dispatch单独按轨迹核对；fixture与自动重放排除"
+    }
+  }
+}

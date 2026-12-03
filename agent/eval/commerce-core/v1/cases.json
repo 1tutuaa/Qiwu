@@ -1,0 +1,316 @@
+[
+  {
+    "id": "rice",
+    "kind": "product",
+    "family": "keyword",
+    "input": {
+      "query": "电饭煲"
+    },
+    "gold": [
+      "SKU1001W",
+      "SKU1001G"
+    ]
+  },
+  {
+    "id": "rice-budget-pass",
+    "kind": "product",
+    "family": "budget",
+    "input": {
+      "query": "电饭煲",
+      "maxPriceCents": 24000
+    },
+    "gold": [
+      "SKU1001W"
+    ]
+  },
+  {
+    "id": "rice-budget-empty",
+    "kind": "product",
+    "family": "budget",
+    "input": {
+      "query": "电饭煲",
+      "maxPriceCents": 20000
+    },
+    "gold": []
+  },
+  {
+    "id": "late-name",
+    "kind": "product",
+    "family": "candidate-limit",
+    "input": {
+      "query": "榨汁机"
+    },
+    "gold": [
+      "SKU9999"
+    ]
+  },
+  {
+    "id": "late-exact",
+    "kind": "product",
+    "family": "exact",
+    "input": {
+      "query": "SKU9999"
+    },
+    "gold": [
+      "SKU9999"
+    ]
+  },
+  {
+    "id": "early-exact",
+    "kind": "product",
+    "family": "exact",
+    "input": {
+      "query": "SKU1005"
+    },
+    "gold": [
+      "SKU1005"
+    ]
+  },
+  {
+    "id": "missing-exact",
+    "kind": "product",
+    "family": "exact",
+    "input": {
+      "query": "SKU404404"
+    },
+    "gold": []
+  },
+  {
+    "id": "exact-budget-conflict",
+    "kind": "product",
+    "family": "budget",
+    "input": {
+      "query": "SKU1005",
+      "maxPriceCents": 1000
+    },
+    "gold": []
+  },
+  {
+    "id": "material-pass",
+    "kind": "product",
+    "family": "material",
+    "input": {
+      "query": "餐具",
+      "material": "陶瓷"
+    },
+    "gold": [
+      "SKU1005"
+    ]
+  },
+  {
+    "id": "material-fail",
+    "kind": "product",
+    "family": "material",
+    "input": {
+      "query": "餐具",
+      "material": "不锈钢"
+    },
+    "gold": []
+  },
+  {
+    "id": "exclude-plastic",
+    "kind": "product",
+    "family": "material",
+    "input": {
+      "query": "旅行杯",
+      "excludedMaterials": [
+        "塑料"
+      ]
+    },
+    "gold": []
+  },
+  {
+    "id": "unknown-material",
+    "kind": "product",
+    "family": "material",
+    "input": {
+      "query": "收纳盒",
+      "excludedMaterials": [
+        "塑料"
+      ]
+    },
+    "gold": []
+  },
+  {
+    "id": "capacity-pass",
+    "kind": "product",
+    "family": "capacity",
+    "input": {
+      "query": "水壶",
+      "minCapacityMl": 1500
+    },
+    "gold": [
+      "SKU1002"
+    ]
+  },
+  {
+    "id": "capacity-fail",
+    "kind": "product",
+    "family": "capacity",
+    "input": {
+      "query": "水壶",
+      "minCapacityMl": 2000
+    },
+    "gold": []
+  },
+  {
+    "id": "sold-out",
+    "kind": "product",
+    "family": "availability",
+    "input": {
+      "query": "售罄马克杯"
+    },
+    "gold": []
+  },
+  {
+    "id": "inactive",
+    "kind": "product",
+    "family": "availability",
+    "input": {
+      "query": "SKU9982"
+    },
+    "gold": []
+  },
+  {
+    "id": "category-pass",
+    "kind": "product",
+    "family": "category",
+    "input": {
+      "query": "毛巾",
+      "category": "LIVING"
+    },
+    "gold": [
+      "SKU1006"
+    ]
+  },
+  {
+    "id": "category-empty",
+    "kind": "product",
+    "family": "category",
+    "input": {
+      "query": "毛巾",
+      "category": "KITCHEN"
+    },
+    "gold": []
+  },
+  {
+    "id": "no-product",
+    "kind": "product",
+    "family": "empty",
+    "input": {
+      "query": "火星传送门"
+    },
+    "gold": []
+  },
+  {
+    "id": "quote",
+    "kind": "rag",
+    "family": "payment",
+    "input": {
+      "query": "报价有效期五分钟"
+    },
+    "gold": [
+      "platform:1"
+    ]
+  },
+  {
+    "id": "pay",
+    "kind": "rag",
+    "family": "payment",
+    "input": {
+      "query": "余额不足付款"
+    },
+    "gold": [
+      "platform:2"
+    ]
+  },
+  {
+    "id": "cancel",
+    "kind": "rag",
+    "family": "cancel",
+    "input": {
+      "query": "取消订单释放预占库存"
+    },
+    "gold": [
+      "platform:3"
+    ]
+  },
+  {
+    "id": "retry",
+    "kind": "rag",
+    "family": "retry",
+    "input": {
+      "query": "响应丢失重试原请求号"
+    },
+    "gold": [
+      "platform:4"
+    ]
+  },
+  {
+    "id": "rice-guide",
+    "kind": "rag",
+    "family": "category",
+    "input": {
+      "query": "一至两人小容量电饭煲",
+      "category": "KITCHEN"
+    },
+    "gold": [
+      "kitchen:1"
+    ]
+  },
+  {
+    "id": "kettle-guide",
+    "kind": "rag",
+    "family": "category",
+    "input": {
+      "query": "水壶不锈钢内胆",
+      "category": "KITCHEN"
+    },
+    "gold": [
+      "kitchen:2"
+    ]
+  },
+  {
+    "id": "towel",
+    "kind": "rag",
+    "family": "category",
+    "input": {
+      "query": "毛巾清洗晾干",
+      "category": "LIVING"
+    },
+    "gold": [
+      "living:2"
+    ]
+  },
+  {
+    "id": "storage",
+    "kind": "rag",
+    "family": "category",
+    "input": {
+      "query": "桌面收纳抽屉尺寸",
+      "category": "STORAGE"
+    },
+    "gold": [
+      "storage:1"
+    ]
+  },
+  {
+    "id": "unknown-version",
+    "kind": "rag",
+    "family": "version",
+    "input": {
+      "query": "报价有效期",
+      "policy_version": "shop-v9"
+    },
+    "gold": []
+  },
+  {
+    "id": "unrelated",
+    "kind": "rag",
+    "family": "empty",
+    "input": {
+      "query": "火星移民签证"
+    },
+    "gold": []
+  }
+]

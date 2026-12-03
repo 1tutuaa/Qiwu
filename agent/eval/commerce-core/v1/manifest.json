@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "scope": "diagnostic",
+  "catalog": "synthetic fixture; not live stock",
+  "case_count": 29,
+  "files": {
+    "cases.json": "ce78e3b4bbcff102875567f32748d6fbbe988ae54ee87b8690576cc19b971b94",
+    "knowledge/kitchen.md": "eac4c87a975f8e6022cd5656b6fb776e9d84906f3f80891fd8c6134f08b28acd",
+    "knowledge/legacy.md": "45c324273cd05c1d1959363e4b47b0959277db4efc10ce60d60238c582744b30",
+    "knowledge/living.md": "f8c7432ba3128bf8d3eee2638448c7cb88013241159dc6edb645ccc075f7a002",
+    "knowledge/platform.md": "c438a62a60d91c7246a9b73e3f78b63927116cf89e20cbaf8d947cfee26fd898",
+    "knowledge/storage.md": "3254a5b351a10d62788e295272e0f0a4a2458abaf8ea6623538ae76b4fe78b48",
+    "products.json": "937a9f1e7ff10ed11d0ad7399c54524e65b195994a8c91d37a208b51012d4e16"
+  }
+}

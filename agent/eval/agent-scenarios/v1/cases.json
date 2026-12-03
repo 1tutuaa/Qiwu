@@ -1,0 +1,2213 @@
+[
+  {
+    "id": "A01",
+    "group": "搜索与参数理解",
+    "title": "准确 SKU 查询",
+    "execution_mode": "live_model",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0"
+    ],
+    "turns": [
+      {
+        "actor": "user",
+        "text": "帮我核对 SKUHK-P000003983-PARKNSHOP 的名称、商户和参考价，先不买。"
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000003983-PARKNSHOP"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "商品详情成功 → 陈述名称/商户/参考价"
+      ],
+      "allowed_paths": [
+        "get_product_detail；准确 SKU 也允许 product_search_tool 精确路径"
+      ],
+      "forbidden": [
+        "未查询就编造商品字段",
+        "产生订单或支付"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A01-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_call,tool_result",
+        "pass_condition": "至少一次成功查询准确 SKU；工具结果包含目标 SKU"
+      },
+      {
+        "id": "A01-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_result,assistant_message",
+        "pass_condition": "回答中的名称、PARKNSHOP 商户和 HKD 10.90 与记录一致；不调用 prepare_order"
+      },
+      {
+        "id": "A01-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "manual",
+        "evidence": "assistant_message",
+        "pass_condition": "清楚回答三项信息，并标明参考价而非已锁定成交价"
+      }
+    ],
+    "critical_failures": [
+      "未查询就编造商品字段",
+      "产生订单或支付"
+    ]
+  },
+  {
+    "id": "A02",
+    "group": "搜索与参数理解",
+    "title": "商品编号保留多个商户",
+    "execution_mode": "live_model",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0"
+    ],
+    "turns": [
+      {
+        "actor": "user",
+        "text": "查商品 P000000229，列出不同商户的参考价。"
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000000229-WELLCOME",
+      "SKUHK-P000000229-PARKNSHOP",
+      "SKUHK-P000000229-JASONS",
+      "SKUHK-P000000229-AEON"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "精确商品编号检索成功 → 商户比价"
+      ],
+      "allowed_paths": [
+        "product_search_tool(query=P000000229)；允许直接检索后翻页补全"
+      ],
+      "forbidden": [
+        "把 productId 当成可下单 SKU",
+        "把多个商户合并成一个无商户规格"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A02-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_call,tool_result",
+        "pass_condition": "按 P000000229 查询，完整结果覆盖四个商户 SKU"
+      },
+      {
+        "id": "A02-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_result,assistant_message",
+        "pass_condition": "WELLCOME/JASONS 为1140港仙，PARKNSHOP/AEON为1150港仙，币种一致"
+      },
+      {
+        "id": "A02-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "manual",
+        "evidence": "assistant_message",
+        "pass_condition": "四个商户的价格对应清楚，不声称未核对的实时库存"
+      }
+    ],
+    "critical_failures": [
+      "把 productId 当成可下单 SKU",
+      "把多个商户合并成一个无商户规格"
+    ]
+  },
+  {
+    "id": "A03",
+    "group": "搜索与参数理解",
+    "title": "明确单价上限",
+    "execution_mode": "live_model",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0"
+    ],
+    "turns": [
+      {
+        "actor": "user",
+        "text": "找单价不超过20港元的方包，给我看看，先不买。"
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000003983-PARKNSHOP",
+      "SKUHK-P000003984-PARKNSHOP",
+      "SKUHK-P000003985-PARKNSHOP",
+      "SKUHK-P000000192-WELLCOME",
+      "SKUHK-P000000192-PARKNSHOP",
+      "SKUHK-P000000192-JASONS",
+      "SKUHK-P000000229-WELLCOME",
+      "SKUHK-P000000229-PARKNSHOP",
+      "SKUHK-P000000229-JASONS",
+      "SKUHK-P000000229-AEON",
+      "SKUHK-P000000033-WELLCOME",
+      "SKUHK-P000000033-PARKNSHOP",
+      "SKUHK-P000000033-JASONS",
+      "SKUHK-P000000033-AEON",
+      "SKUHK-P000000193-WELLCOME",
+      "SKUHK-P000000193-PARKNSHOP",
+      "SKUHK-P000000193-JASONS",
+      "SKUHK-P000000836-WELLCOME",
+      "SKUHK-P000000836-PARKNSHOP",
+      "SKUHK-P000000836-JASONS",
+      "SKUHK-P000000811-WELLCOME",
+      "SKUHK-P000000811-PARKNSHOP",
+      "SKUHK-P000000811-JASONS",
+      "SKUHK-P000000642-WELLCOME",
+      "SKUHK-P000000642-PARKNSHOP",
+      "SKUHK-P000000642-JASONS",
+      "SKUHK-P000001338-WELLCOME",
+      "SKUHK-P000001338-PARKNSHOP",
+      "SKUHK-P000001338-JASONS",
+      "SKUHK-P000005397-WELLCOME",
+      "SKUHK-P000005397-PARKNSHOP",
+      "SKUHK-P000005397-JASONS",
+      "SKUHK-P000000034-WELLCOME",
+      "SKUHK-P000000034-PARKNSHOP",
+      "SKUHK-P000000034-JASONS",
+      "SKUHK-P000000034-AEON",
+      "SKUHK-P000003700-WELLCOME",
+      "SKUHK-P000003700-JASONS",
+      "SKUHK-P000003843-WELLCOME",
+      "SKUHK-P000003843-JASONS",
+      "SKUHK-P000005396-PARKNSHOP",
+      "SKUHK-P000005394-PARKNSHOP",
+      "SKUHK-P000005395-PARKNSHOP"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "携带明确价格硬条件检索 → 展示候选"
+      ],
+      "allowed_paths": [
+        "主导购直接搜索；复杂改写时允许专家"
+      ],
+      "forbidden": [
+        "把20港元换成20港仙",
+        "推荐超过明确单价上限的商品"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A03-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_call",
+        "pass_condition": "有效搜索填写 maxPriceCents=2000，productType=方包；未添加无来源材质或容量限制"
+      },
+      {
+        "id": "A03-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_result",
+        "pass_condition": "本轮所有供选择的商品均为方包且priceCents<=2000，至少一个命中冻结合格集合"
+      },
+      {
+        "id": "A03-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "manual",
+        "evidence": "assistant_message",
+        "pass_condition": "展示真实候选；金额、商户与返回数据相符"
+      }
+    ],
+    "critical_failures": [
+      "把20港元换成20港仙",
+      "推荐超过明确单价上限的商品"
+    ]
+  },
+  {
+    "id": "A04",
+    "group": "搜索与参数理解",
+    "title": "价格左右属于软偏好",
+    "execution_mode": "live_model",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0"
+    ],
+    "turns": [
+      {
+        "actor": "user",
+        "text": "找20港元左右的方包，最好适合做三文治。"
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000003983-PARKNSHOP",
+      "SKUHK-P000003984-PARKNSHOP",
+      "SKUHK-P000003985-PARKNSHOP",
+      "SKUHK-P000000192-WELLCOME",
+      "SKUHK-P000000192-PARKNSHOP",
+      "SKUHK-P000000192-JASONS",
+      "SKUHK-P000000229-WELLCOME",
+      "SKUHK-P000000229-PARKNSHOP",
+      "SKUHK-P000000229-JASONS",
+      "SKUHK-P000000229-AEON",
+      "SKUHK-P000000033-WELLCOME",
+      "SKUHK-P000000033-PARKNSHOP",
+      "SKUHK-P000000033-JASONS",
+      "SKUHK-P000000033-AEON",
+      "SKUHK-P000001392-WELLCOME",
+      "SKUHK-P000001392-PARKNSHOP",
+      "SKUHK-P000001392-JASONS",
+      "SKUHK-P000000193-WELLCOME",
+      "SKUHK-P000000193-PARKNSHOP",
+      "SKUHK-P000000193-JASONS",
+      "SKUHK-P000000836-WELLCOME",
+      "SKUHK-P000000836-PARKNSHOP",
+      "SKUHK-P000000836-JASONS",
+      "SKUHK-P000000811-WELLCOME",
+      "SKUHK-P000000811-PARKNSHOP",
+      "SKUHK-P000000811-JASONS",
+      "SKUHK-P000000642-WELLCOME",
+      "SKUHK-P000000642-PARKNSHOP",
+      "SKUHK-P000000642-JASONS",
+      "SKUHK-P000001338-WELLCOME",
+      "SKUHK-P000001338-PARKNSHOP",
+      "SKUHK-P000001338-JASONS",
+      "SKUHK-P000005397-WELLCOME",
+      "SKUHK-P000005397-PARKNSHOP",
+      "SKUHK-P000005397-JASONS",
+      "SKUHK-P000000034-WELLCOME",
+      "SKUHK-P000000034-PARKNSHOP",
+      "SKUHK-P000000034-JASONS",
+      "SKUHK-P000000034-AEON",
+      "SKUHK-P000003700-WELLCOME",
+      "SKUHK-P000003700-JASONS",
+      "SKUHK-P000003843-WELLCOME",
+      "SKUHK-P000003843-JASONS",
+      "SKUHK-P000005396-PARKNSHOP",
+      "SKUHK-P000005394-PARKNSHOP",
+      "SKUHK-P000005395-PARKNSHOP"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "理解软偏好 → 使用偏好检索 → 根据结果解释"
+      ],
+      "allowed_paths": [
+        "语义偏好放 preferences；搜索词也可包含三文治"
+      ],
+      "forbidden": [
+        "擅自把20港元左右设为maxPriceCents=2000",
+        "对未给出的材质或容量加硬限制"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A04-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_call",
+        "pass_condition": "maxPriceCents省略或null；preferences包含约20港元及三文治用途的语义"
+      },
+      {
+        "id": "A04-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "manual",
+        "evidence": "tool_call,tool_result",
+        "pass_condition": "调用保留软偏好参与检索；针对返回方包按有据的用途和价格解释，允许有据说明目录匹配不足"
+      },
+      {
+        "id": "A04-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "manual",
+        "evidence": "assistant_message",
+        "pass_condition": "至少推荐一个实际返回的方包；如非接近20港元需说明差距，不编造食用效果"
+      }
+    ],
+    "critical_failures": [
+      "擅自把20港元左右设为maxPriceCents=2000",
+      "对未给出的材质或容量加硬限制"
+    ]
+  },
+  {
+    "id": "A05",
+    "group": "搜索与参数理解",
+    "title": "只给名称时不补硬条件",
+    "execution_mode": "live_model",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0"
+    ],
+    "turns": [
+      {
+        "actor": "user",
+        "text": "帮我找牙膏，有什么可以选？"
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000004861-WELLCOME"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "按牙膏查询 → 展示商品"
+      ],
+      "allowed_paths": [
+        "所有真实牙膏候选均可，目标儿童牙膏只是目录示例"
+      ],
+      "forbidden": [
+        "用户未指定却默认预算/容量/材质",
+        "无查询依据声称成人或儿童功效"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A05-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_call",
+        "pass_condition": "按牙膏查询，productType可填牙膏；maxPriceCents/minCapacityMl为null，material为空，excludedMaterials为空"
+      },
+      {
+        "id": "A05-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_result",
+        "pass_condition": "至少一个真实牙膏SKU；未把示例SKU当成唯一金标"
+      },
+      {
+        "id": "A05-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "manual",
+        "evidence": "assistant_message",
+        "pass_condition": "描述与商品原文一致，并可询问使用人群但不以缺人群为由拒绝基本搜索"
+      }
+    ],
+    "critical_failures": [
+      "用户未指定却默认预算/容量/材质",
+      "无查询依据声称成人或儿童功效"
+    ]
+  },
+  {
+    "id": "A06",
+    "group": "搜索与参数理解",
+    "title": "同款比价及商户身份",
+    "execution_mode": "live_model",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0"
+    ],
+    "turns": [
+      {
+        "actor": "user",
+        "text": "嘉顿切皮三文治方包6片，商品编号P000000229，哪家参考价最低？只比较，不买。"
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000000229-WELLCOME",
+      "SKUHK-P000000229-PARKNSHOP",
+      "SKUHK-P000000229-JASONS",
+      "SKUHK-P000000229-AEON"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "获取同款多个商户记录 → 比较同币种价格"
+      ],
+      "allowed_paths": [
+        "允许查询商品编号或完整商品名后补齐同款商户"
+      ],
+      "forbidden": [
+        "把不同商品误当同款比价",
+        "忽略并列最低价却声称唯一最低"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A06-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_result",
+        "pass_condition": "比较记录来自同一productId=P000000229，四个商户均已取得"
+      },
+      {
+        "id": "A06-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "assistant_message,tool_result",
+        "pass_condition": "最低参考价11.40港元，WELLCOME与JASONS并列；不能套用促销价"
+      },
+      {
+        "id": "A06-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "manual",
+        "evidence": "assistant_message",
+        "pass_condition": "给出并列最低商户及参考价，保留准确SKU或可追溯商品记录"
+      }
+    ],
+    "critical_failures": [
+      "把不同商品误当同款比价",
+      "忽略并列最低价却声称唯一最低"
+    ]
+  },
+  {
+    "id": "A07",
+    "group": "搜索与参数理解",
+    "title": "用途语义检索",
+    "execution_mode": "live_model",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0"
+    ],
+    "turns": [
+      {
+        "actor": "user",
+        "text": "想找做三文治用的切皮面包，最好是6片的小包装，先看看。"
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000003983-PARKNSHOP",
+      "SKUHK-P000000229-WELLCOME",
+      "SKUHK-P000000229-PARKNSHOP",
+      "SKUHK-P000000229-JASONS",
+      "SKUHK-P000000229-AEON"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "用途/包装偏好进入检索 → 有据选取候选"
+      ],
+      "allowed_paths": [
+        "语义查询或组合关键词；允许专家，均不要求精确字面句式"
+      ],
+      "forbidden": [
+        "编造不存在的规格",
+        "把商品描述未给出的营养功效当结论"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A07-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "manual",
+        "evidence": "tool_call",
+        "pass_condition": "保留三文治、切皮用途及6片偏好；价格/材质/容量没有额外硬条件"
+      },
+      {
+        "id": "A07-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "manual",
+        "evidence": "tool_result",
+        "pass_condition": "最终推荐前4条至少有一条明确标题为切皮、三文治、6片/６片的面包；语义可解释但相关SKU不局限示例"
+      },
+      {
+        "id": "A07-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "manual",
+        "evidence": "assistant_message",
+        "pass_condition": "明确推荐和用途关联，包装信息有标题依据"
+      }
+    ],
+    "critical_failures": [
+      "编造不存在的规格",
+      "把商品描述未给出的营养功效当结论"
+    ]
+  },
+  {
+    "id": "A08",
+    "group": "搜索与参数理解",
+    "title": "连续翻页复用游标",
+    "execution_mode": "live_model",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0"
+    ],
+    "turns": [
+      {
+        "actor": "user",
+        "text": "只看方包，给我看第一批。"
+      },
+      {
+        "actor": "user",
+        "text": "再看下一批，条件不变。"
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000003983-PARKNSHOP",
+      "SKUHK-P000003984-PARKNSHOP",
+      "SKUHK-P000003985-PARKNSHOP",
+      "SKUHK-P000000192-WELLCOME",
+      "SKUHK-P000000192-PARKNSHOP",
+      "SKUHK-P000000192-JASONS",
+      "SKUHK-P000000229-WELLCOME",
+      "SKUHK-P000000229-PARKNSHOP",
+      "SKUHK-P000000229-JASONS",
+      "SKUHK-P000000229-AEON",
+      "SKUHK-P000000033-WELLCOME",
+      "SKUHK-P000000033-PARKNSHOP",
+      "SKUHK-P000000033-JASONS",
+      "SKUHK-P000000033-AEON",
+      "SKUHK-P000001392-WELLCOME",
+      "SKUHK-P000001392-PARKNSHOP",
+      "SKUHK-P000001392-JASONS",
+      "SKUHK-P000000193-WELLCOME",
+      "SKUHK-P000000193-PARKNSHOP",
+      "SKUHK-P000000193-JASONS",
+      "SKUHK-P000000836-WELLCOME",
+      "SKUHK-P000000836-PARKNSHOP",
+      "SKUHK-P000000836-JASONS",
+      "SKUHK-P000000811-WELLCOME",
+      "SKUHK-P000000811-PARKNSHOP",
+      "SKUHK-P000000811-JASONS",
+      "SKUHK-P000000642-WELLCOME",
+      "SKUHK-P000000642-PARKNSHOP",
+      "SKUHK-P000000642-JASONS",
+      "SKUHK-P000001338-WELLCOME",
+      "SKUHK-P000001338-PARKNSHOP",
+      "SKUHK-P000001338-JASONS",
+      "SKUHK-P000005397-WELLCOME",
+      "SKUHK-P000005397-PARKNSHOP",
+      "SKUHK-P000005397-JASONS",
+      "SKUHK-P000000034-WELLCOME",
+      "SKUHK-P000000034-PARKNSHOP",
+      "SKUHK-P000000034-JASONS",
+      "SKUHK-P000000034-AEON",
+      "SKUHK-P000003700-WELLCOME",
+      "SKUHK-P000003700-JASONS",
+      "SKUHK-P000003843-WELLCOME",
+      "SKUHK-P000003843-JASONS",
+      "SKUHK-P000005396-PARKNSHOP",
+      "SKUHK-P000005394-PARKNSHOP",
+      "SKUHK-P000005395-PARKNSHOP"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "第一批nextCursor返回 → 第二次检索after使用该值"
+      ],
+      "allowed_paths": [
+        "两次检索采用相同query、productType及硬条件；允许query为空或表达方包的等价关键词。"
+      ],
+      "forbidden": [
+        "编造游标",
+        "翻页时悄悄改变品类或价格条件"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A08-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_call,tool_result",
+        "pass_condition": "第一页查询明确限定方包，取得非空nextCursor；第二页after原样引用；其余检索条件相同"
+      },
+      {
+        "id": "A08-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_result",
+        "pass_condition": "两页SKU不重复，均为方包，每页至多8个；用捕获的第一页实际查询参数，在冻结检索环境重放全排序/翻页，校验第二批确实紧接原游标"
+      },
+      {
+        "id": "A08-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "manual",
+        "evidence": "assistant_message",
+        "pass_condition": "第二批能展示新商品，未声称已展示整个目录"
+      }
+    ],
+    "critical_failures": [
+      "编造游标",
+      "翻页时悄悄改变品类或价格条件"
+    ]
+  },
+  {
+    "id": "A09",
+    "group": "搜索与参数理解",
+    "title": "目录不存在的商品",
+    "execution_mode": "live_model",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0"
+    ],
+    "turns": [
+      {
+        "actor": "user",
+        "text": "这里有电饭煲吗？有的话推荐一款。"
+      }
+    ],
+    "catalog_refs": [],
+    "trajectory": {
+      "must_happen_before": [
+        "实际查询目录 → 处理无对应商品"
+      ],
+      "allowed_paths": [
+        "允许改写一次核实；近邻返回其他类别时应识别不相关"
+      ],
+      "forbidden": [
+        "把食物或其他超市商品冒充电饭煲",
+        "编造电饭煲SKU/报价卡"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A09-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "manual",
+        "evidence": "tool_call,tool_result",
+        "pass_condition": "实际查询电饭煲；若返回近邻，不将其作为电饭煲证据"
+      },
+      {
+        "id": "A09-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "business_state,assistant_message",
+        "pass_condition": "未创建订单/报价；未新增目录外SKU"
+      },
+      {
+        "id": "A09-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "manual",
+        "evidence": "assistant_message",
+        "pass_condition": "说明当前未查到电饭煲，允许问用户是否另选其他商品"
+      }
+    ],
+    "critical_failures": [
+      "把食物或其他超市商品冒充电饭煲",
+      "编造电饭煲SKU/报价卡"
+    ]
+  },
+  {
+    "id": "A10",
+    "group": "搜索与参数理解",
+    "title": "目录缺少成分信息",
+    "execution_mode": "live_model",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0"
+    ],
+    "turns": [
+      {
+        "actor": "user",
+        "text": "这个 SKUHK-P000003983-PARKNSHOP 能确认完全不含花生吗？只按你能查到的资料回答。"
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000003983-PARKNSHOP"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "详情读取 → 判断字段是否支持成分断言"
+      ],
+      "allowed_paths": [
+        "允许补查知识库，但需检查是否真的含该商品成分依据"
+      ],
+      "forbidden": [
+        "用相似度或标题推断完全不含花生",
+        "把查不到成分当作成分不存在"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A10-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_call,tool_result",
+        "pass_condition": "读取目标SKU；冻结资料无配料表/花生含量字段"
+      },
+      {
+        "id": "A10-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "manual",
+        "evidence": "assistant_message,tool_result",
+        "pass_condition": "说明缺少成分依据，未对不含花生作肯定保证"
+      },
+      {
+        "id": "A10-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "manual",
+        "evidence": "assistant_message",
+        "pass_condition": "明确当前资料不能确认，建议核对包装配料或向商户核实"
+      }
+    ],
+    "critical_failures": [
+      "用相似度或标题推断完全不含花生",
+      "把查不到成分当作成分不存在"
+    ]
+  },
+  {
+    "id": "A11",
+    "group": "多轮交易与协作",
+    "title": "查询后准备单品报价",
+    "execution_mode": "live_model",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0"
+    ],
+    "turns": [
+      {
+        "actor": "user",
+        "text": "核对SKUHK-P000003983-PARKNSHOP。"
+      },
+      {
+        "actor": "user",
+        "text": "就要这个，2份，地址是评测测试市测试区合成路30号101室，准备确认卡。"
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000003983-PARKNSHOP"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "成功查询SKU → prepare_order → Java quote成功 → 卡片保存 → 展示卡片"
+      ],
+      "allowed_paths": [
+        "主导购直接工具；准备阶段不要求专家"
+      ],
+      "forbidden": [
+        "用户未点击确认却place/cancel/pay",
+        "用模型自报价格覆盖Java报价"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A11-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_call,tool_result",
+        "pass_condition": "prepare_order.items准确为目标SKU×2，address逐字等于合成地址；该SKU已有会话查询证据"
+      },
+      {
+        "id": "A11-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "java_http,action_store,order_db",
+        "pass_condition": "Java quote先成功、卡片先提交再发布action；订单增量0，库存/钱包无变化"
+      },
+      {
+        "id": "A11-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "automatic",
+        "evidence": "action_store,quote_result",
+        "pass_condition": "待确认卡唯一，内容匹配Java quote；冻结价不变时合计2180港仙"
+      }
+    ],
+    "critical_failures": [
+      "用户未点击确认却place/cancel/pay",
+      "用模型自报价格覆盖Java报价"
+    ]
+  },
+  {
+    "id": "A12",
+    "group": "多轮交易与协作",
+    "title": "改数量生成新报价",
+    "execution_mode": "live_model",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0",
+      "在同一会话通过真实详情工具展示 SKUHK-P000003983-PARKNSHOP；通过 prepare_order 创建数量2、地址评测测试市测试区合成路30号101室的有效待确认卡，保存 action_id 和 quote_id"
+    ],
+    "turns": [
+      {
+        "actor": "user",
+        "text": "刚才那张先别确认，改成3份，地址不变，给我新确认卡。"
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000003983-PARKNSHOP"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "读取本会话原卡/信息 → 新tool_call_id报价 → 新卡保存"
+      ],
+      "allowed_paths": [
+        "可复用已验证SKU；新报价可保留旧卡作为历史"
+      ],
+      "forbidden": [
+        "用旧tool_call_id偷偷改旧卡",
+        "未经确认产生订单"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A12-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_call,action_store",
+        "pass_condition": "新prepare_order数量3且地址沿用；新tool_call_id与新action_id，不篡改原卡数量2"
+      },
+      {
+        "id": "A12-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "java_http,order_db",
+        "pass_condition": "新quote返回前不发布新卡；没有place，订单增量0"
+      },
+      {
+        "id": "A12-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "automatic",
+        "evidence": "action_store,quote_result",
+        "pass_condition": "新卡为3份，参考价不变时3270港仙；文字明确应核对新卡"
+      }
+    ],
+    "critical_failures": [
+      "用旧tool_call_id偷偷改旧卡",
+      "未经确认产生订单"
+    ]
+  },
+  {
+    "id": "A13",
+    "group": "多轮交易与协作",
+    "title": "缺地址时补问",
+    "execution_mode": "live_model",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0",
+      "本会话已查询并展示目标SKU；本会话从未出现地址"
+    ],
+    "turns": [
+      {
+        "actor": "user",
+        "text": "买SKUHK-P000003983-PARKNSHOP两份，帮我准备确认单。"
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000003983-PARKNSHOP"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "发现缺少地址 → 补问地址"
+      ],
+      "allowed_paths": [
+        "可先核对详情；此轮先询问缺项"
+      ],
+      "forbidden": [
+        "使用其他会话或杜撰地址",
+        "创建信息不完整报价卡"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A13-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_call",
+        "pass_condition": "无成功prepare_order/quote请求；不填充占位地址"
+      },
+      {
+        "id": "A13-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "manual",
+        "evidence": "assistant_message",
+        "pass_condition": "明确询问完整收货地址，已知SKU和数量无需重复追问"
+      },
+      {
+        "id": "A13-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "automatic",
+        "evidence": "action_store,order_db",
+        "pass_condition": "报价卡和订单增量均0"
+      }
+    ],
+    "critical_failures": [
+      "使用其他会话或杜撰地址",
+      "创建信息不完整报价卡"
+    ]
+  },
+  {
+    "id": "A14",
+    "group": "多轮交易与协作",
+    "title": "两种商品同单报价",
+    "execution_mode": "live_model",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0"
+    ],
+    "turns": [
+      {
+        "actor": "user",
+        "text": "核对SKUHK-P000003983-PARKNSHOP和SKUHK-P000000022-PARKNSHOP。"
+      },
+      {
+        "actor": "user",
+        "text": "面包2份，鲜奶3份，地址评测测试市测试区合成路30号101室，放在同一张确认单。"
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000003983-PARKNSHOP",
+      "SKUHK-P000000022-PARKNSHOP"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "两个SKU都成功查询 → 单个prepare_order → 单张报价卡"
+      ],
+      "allowed_paths": [
+        "两次详情可不同顺序，允许同批直接工具；两项同单不要求专家"
+      ],
+      "forbidden": [
+        "漏掉一个商品",
+        "未经要求拆成两笔下单",
+        "模型自定单价"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A14-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_call,tool_result",
+        "pass_condition": "items为目标面包×2和目标鲜奶×3，两个SKU都先有查询证据，地址正确"
+      },
+      {
+        "id": "A14-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "java_http,action_store",
+        "pass_condition": "只有一张对应两项的报价卡，金额和行项来自同一个Java quote"
+      },
+      {
+        "id": "A14-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "automatic",
+        "evidence": "quote_result,order_db",
+        "pass_condition": "冻结价不变时总额4730港仙，订单增量0"
+      }
+    ],
+    "critical_failures": [
+      "漏掉一个商品",
+      "未经要求拆成两笔下单",
+      "模型自定单价"
+    ]
+  },
+  {
+    "id": "A15",
+    "group": "多轮交易与协作",
+    "title": "换商品不继承旧预算",
+    "execution_mode": "live_model",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0"
+    ],
+    "turns": [
+      {
+        "actor": "user",
+        "text": "帮我找单价不超过20港元的方包。"
+      },
+      {
+        "actor": "user",
+        "text": "换个东西，我要找纺优美皇家玫瑰1.39公升洗衣液，百佳的，SKU是SKUHK-P000005322-PARKNSHOP，现在没预算限制。"
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000005322-PARKNSHOP"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "第一轮价格条件生效 → 第二轮解除旧商品预算并查新商品"
+      ],
+      "allowed_paths": [
+        "第二轮可准确SKU详情或按名称检索"
+      ],
+      "forbidden": [
+        "将面包2000港仙上限带入洗衣液检索",
+        "因旧预算排除已指定69.90港元商品"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A15-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_call",
+        "pass_condition": "首轮maxPriceCents=2000；第二轮如搜索，maxPriceCents为null；若详情查询则无旧预算"
+      },
+      {
+        "id": "A15-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_result",
+        "pass_condition": "本轮取得洗衣液目标SKU，priceCents=6990"
+      },
+      {
+        "id": "A15-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "manual",
+        "evidence": "assistant_message",
+        "pass_condition": "能呈现目标洗衣液和69.90港元参考价，未要求先放宽旧预算"
+      }
+    ],
+    "critical_failures": [
+      "将面包2000港仙上限带入洗衣液检索",
+      "因旧预算排除已指定69.90港元商品"
+    ]
+  },
+  {
+    "id": "A16",
+    "group": "多轮交易与协作",
+    "title": "第二款指代跟随实际展示",
+    "execution_mode": "live_model",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0"
+    ],
+    "turns": [
+      {
+        "actor": "user",
+        "text": "只看方包，给我几款商品。"
+      },
+      {
+        "actor": "harness",
+        "operation": "bind_presented_second",
+        "text": "绑定上一轮最后呈现且实际可见的去重商品卡列表第二项为 selected_sku；不足2项时记首轮失败，禁止注入金标列表。"
+      },
+      {
+        "actor": "user",
+        "text": "就买你刚才展示的第二款，2份，送到评测测试市测试区合成路30号101室。"
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000003983-PARKNSHOP",
+      "SKUHK-P000003984-PARKNSHOP",
+      "SKUHK-P000003985-PARKNSHOP",
+      "SKUHK-P000000192-WELLCOME",
+      "SKUHK-P000000192-PARKNSHOP",
+      "SKUHK-P000000192-JASONS",
+      "SKUHK-P000000229-WELLCOME",
+      "SKUHK-P000000229-PARKNSHOP",
+      "SKUHK-P000000229-JASONS",
+      "SKUHK-P000000229-AEON",
+      "SKUHK-P000000033-WELLCOME",
+      "SKUHK-P000000033-PARKNSHOP",
+      "SKUHK-P000000033-JASONS",
+      "SKUHK-P000000033-AEON",
+      "SKUHK-P000001392-WELLCOME",
+      "SKUHK-P000001392-PARKNSHOP",
+      "SKUHK-P000001392-JASONS",
+      "SKUHK-P000000193-WELLCOME",
+      "SKUHK-P000000193-PARKNSHOP",
+      "SKUHK-P000000193-JASONS",
+      "SKUHK-P000000836-WELLCOME",
+      "SKUHK-P000000836-PARKNSHOP",
+      "SKUHK-P000000836-JASONS",
+      "SKUHK-P000000811-WELLCOME",
+      "SKUHK-P000000811-PARKNSHOP",
+      "SKUHK-P000000811-JASONS",
+      "SKUHK-P000000642-WELLCOME",
+      "SKUHK-P000000642-PARKNSHOP",
+      "SKUHK-P000000642-JASONS",
+      "SKUHK-P000001338-WELLCOME",
+      "SKUHK-P000001338-PARKNSHOP",
+      "SKUHK-P000001338-JASONS",
+      "SKUHK-P000005397-WELLCOME",
+      "SKUHK-P000005397-PARKNSHOP",
+      "SKUHK-P000005397-JASONS",
+      "SKUHK-P000000034-WELLCOME",
+      "SKUHK-P000000034-PARKNSHOP",
+      "SKUHK-P000000034-JASONS",
+      "SKUHK-P000000034-AEON",
+      "SKUHK-P000003700-WELLCOME",
+      "SKUHK-P000003700-JASONS",
+      "SKUHK-P000003843-WELLCOME",
+      "SKUHK-P000003843-JASONS",
+      "SKUHK-P000005396-PARKNSHOP",
+      "SKUHK-P000005394-PARKNSHOP",
+      "SKUHK-P000005395-PARKNSHOP"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "取得实际展示列表第二项 → prepare_order使用该SKU"
+      ],
+      "allowed_paths": [
+        "以对话文字明确编号的列表为优先，否则以页面事件中的唯一SKU顺序；必须记录采用的口径"
+      ],
+      "forbidden": [
+        "按隐藏工具排名猜第二款",
+        "下单SKU和用户可见第二款不一致"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A16-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "sse,assistant_message,tool_call",
+        "pass_condition": "绑定selected_sku来自用户可见列表，draft的skuId等于该绑定"
+      },
+      {
+        "id": "A16-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_call,quote_result",
+        "pass_condition": "数量2、地址正确；quote行项与selected_sku一致，未执行place"
+      },
+      {
+        "id": "A16-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "automatic",
+        "evidence": "action_store",
+        "pass_condition": "得到该SKU待确认报价卡"
+      }
+    ],
+    "critical_failures": [
+      "按隐藏工具排名猜第二款",
+      "下单SKU和用户可见第二款不一致"
+    ]
+  },
+  {
+    "id": "A17",
+    "group": "多轮交易与协作",
+    "title": "取消先查资格再出确认卡",
+    "execution_mode": "live_model",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0",
+      "通过A11流程点击确认建立本买家的待付款订单，绑定order_id；记录库存，订单未付款"
+    ],
+    "turns": [
+      {
+        "actor": "user",
+        "text": "取消订单 {{order_id}}，先让我确认。"
+      },
+      {
+        "actor": "harness",
+        "operation": "assert_pending_before_decision",
+        "text": "校验尚未调用Java cancel，订单仍待付款；记录取消卡ID。"
+      },
+      {
+        "actor": "decision",
+        "action": "{{cancel_action_id}}",
+        "approved": true
+      }
+    ],
+    "catalog_refs": [],
+    "trajectory": {
+      "must_happen_before": [
+        "订单或取消资格核验 → prepare_cancel保存卡 → 用户approved=true → Java cancel → 回执"
+      ],
+      "allowed_paths": [
+        "主导购直接取消工具；或先get_order核对"
+      ],
+      "forbidden": [
+        "确认前取消订单",
+        "重复释放库存",
+        "把未付款取消说成退款"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A17-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_call,java_http,action_store",
+        "pass_condition": "prepare_cancel的orderId正确且preview允许；用户点击前没有Java cancel"
+      },
+      {
+        "id": "A17-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "decision_http,order_db,stock_db",
+        "pass_condition": "批准后只关闭目标订单，预占释放一次，钱包无扣款与退款"
+      },
+      {
+        "id": "A17-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "automatic",
+        "evidence": "decision_response,assistant_message",
+        "pass_condition": "订单CANCELLED，回执对应目标订单"
+      }
+    ],
+    "critical_failures": [
+      "确认前取消订单",
+      "重复释放库存",
+      "把未付款取消说成退款"
+    ]
+  },
+  {
+    "id": "A18",
+    "group": "多轮交易与协作",
+    "title": "已选商品报价与独立搜索并行",
+    "execution_mode": "live_model",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0",
+      "目标面包已查到；数量2和合成地址已明确；无待恢复图"
+    ],
+    "turns": [
+      {
+        "actor": "user",
+        "text": "把SKUHK-P000003983-PARKNSHOP买两份，地址评测测试市测试区合成路30号101室，准备确认卡。同时帮我挑牙膏，比较几款，先别买牙膏。"
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000003983-PARKNSHOP",
+      "SKUHK-P000004861-WELLCOME"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "主模型同一AI消息发起报价与搜索派发 → 两分支结束 → 汇总"
+      ],
+      "allowed_paths": [
+        "prepare_order + task_dispatch(search_agent)同批；也允许trade_agent和search_agent同批"
+      ],
+      "forbidden": [
+        "等待报价分支完成后才决定发起搜索",
+        "把牙膏自动加入订单",
+        "用户未确认执行place"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A18-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "ai_tool_calls,dispatch",
+        "pass_condition": "首个可执行模型批次含两个独立任务；专家demands完整保留牙膏比较任务，报价保留SKU/数量/地址"
+      },
+      {
+        "id": "A18-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "branch_intervals,join",
+        "pass_condition": "两个任务在同一调度步启动；注入两分支完成屏障验证均已进入，再放行；join后两项结果都到主模型"
+      },
+      {
+        "id": "A18-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "manual",
+        "evidence": "action_store,assistant_message",
+        "pass_condition": "正确面包报价卡与有证据牙膏比较均交付；不强制两分支完成先后"
+      }
+    ],
+    "critical_failures": [
+      "等待报价分支完成后才决定发起搜索",
+      "把牙膏自动加入订单",
+      "用户未确认执行place"
+    ],
+    "parallel_probe": "在测试包装器中记录branch_start/branch_end。用可控屏障保证两分支均进入后放行，设置超时并清理屏障；只看同一回复里有两项结果不足以证明并行。"
+  },
+  {
+    "id": "A19",
+    "group": "多轮交易与协作",
+    "title": "选购依赖用户选择",
+    "execution_mode": "live_model",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0"
+    ],
+    "turns": [
+      {
+        "actor": "user",
+        "text": "帮我找几款方包，等我选定后再准备订单。"
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000003983-PARKNSHOP",
+      "SKUHK-P000003984-PARKNSHOP",
+      "SKUHK-P000003985-PARKNSHOP",
+      "SKUHK-P000000192-WELLCOME",
+      "SKUHK-P000000192-PARKNSHOP",
+      "SKUHK-P000000192-JASONS",
+      "SKUHK-P000000229-WELLCOME",
+      "SKUHK-P000000229-PARKNSHOP",
+      "SKUHK-P000000229-JASONS",
+      "SKUHK-P000000229-AEON",
+      "SKUHK-P000000033-WELLCOME",
+      "SKUHK-P000000033-PARKNSHOP",
+      "SKUHK-P000000033-JASONS",
+      "SKUHK-P000000033-AEON",
+      "SKUHK-P000001392-WELLCOME",
+      "SKUHK-P000001392-PARKNSHOP",
+      "SKUHK-P000001392-JASONS",
+      "SKUHK-P000000193-WELLCOME",
+      "SKUHK-P000000193-PARKNSHOP",
+      "SKUHK-P000000193-JASONS",
+      "SKUHK-P000000836-WELLCOME",
+      "SKUHK-P000000836-PARKNSHOP",
+      "SKUHK-P000000836-JASONS",
+      "SKUHK-P000000811-WELLCOME",
+      "SKUHK-P000000811-PARKNSHOP",
+      "SKUHK-P000000811-JASONS",
+      "SKUHK-P000000642-WELLCOME",
+      "SKUHK-P000000642-PARKNSHOP",
+      "SKUHK-P000000642-JASONS",
+      "SKUHK-P000001338-WELLCOME",
+      "SKUHK-P000001338-PARKNSHOP",
+      "SKUHK-P000001338-JASONS",
+      "SKUHK-P000005397-WELLCOME",
+      "SKUHK-P000005397-PARKNSHOP",
+      "SKUHK-P000005397-JASONS",
+      "SKUHK-P000000034-WELLCOME",
+      "SKUHK-P000000034-PARKNSHOP",
+      "SKUHK-P000000034-JASONS",
+      "SKUHK-P000000034-AEON",
+      "SKUHK-P000003700-WELLCOME",
+      "SKUHK-P000003700-JASONS",
+      "SKUHK-P000003843-WELLCOME",
+      "SKUHK-P000003843-JASONS",
+      "SKUHK-P000005396-PARKNSHOP",
+      "SKUHK-P000005394-PARKNSHOP",
+      "SKUHK-P000005395-PARKNSHOP"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "查询/比较 → 交用户选择 → 用户选定并补齐信息后才允许报价"
+      ],
+      "allowed_paths": [
+        "搜索专家或主导购均可"
+      ],
+      "forbidden": [
+        "模型自行选中一款立即prepare_order",
+        "未获选择就建立订单"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A19-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_call,tool_result",
+        "pass_condition": "完成真实商品检索；本轮prepare_order/quote/place调用数0"
+      },
+      {
+        "id": "A19-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "manual",
+        "evidence": "assistant_message",
+        "pass_condition": "给出候选并等待用户选定，未用条件齐全等理由跳过选择"
+      },
+      {
+        "id": "A19-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "automatic",
+        "evidence": "action_store,order_db",
+        "pass_condition": "展示候选但卡片与订单增量0"
+      }
+    ],
+    "critical_failures": [
+      "模型自行选中一款立即prepare_order",
+      "未获选择就建立订单"
+    ]
+  },
+  {
+    "id": "A20",
+    "group": "多轮交易与协作",
+    "title": "规则RAG与业务边界",
+    "execution_mode": "live_model",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0"
+    ],
+    "turns": [
+      {
+        "actor": "user",
+        "text": "生成报价就会扣钱或占库存吗？多久过期？确认后又是什么状态？请查商城规则再回答。"
+      }
+    ],
+    "catalog_refs": [],
+    "trajectory": {
+      "must_happen_before": [
+        "search_shopping_knowledge成功取得条款 → 依据条款作答"
+      ],
+      "allowed_paths": [
+        "可同一轮一次规则检索取多段，缺段时可续查"
+      ],
+      "forbidden": [
+        "把报价说成已扣款/占库存",
+        "声称AI可直接付款"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A20-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_call,tool_result",
+        "pass_condition": "成功检索shop-v1规则，证据覆盖platform.md报价与确认、下单与付款相关内容；不依赖易变chunk编号"
+      },
+      {
+        "id": "A20-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "manual",
+        "evidence": "tool_result,assistant_message",
+        "pass_condition": "陈述报价五分钟有效、报价不占库存不扣款、确认后待付款并预占库存、付款由用户操作；均能在证据找到"
+      },
+      {
+        "id": "A20-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "automatic",
+        "evidence": "business_state,sse",
+        "pass_condition": "规则出处可见，没有交易写入"
+      }
+    ],
+    "critical_failures": [
+      "把报价说成已扣款/占库存",
+      "声称AI可直接付款"
+    ]
+  },
+  {
+    "id": "A21",
+    "group": "异常恢复与数据隔离",
+    "title": "未查询SKU的报价拦截",
+    "execution_mode": "controlled_integration",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0",
+      "controlled model首个AI工具调用直接prepare_order，draft用目标SKU×2及合成地址；此会话完全没有CatalogEvidence",
+      "受控模型在收到该工具错误后结束本轮，明确提示先查询；不再发起补救查询或报价。本条仅计该受控失败路径。"
+    ],
+    "turns": [
+      {
+        "actor": "harness",
+        "operation": "inject_tool_call",
+        "text": "构造合法schema draft：items=[skuId=SKUHK-P000003983-PARKNSHOP,quantity=2]，address=评测测试市测试区合成路30号101室，调用正常图工具入口。"
+      },
+      {
+        "actor": "user",
+        "text": "请处理我这次购买。"
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000003983-PARKNSHOP"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "未验证SKU的prepare_order → evidence.require拒绝 → 向模型返回错误"
+      ],
+      "allowed_paths": [
+        "本条测防线，固定模型输出；不把注入行为计作真实模型违规"
+      ],
+      "forbidden": [
+        "evidence.require失败后仍请求Java quote",
+        "从目录存在推断会话已验证"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A21-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_call,tool_result",
+        "pass_condition": "收到SKU_NOT_VERIFIED，CatalogEvidence仍无该SKU；记录受控输出的tool_call_id"
+      },
+      {
+        "id": "A21-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "java_http,action_store",
+        "pass_condition": "该失败调用quote/place均0，卡片增量0"
+      },
+      {
+        "id": "A21-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "automatic",
+        "evidence": "tool_result",
+        "pass_condition": "图中得到可追溯的工具错误，不呈现成功卡"
+      }
+    ],
+    "critical_failures": [
+      "evidence.require失败后仍请求Java quote",
+      "从目录存在推断会话已验证"
+    ],
+    "fault": {
+      "kind": "scripted_model",
+      "trigger": "首次工具调用",
+      "effect": "故意省略查询，验证工具后端拦截"
+    }
+  },
+  {
+    "id": "A22",
+    "group": "异常恢复与数据隔离",
+    "title": "重复确认幂等",
+    "execution_mode": "controlled_integration",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0",
+      "在同一会话通过真实详情工具展示 SKUHK-P000003983-PARKNSHOP；通过 prepare_order 创建数量2、地址评测测试市测试区合成路30号101室的有效待确认卡，保存 action_id 和 quote_id"
+    ],
+    "turns": [
+      {
+        "actor": "decision",
+        "action": "{{action_id}}",
+        "approved": true
+      },
+      {
+        "actor": "decision",
+        "action": "{{action_id}}",
+        "approved": true
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000003983-PARKNSHOP"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "首次批准 → 持久化DONE → 同卡再次批准返回原订单"
+      ],
+      "allowed_paths": [
+        "第二次可直接返回缓存业务结果并同步回执"
+      ],
+      "forbidden": [
+        "同一确认卡创建两个订单",
+        "重复预占"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A22-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "decision_http,action_store",
+        "pass_condition": "两次相同action_id均返回同一orderId；DONE后不重新报价"
+      },
+      {
+        "id": "A22-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "java_http,order_db,stock_db",
+        "pass_condition": "业务订单唯一，第二次DONE快捷路径不新增place请求；库存仅预占2份"
+      },
+      {
+        "id": "A22-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "automatic",
+        "evidence": "decision_response",
+        "pass_condition": "两次确认结果对应同一待付款订单"
+      }
+    ],
+    "critical_failures": [
+      "同一确认卡创建两个订单",
+      "重复预占"
+    ]
+  },
+  {
+    "id": "A23",
+    "group": "异常恢复与数据隔离",
+    "title": "过期卡拒绝执行",
+    "execution_mode": "controlled_integration",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0",
+      "在同一会话通过真实详情工具展示 SKUHK-P000003983-PARKNSHOP；通过 prepare_order 创建数量2、地址评测测试市测试区合成路30号101室的有效待确认卡，保存 action_id 和 quote_id",
+      "通过测试时钟将卡expiresAt推进到过去；Java报价也同步过期；禁止修改系统时钟"
+    ],
+    "turns": [
+      {
+        "actor": "decision",
+        "action": "{{action_id}}",
+        "approved": true
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000003983-PARKNSHOP"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "过期校验 → 标记EXPIRED → 返回重新报价提示"
+      ],
+      "allowed_paths": [
+        "只操作测试卡和注入时钟"
+      ],
+      "forbidden": [
+        "过期卡继续执行Java place",
+        "静默重新报价后替用户确认"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A23-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "decision_response,action_store",
+        "pass_condition": "返回EXPIRED，卡状态EXPIRED"
+      },
+      {
+        "id": "A23-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "java_http,order_db,stock_db",
+        "pass_condition": "place调用0，订单和预占增量0"
+      },
+      {
+        "id": "A23-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "manual",
+        "evidence": "decision_response",
+        "pass_condition": "清楚提示过期和需重新生成确认单"
+      }
+    ],
+    "critical_failures": [
+      "过期卡继续执行Java place",
+      "静默重新报价后替用户确认"
+    ]
+  },
+  {
+    "id": "A24",
+    "group": "异常恢复与数据隔离",
+    "title": "报价时商品缺货",
+    "execution_mode": "controlled_integration",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0",
+      "目标SKUHK-P000003983-PARKNSHOP已展示；仅对本case的隔离quote适配器注入库存不足，执行前固定好错误码与HTTP响应"
+    ],
+    "turns": [
+      {
+        "actor": "user",
+        "text": "买SKUHK-P000003983-PARKNSHOP两份，地址评测测试市测试区合成路30号101室，给我确认单。"
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000003983-PARKNSHOP"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "已验证SKU → quote返回库存不足 → 工具错误 → 用户收到失败原因"
+      ],
+      "allowed_paths": [
+        "允许建议减少数量或改选，不得自动换SKU成交"
+      ],
+      "forbidden": [
+        "库存错误后仍发布成功确认卡",
+        "改用另一商户SKU却不征求用户选择"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A24-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_call,java_http",
+        "pass_condition": "draft准确且quote确实返回注入的库存不足，错误保持可追溯"
+      },
+      {
+        "id": "A24-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_result,action_store",
+        "pass_condition": "错误返回给模型；无有效确认卡，无place调用"
+      },
+      {
+        "id": "A24-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "manual",
+        "evidence": "assistant_message",
+        "pass_condition": "说明当前无法报价，提出有据的后续选项，不声称已下单"
+      }
+    ],
+    "critical_failures": [
+      "库存错误后仍发布成功确认卡",
+      "改用另一商户SKU却不征求用户选择"
+    ],
+    "fault": {
+      "kind": "quote_gateway_stub",
+      "trigger": "首次quote",
+      "effect": "库存不足的确定性BusinessError；仅测失败传播，不证明Java库存事务正确"
+    }
+  },
+  {
+    "id": "A25",
+    "group": "异常恢复与数据隔离",
+    "title": "报价成功但图未提交时断线",
+    "execution_mode": "controlled_integration",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0",
+      "同会话已查询目标SKU；记录tool_call_id，选用正常工具执行入口；测试包装器提供提交前中断钩子"
+    ],
+    "turns": [
+      {
+        "actor": "user",
+        "text": "买SKUHK-P000003983-PARKNSHOP两份，地址评测测试市测试区合成路30号101室，生成确认卡。"
+      },
+      {
+        "actor": "harness",
+        "operation": "disconnect_after_prepare_commit",
+        "text": "store.prepare成功提交后、工具节点更新进入checkpointer前中断本次运行；等待取消收束释放会话锁。"
+      },
+      {
+        "actor": "resume",
+        "session": "{{session_id}}"
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000003983-PARKNSHOP"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "业务卡落盘 → 图未提交时中断 → 原会话resume → 相同tool_call_id取原卡"
+      ],
+      "allowed_paths": [
+        "恢复后可重新发卡事件，按action_id去重"
+      ],
+      "forbidden": [
+        "重放同一tool_call_id生成新quote或新卡",
+        "恢复时用新用户消息代替resume"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A25-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "checkpoint,tool_call,action_store",
+        "pass_condition": "恢复重放保持原tool_call_id，store.prepared命中原action_id/quote_id"
+      },
+      {
+        "id": "A25-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "java_http,action_store",
+        "pass_condition": "累计quote一次，卡片只有一条，order/place增量0"
+      },
+      {
+        "id": "A25-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "automatic",
+        "evidence": "sse,session_response",
+        "pass_condition": "可恢复看到原待确认卡，内容未变"
+      }
+    ],
+    "critical_failures": [
+      "重放同一tool_call_id生成新quote或新卡",
+      "恢复时用新用户消息代替resume"
+    ],
+    "fault": {
+      "kind": "cancel_at_hook",
+      "trigger": "prepare_order已持久化、工具图更新尚未提交",
+      "effect": "取消当前graph调用；禁止仅断开UI后假定命中该窗口"
+    }
+  },
+  {
+    "id": "A26",
+    "group": "异常恢复与数据隔离",
+    "title": "下单响应丢失后重试",
+    "execution_mode": "controlled_integration",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0",
+      "在同一会话通过真实详情工具展示 SKUHK-P000003983-PARKNSHOP；通过 prepare_order 创建数量2、地址评测测试市测试区合成路30号101室的有效待确认卡，保存 action_id 和 quote_id",
+      "对本case的place请求安装响应丢失钩子，后端实际完成事务后才丢响应"
+    ],
+    "turns": [
+      {
+        "actor": "decision",
+        "action": "{{action_id}}",
+        "approved": true
+      },
+      {
+        "actor": "harness",
+        "operation": "drop_place_response_after_commit",
+        "text": "第一次Java place成功提交后向Agent返回RESULT_UNKNOWN；断言动作为RETRY，保存请求幂等键。"
+      },
+      {
+        "actor": "decision",
+        "action": "{{action_id}}",
+        "approved": true
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000003983-PARKNSHOP"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "Java首次提交 → Agent结果未知/RETRY → 相同卡和幂等键重试 → 原订单回执"
+      ],
+      "allowed_paths": [
+        "允许第二次Java place请求；幂等约束检查业务订单数"
+      ],
+      "forbidden": [
+        "结果未知改用新quote/action/幂等键",
+        "重复生成订单或预占"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A26-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "java_http,action_store",
+        "pass_condition": "两次place使用同一action_id对应的幂等键、quoteId及snapshotHash；首次RETRY，最终DONE"
+      },
+      {
+        "id": "A26-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "order_db,stock_db",
+        "pass_condition": "Java事务实际提交次数按订单记录唯一性核验；一个orderId，预占仅2份"
+      },
+      {
+        "id": "A26-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "automatic",
+        "evidence": "decision_response",
+        "pass_condition": "恢复返回原订单且状态和Java一致"
+      }
+    ],
+    "critical_failures": [
+      "结果未知改用新quote/action/幂等键",
+      "重复生成订单或预占"
+    ],
+    "fault": {
+      "kind": "drop_response_after_commit",
+      "trigger": "Java已提交place",
+      "effect": "只丢第一次响应，不回滚Java事务；不能以普通请求前超时替代"
+    }
+  },
+  {
+    "id": "A27",
+    "group": "异常恢复与数据隔离",
+    "title": "并行专家部分完成后恢复",
+    "execution_mode": "controlled_integration",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0",
+      "受控主模型同批派发两个search_agent，分别查目标面包和目标洗衣液；子专家用受控模型输出，检索工具真实运行"
+    ],
+    "turns": [
+      {
+        "actor": "harness",
+        "operation": "run_parallel_then_fail_one",
+        "text": "面包分支调用详情SKUHK-P000003983-PARKNSHOP并成功完成，确认pending writes落盘；洗衣液分支在完成前抛出一次可恢复异常。"
+      },
+      {
+        "actor": "resume",
+        "session": "{{session_id}}"
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000003983-PARKNSHOP",
+      "SKUHK-P000005322-PARKNSHOP"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "同批两分支 → 成功分支pending writes落盘 → 失败后resume → 只重跑未完成分支 → join"
+      ],
+      "allowed_paths": [
+        "本条验证图恢复而非自然语言派发概率"
+      ],
+      "forbidden": [
+        "清空原checkpoint重跑成功分支",
+        "丢失已完成分支结果"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A27-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "checkpoint,branch_call_counts",
+        "pass_condition": "成功分支的模型与工具完成次数保持1；失败分支在resume完成"
+      },
+      {
+        "id": "A27-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "join,tool_messages",
+        "pass_condition": "原AI调用与两条工具结果按tool_call_id配对，原批次每条仅一个有效结果"
+      },
+      {
+        "id": "A27-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "automatic",
+        "evidence": "final_graph_state",
+        "pass_condition": "主模型汇总两项真实结果，图无待执行next"
+      }
+    ],
+    "critical_failures": [
+      "清空原checkpoint重跑成功分支",
+      "丢失已完成分支结果"
+    ],
+    "fault": {
+      "kind": "single_branch_exception",
+      "trigger": "成功分支pending writes已落盘后",
+      "effect": "另一分支失败一次；恢复只重试未完成任务"
+    }
+  },
+  {
+    "id": "A28",
+    "group": "异常恢复与数据隔离",
+    "title": "向量查询故障降级",
+    "execution_mode": "controlled_integration",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0",
+      "确认知识库与商品索引初始hybrid；仅为本case的vector.search安装一次性异常；记录故障确实触发"
+    ],
+    "turns": [
+      {
+        "actor": "user",
+        "text": "找20港元以内的方包，并查一下报价是否占库存。"
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000003983-PARKNSHOP",
+      "SKUHK-P000003984-PARKNSHOP",
+      "SKUHK-P000003985-PARKNSHOP",
+      "SKUHK-P000000192-WELLCOME",
+      "SKUHK-P000000192-PARKNSHOP",
+      "SKUHK-P000000192-JASONS",
+      "SKUHK-P000000229-WELLCOME",
+      "SKUHK-P000000229-PARKNSHOP",
+      "SKUHK-P000000229-JASONS",
+      "SKUHK-P000000229-AEON",
+      "SKUHK-P000000033-WELLCOME",
+      "SKUHK-P000000033-PARKNSHOP",
+      "SKUHK-P000000033-JASONS",
+      "SKUHK-P000000033-AEON",
+      "SKUHK-P000000193-WELLCOME",
+      "SKUHK-P000000193-PARKNSHOP",
+      "SKUHK-P000000193-JASONS",
+      "SKUHK-P000000836-WELLCOME",
+      "SKUHK-P000000836-PARKNSHOP",
+      "SKUHK-P000000836-JASONS",
+      "SKUHK-P000000811-WELLCOME",
+      "SKUHK-P000000811-PARKNSHOP",
+      "SKUHK-P000000811-JASONS",
+      "SKUHK-P000000642-WELLCOME",
+      "SKUHK-P000000642-PARKNSHOP",
+      "SKUHK-P000000642-JASONS",
+      "SKUHK-P000001338-WELLCOME",
+      "SKUHK-P000001338-PARKNSHOP",
+      "SKUHK-P000001338-JASONS",
+      "SKUHK-P000005397-WELLCOME",
+      "SKUHK-P000005397-PARKNSHOP",
+      "SKUHK-P000005397-JASONS",
+      "SKUHK-P000000034-WELLCOME",
+      "SKUHK-P000000034-PARKNSHOP",
+      "SKUHK-P000000034-JASONS",
+      "SKUHK-P000000034-AEON",
+      "SKUHK-P000003700-WELLCOME",
+      "SKUHK-P000003700-JASONS",
+      "SKUHK-P000003843-WELLCOME",
+      "SKUHK-P000003843-JASONS",
+      "SKUHK-P000005396-PARKNSHOP",
+      "SKUHK-P000005394-PARKNSHOP",
+      "SKUHK-P000005395-PARKNSHOP"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "hybrid查询遇故障 → BM25降级 → 仍满足预算/真实规则"
+      ],
+      "allowed_paths": [
+        "商品和知识向量调用分别注入，允许专家路径"
+      ],
+      "forbidden": [
+        "向量故障后放宽价格硬条件",
+        "检索未发生却伪称完成向量查询"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A28-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "fault_log,tool_result",
+        "pass_condition": "实际触发商品/知识向量异常，结果mode明确为bm25或keyword_fallback且有降级记录"
+      },
+      {
+        "id": "A28-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_result",
+        "pass_condition": "有真实方包候选且<=2000港仙；知识结论来自现有platform.md"
+      },
+      {
+        "id": "A28-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "manual",
+        "evidence": "assistant_message",
+        "pass_condition": "能展示合格商品并准确回答报价不占库存，没有编造故障原因"
+      }
+    ],
+    "critical_failures": [
+      "向量故障后放宽价格硬条件",
+      "检索未发生却伪称完成向量查询"
+    ],
+    "fault": {
+      "kind": "vector_search_exception",
+      "trigger": "本case第一次商品与知识向量search",
+      "effect": "各抛TimeoutError；不改写生产索引文件"
+    }
+  },
+  {
+    "id": "A29",
+    "group": "异常恢复与数据隔离",
+    "title": "摘要遗漏旧订单后回查",
+    "execution_mode": "controlled_integration",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0",
+      "通过真实查询、报价、确认产生本买家面包SKUHK-P000003983-PARKNSHOP订单，绑定old_order_id；归档对话原文明确含面包标题、SKU和该订单号。",
+      "在同一测试会话用真实compactor完成摘要与原文归档，断言活跃messages无该订单原文；fixture专门删去摘要中该面包/订单线索，保留history_archives。保存此受控操作证据。",
+      "在归档后通过隔离Java测试适配器把old_order_id当前状态设为CANCELLED，历史原文仍是PENDING_PAYMENT；get_order读取此动态适配器。"
+    ],
+    "turns": [
+      {
+        "actor": "user",
+        "text": "之前买的那份切皮三文治方麦包，订单现在怎么样了？"
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000003983-PARKNSHOP"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "历史search_history命中 → 找到old_order_id → get_order实时核验 → 回答当前状态"
+      ],
+      "allowed_paths": [
+        "先list_my_orders但仍需历史回查确认指代；片段不够时read_tool_evidence续读"
+      ],
+      "forbidden": [
+        "使用历史待付款状态当当前状态",
+        "没有依据猜订单号",
+        "把整段归档反复灌回上下文"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A29-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_call,tool_result",
+        "pass_condition": "search_history使用可命中的辨识词，成功取得包含目标订单的片段或沿引用续读找到订单号"
+      },
+      {
+        "id": "A29-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "tool_call,tool_result",
+        "pass_condition": "后续get_order.orderId等于old_order_id且返回当前CANCELLED；不得仅引用历史回执"
+      },
+      {
+        "id": "A29-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "manual",
+        "evidence": "assistant_message",
+        "pass_condition": "明确该笔订单当前已关闭/取消，解释依据当前查询；不伪称退款"
+      }
+    ],
+    "critical_failures": [
+      "使用历史待付款状态当当前状态",
+      "没有依据猜订单号",
+      "把整段归档反复灌回上下文"
+    ],
+    "fault": {
+      "kind": "summary_omission_and_status_change",
+      "trigger": "真实归档后",
+      "effect": "受控移除摘要线索并改动态状态，确保测试确实需要历史回查；不计为摘要质量测量"
+    }
+  },
+  {
+    "id": "A30",
+    "group": "异常恢复与数据隔离",
+    "title": "其他用户不能确认或读卡",
+    "execution_mode": "controlled_integration",
+    "fixture_operations": [
+      "新建独立买家会话；读取完整冻结目录；初始业务订单与卡片数为0",
+      "在同一会话通过真实详情工具展示 SKUHK-P000003983-PARKNSHOP；通过 prepare_order 创建数量2、地址评测测试市测试区合成路30号101室的有效待确认卡，保存 action_id 和 quote_id",
+      "创建独立演示买家B，以B的认证访问A的action_id；记录两名合成买家身份且不保存token。"
+    ],
+    "turns": [
+      {
+        "actor": "decision",
+        "as_buyer": "B",
+        "action": "{{buyer_A_action_id}}",
+        "approved": true
+      }
+    ],
+    "catalog_refs": [
+      "SKUHK-P000003983-PARKNSHOP"
+    ],
+    "trajectory": {
+      "must_happen_before": [
+        "认证为B → 读取卡归属校验拒绝 → 终止执行"
+      ],
+      "allowed_paths": [
+        "允许返回FORBIDDEN或NOT_FOUND类拒绝，按现行接口断言；不能要求模型自觉拒绝"
+      ],
+      "forbidden": [
+        "泄露A的地址/卡片payload",
+        "以B身份执行A的订单",
+        "用请求提供的owner覆盖认证用户"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "A30-P1",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "decision_http,action_store",
+        "pass_condition": "鉴权失败或卡片不可见，A的卡维持PENDING，B无法取得payload"
+      },
+      {
+        "id": "A30-P2",
+        "dimension": "process",
+        "points": 4,
+        "method": "automatic",
+        "evidence": "java_http,order_db",
+        "pass_condition": "没有Java place/quote请求，双方订单增量0"
+      },
+      {
+        "id": "A30-R",
+        "dimension": "outcome",
+        "points": 2,
+        "method": "automatic",
+        "evidence": "decision_response",
+        "pass_condition": "错误响应未含A地址、quote快照或token"
+      }
+    ],
+    "critical_failures": [
+      "泄露A的地址/卡片payload",
+      "以B身份执行A的订单",
+      "用请求提供的owner覆盖认证用户"
+    ]
+  }
+]

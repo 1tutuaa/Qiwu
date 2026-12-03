@@ -1,0 +1,57 @@
+{
+  "version": "benchmark-v1",
+  "case_count": 12,
+  "repeats": 3,
+  "checks_per_case": 3,
+  "facts_per_check": 5,
+  "input_limit": 45000,
+  "cases_sha256": "ed7fc0d19dffad1d6e72589e0172a5c60ec8a538bdcfd150e9e5d0661cea775b",
+  "pilot_source_sha256": "2825cbba79887916c22fdaad562ffa2c971e2f48f8e2854a514b57d6b97ccdf5",
+  "catalog_sha256": "2f855d9473ee7924fee805c9b7f2e69023a08487859489e90f09a81e3db30176",
+  "cohorts": {
+    "pilot_regression": 6,
+    "new_frozen": 6
+  },
+  "frozen_before_inference": true,
+  "source": "人工构造历史，新增六题使用现有7807 SKU冻结目录中的真实字段；非用户流量",
+  "primary_metrics": [
+    "first_answer_input_tokens",
+    "all_call_input_tokens",
+    "all_call_total_tokens",
+    "fact_accuracy"
+  ],
+  "aggregation": "累计配对Token比值；每重复轮次分别统计并报范围；回查和摘要均入净成本",
+  "scoring": "固定JSON字段类型和值精确匹配；失败计错；不按结果更改答案",
+  "preflight": [
+    {
+      "id": "C07",
+      "before_bytes": 10975,
+      "folded_bytes": 10975
+    },
+    {
+      "id": "C08",
+      "before_bytes": 37661,
+      "folded_bytes": 14263
+    },
+    {
+      "id": "C09",
+      "before_bytes": 37661,
+      "folded_bytes": 14263
+    },
+    {
+      "id": "C10",
+      "before_bytes": 37135,
+      "folded_bytes": 27989
+    },
+    {
+      "id": "C11",
+      "before_bytes": 36516,
+      "folded_bytes": 36516
+    },
+    {
+      "id": "C12",
+      "before_bytes": 36463,
+      "folded_bytes": 36463
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+[
+  {
+    "skuId": "SKU1001W",
+    "productId": "P1001",
+    "title": "小满迷你电饭煲",
+    "specification": "奶油白 / 1.6L",
+    "category": "KITCHEN",
+    "priceCents": 23900,
+    "material": "",
+    "capacityMl": 1600,
+    "description": "1.6L 小容量，适合一至两人和出租屋小厨房，可预约煮饭。",
+    "active": true,
+    "productType": "电饭煲"
+  },
+  {
+    "skuId": "SKU1001G",
+    "productId": "P1001",
+    "title": "小满迷你电饭煲",
+    "specification": "薄荷绿 / 1.6L",
+    "category": "KITCHEN",
+    "priceCents": 24900,
+    "material": "",
+    "capacityMl": 1600,
+    "description": "1.6L 小容量，适合一至两人和出租屋小厨房，可预约煮饭。",
+    "active": true,
+    "productType": "电饭煲"
+  },
+  {
+    "skuId": "SKU1002",
+    "productId": "P1002",
+    "title": "晨间电热水壶",
+    "specification": "砂岩白 / 1.5L",
+    "category": "KITCHEN",
+    "priceCents": 12900,
+    "material": "不锈钢",
+    "capacityMl": 1500,
+    "description": "1.5L 不锈钢内胆，自动断电，烧水与泡茶。",
+    "active": true,
+    "productType": "水壶"
+  },
+  {
+    "skuId": "SKU1003",
+    "productId": "P1003",
+    "title": "方格桌面收纳盒",
+    "specification": "透明 / 三件套",
+    "category": "STORAGE",
+    "priceCents": 5900,
+    "material": "",
+    "capacityMl": null,
+    "description": "可叠放分格收纳，整理文具、化妆品和桌面小物。",
+    "active": true,
+    "productType": "收纳盒"
+  },
+  {
+    "skuId": "SKU1004",
+    "productId": "P1004",
+    "title": "云朵护眼台灯",
+    "specification": "暖白 / USB 供电",
+    "category": "LIVING",
+    "priceCents": 16900,
+    "material": "",
+    "capacityMl": null,
+    "description": "三档色温和亮度调节，适合阅读、书桌和床头。",
+    "active": true,
+    "productType": "台灯"
+  },
+  {
+    "skuId": "SKU1005",
+    "productId": "P1005",
+    "title": "日常陶瓷餐具",
+    "specification": "燕麦色 / 三件套",
+    "category": "KITCHEN",
+    "priceCents": 8900,
+    "material": "陶瓷",
+    "capacityMl": null,
+    "description": "一人食陶瓷碗盘套装，可用于微波炉，易清洗。",
+    "active": true,
+    "productType": "餐具"
+  },
+  {
+    "skuId": "SKU1006",
+    "productId": "P1006",
+    "title": "轻居纯棉毛巾",
+    "specification": "米白 / 两条装",
+    "category": "LIVING",
+    "priceCents": 3900,
+    "material": "纯棉",
+    "capacityMl": null,
+    "description": "柔软吸水的纯棉毛巾，适合日常洗漱。",
+    "active": true,
+    "productType": "毛巾"
+  }
+]

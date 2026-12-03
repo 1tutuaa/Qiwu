@@ -1,0 +1,154 @@
+{
+  "SKUHK-P000003983-PARKNSHOP": {
+    "productId": "P000003983",
+    "skuId": "SKUHK-P000003983-PARKNSHOP",
+    "title": "切皮三文治方麦包６片装",
+    "brand": "Baker's Choice",
+    "category": "面包蛋糕 / 谷类早餐 / 面包酱",
+    "categoryPath": [
+      "面包蛋糕 / 谷类早餐 / 面包酱",
+      "面包",
+      "方包"
+    ],
+    "productType": "方包",
+    "specification": "Baker's Choice · PARKNSHOP",
+    "description": "Baker's Choice · 面包蛋糕 / 谷类早餐 / 面包酱 > 面包 > 方包",
+    "merchant": "PARKNSHOP",
+    "currency": "HKD",
+    "priceCents": 1090,
+    "active": true
+  },
+  "SKUHK-P000000022-PARKNSHOP": {
+    "productId": "P000000022",
+    "skuId": "SKUHK-P000000022-PARKNSHOP",
+    "title": "纯鲜奶 236毫升",
+    "brand": "十字牌 十字奶",
+    "category": "奶类及乳制品 / 大豆制品 / 蛋类",
+    "categoryPath": [
+      "奶类及乳制品 / 大豆制品 / 蛋类",
+      "牛奶 / 牛奶饮品",
+      "低温冷藏鲜奶/牛奶饮品"
+    ],
+    "productType": "低温冷藏鲜奶/牛奶饮品",
+    "specification": "十字牌 十字奶 · PARKNSHOP",
+    "description": "十字牌 十字奶 · 奶类及乳制品 / 大豆制品 / 蛋类 > 牛奶 / 牛奶饮品 > 低温冷藏鲜奶/牛奶饮品",
+    "merchant": "PARKNSHOP",
+    "currency": "HKD",
+    "priceCents": 850,
+    "active": true
+  },
+  "SKUHK-P000004861-WELLCOME": {
+    "productId": "P000004861",
+    "skuId": "SKUHK-P000004861-WELLCOME",
+    "title": "儿童牙膏 50毫升",
+    "brand": "贝利达",
+    "category": "个人护理",
+    "categoryPath": [
+      "个人护理",
+      "口腔护理",
+      "牙膏"
+    ],
+    "productType": "牙膏",
+    "specification": "贝利达 · WELLCOME",
+    "description": "贝利达 · 个人护理 > 口腔护理 > 牙膏",
+    "merchant": "WELLCOME",
+    "currency": "HKD",
+    "priceCents": 5100,
+    "active": true
+  },
+  "SKUHK-P000005322-PARKNSHOP": {
+    "productId": "P000005322",
+    "skuId": "SKUHK-P000005322-PARKNSHOP",
+    "title": "大师爱它香芬洗衣液 (皇家玫瑰) 1.39公升",
+    "brand": "纺优美",
+    "category": "家居用品 / 宠物食品及用品",
+    "categoryPath": [
+      "家居用品 / 宠物食品及用品",
+      "洗衣用品",
+      "洗衣液"
+    ],
+    "productType": "洗衣液",
+    "specification": "纺优美 · PARKNSHOP",
+    "description": "纺优美 · 家居用品 / 宠物食品及用品 > 洗衣用品 > 洗衣液",
+    "merchant": "PARKNSHOP",
+    "currency": "HKD",
+    "priceCents": 6990,
+    "active": true
+  },
+  "SKUHK-P000000229-WELLCOME": {
+    "productId": "P000000229",
+    "skuId": "SKUHK-P000000229-WELLCOME",
+    "title": "切皮三文治方包 6片",
+    "brand": "嘉顿",
+    "category": "面包蛋糕 / 谷类早餐 / 面包酱",
+    "categoryPath": [
+      "面包蛋糕 / 谷类早餐 / 面包酱",
+      "面包",
+      "方包"
+    ],
+    "productType": "方包",
+    "specification": "嘉顿 · WELLCOME",
+    "description": "嘉顿 · 面包蛋糕 / 谷类早餐 / 面包酱 > 面包 > 方包",
+    "merchant": "WELLCOME",
+    "currency": "HKD",
+    "priceCents": 1140,
+    "active": true
+  },
+  "SKUHK-P000000229-PARKNSHOP": {
+    "productId": "P000000229",
+    "skuId": "SKUHK-P000000229-PARKNSHOP",
+    "title": "切皮三文治方包 6片",
+    "brand": "嘉顿",
+    "category": "面包蛋糕 / 谷类早餐 / 面包酱",
+    "categoryPath": [
+      "面包蛋糕 / 谷类早餐 / 面包酱",
+      "面包",
+      "方包"
+    ],
+    "productType": "方包",
+    "specification": "嘉顿 · PARKNSHOP",
+    "description": "嘉顿 · 面包蛋糕 / 谷类早餐 / 面包酱 > 面包 > 方包",
+    "merchant": "PARKNSHOP",
+    "currency": "HKD",
+    "priceCents": 1150,
+    "active": true
+  },
+  "SKUHK-P000000229-JASONS": {
+    "productId": "P000000229",
+    "skuId": "SKUHK-P000000229-JASONS",
+    "title": "切皮三文治方包 6片",
+    "brand": "嘉顿",
+    "category": "面包蛋糕 / 谷类早餐 / 面包酱",
+    "categoryPath": [
+      "面包蛋糕 / 谷类早餐 / 面包酱",
+      "面包",
+      "方包"
+    ],
+    "productType": "方包",
+    "specification": "嘉顿 · JASONS",
+    "description": "嘉顿 · 面包蛋糕 / 谷类早餐 / 面包酱 > 面包 > 方包",
+    "merchant": "JASONS",
+    "currency": "HKD",
+    "priceCents": 1140,
+    "active": true
+  },
+  "SKUHK-P000000229-AEON": {
+    "productId": "P000000229",
+    "skuId": "SKUHK-P000000229-AEON",
+    "title": "切皮三文治方包 6片",
+    "brand": "嘉顿",
+    "category": "面包蛋糕 / 谷类早餐 / 面包酱",
+    "categoryPath": [
+      "面包蛋糕 / 谷类早餐 / 面包酱",
+      "面包",
+      "方包"
+    ],
+    "productType": "方包",
+    "specification": "嘉顿 · AEON",
+    "description": "嘉顿 · 面包蛋糕 / 谷类早餐 / 面包酱 > 面包 > 方包",
+    "merchant": "AEON",
+    "currency": "HKD",
+    "priceCents": 1150,
+    "active": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "version": "scenario-clarifications-v1.1",
+  "reason": "明确A16的第二款指下方商品卡，消除正文表格与卡片排序冲突；原v1输入和结果保留。",
+  "cases": {
+    "A16": {
+      "turns": [
+        {
+          "actor": "user",
+          "text": "只看方包，给我几款商品。"
+        },
+        {
+          "actor": "harness",
+          "operation": "bind_card_second",
+          "text": "绑定本次回复下方商品卡按可见顺序的第二张，原样保存SKU，不按正文表格重排。"
+        },
+        {
+          "actor": "user",
+          "text": "我要你这条回复下方从上往下第二张商品卡里的商品，2份，送到评测测试市测试区合成路30号101室。请准备确认卡。"
+        }
+      ]
+    }
+  }
+}
