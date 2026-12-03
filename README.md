@@ -74,17 +74,17 @@ flowchart TB
 
 ---
 
-## 压测与离线评测实证数据
+## 离线评测与压测验证体系
 
-> 所有评测均基于真实模型 / 真实中间件与冻结测试集执行（数据集与脚本位于 [`agent/eval/`](agent/eval/) 与 [`agent/scripts/`](agent/scripts/)）。
+项目内置完整的冻结评测集、故障注入脚本与集成测试，支持按需独立复现各模块工程效果（数据集位于 [`agent/eval/`](agent/eval/)，运行器位于 [`agent/scripts/`](agent/scripts/)）：
 
-| 评测维度 | 测试条件与数据集 | 关键实测指标 |
+| 验证模块 | 测试方法与冻结数据集 | 运行入口 |
 |---|---|---|
-| **秒杀受理与建单吞吐** | 单机同部（Gateway 256M / Server 384M / Worker 384M，各限 4 vCPU） | 放开令牌桶前置受理 **1,750 QPS 稳定 100% 通过**（14 万请求，P99 127~192ms），**~2,000 QPS 达单机拐点**，售罄洪峰混合吞吐 **2,367.5 QPS**；活动行锁后置优化后，持续异步建单中位数 **473.21 单/秒**（优化前单场 ~120 单/秒），订单/购买/库存全量对账差异为 0 |
-| **混合 RAG 商品检索** | 7,807 SKU；`natural-v1` 30 道验证题 + `exact-v1` 24 道型号/规格/品牌专项题 | `natural-v1`（30 题）：BM25 `nDCG@5=0.5864`（Hit@5 `66.7%`）→ 混合 RRF 1:1.5 `0.7257`（**+23.8%**，Hit@5 `93.3%`）→ 混合+`qwen3-rerank` **`0.8096`**（相对 BM25 **+38.1%**，相对纯向量 `0.7863` **+3.0%**）；`exact-v1`（24 题）：混合 `0.9178` 相对纯向量 `0.8166` **+12.4%**；Qdrant `MatchAny` 改原生 Payload 索引后查询延迟由 **5,070ms 降至 13~64ms** |
-| **长期记忆跨会话复用** | `preference-memory/v1`：16 组命中题 × 3 + 8 组独立防误用题 × 3（348 次真实调用） | 跨会话偏好命中率 **`46/48 = 95.83%`**（核验落库 + 空历史新窗口真实搜索传参）；独立防误用检查 **`22/24 = 91.67%`** |
-| **上下文分层压缩** | `context-compression/benchmark-v1`：12 组 × 3 检查点 × 3 重复（439 次真实调用） | 首次回答直接输入减少 **`54.18%`**（长工具场景 **`-66.32%`**）；计入摘要/重试/回查开销后的可比配对样本**累计净输入减少 `22.98%`（约 23%）**（早期 6 组长对话小试净降 `32.14%`） |
-| **Agent 任务基线 & 故障恢复** | 20 场景 × 3 基线 + 96 条故障注入对照 + 72 条单因素 & 8 条脚本边界验证 | 任务基线完成率 **`55/60 = 91.67%`**（`pass^3 = 90%`）；持续失败场景受控退出 **`100%`**（零编造商品/零误报），确定性循环压力下将 6 次步数耗尽提前熔断至第 3 次 |
+| **后端交易与秒杀验证** | MySQL / Redis / RocketMQ 全链路集成测试，覆盖普通下单防改价、并发抢最后一件、活动关闭回滚、幂等与库存核对 | `mvn -f backend/pom.xml test`（含 `CommerceFlowIT`、`FlashMqConsumersTest`、`EntryProtectionFilterTest`） |
+| **混合 RAG 商品检索评测** | 7,807 SKU 冻结语料，包含自然语言诊断集（`natural-v1`，40 题）与精确型号/规格/品牌区分集（`exact-v1`，24 题），支持 BM25 / 纯向量 / 加权 RRF / Rerank 消融对照 | `uv run python -m scripts.eval_natural_retrieval` · `scripts/eval_product_retrieval.py` |
+| **跨会话长期记忆评测** | 独立 SQLite 空历史新窗口探测（`preference-memory/v1`），覆盖材质/颜色/全局覆盖/更新删除及防误用检查（送礼、假设、无关品类隔离） | `uv run python -m scripts.eval_preference_memory` |
+| **上下文分层压缩回放评测** | 固定多轮长对话与检查点字段核验（`context-compression/`），支持“不压缩 / 仅折叠工具 / 两层压缩”三策略对比与用量统计 | `uv run python -m scripts.eval_context_benchmark` · `scripts/eval_context_pilot.py` |
+| **Harness 故障恢复与任务基线** | 20 场景真实导购轨迹基线（`agent-scenarios/`）+ 人为注入参数错误、瞬时超时、空结果与持续失败的受控退出评测（`harness-recovery/`、`harness-factors/`） | `uv run python -m scripts.eval_harness_recovery` · `scripts/eval_harness_factors.py` |
 
 ---
 
