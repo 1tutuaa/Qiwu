@@ -5,7 +5,7 @@ import com.campusdash.entity.commerce.Product;
 
 import java.util.List;
 
-/** 结构化搜索规格：硬条件先筛选，分页只作用于合格候选。 */
+/** 复用 Globex 的结构化搜索规格：硬条件先筛选，分页只作用于合格候选。 */
 public record ProductSearch(
         String query,
         String category,
