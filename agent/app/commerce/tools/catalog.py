@@ -1,9 +1,51 @@
 """导购商品工具只读取 Python 商品知识库，真实成交价和库存由报价接口核验。"""
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
 from langchain_core.tools import tool
 from pydantic import Field
+
+from ..errors import BusinessError
 from ..persistence.catalog import CatalogEvidence
+from .price_source import check_price_source
+
+
+def prepare_search_args(
+    args: dict[str, Any],
+    *,
+    buyer_text: str,
+    account_preferences: list[dict[str, str]] | None,
+) -> dict[str, Any]:
+    """按买家本轮原话校正包装类型、核对价格上限。主导购还需核对账号材质偏好。"""
+    if (
+        args.get("unitSizeOrder") in {"large_first", "small_first"}
+        and args.get("productType") in {"罐装", "听装"}
+        and "瓶" in buyer_text
+        and "罐" not in buyer_text
+        and "听" not in buyer_text
+    ):
+        # 买家改选瓶装时，清除沿用的罐装条件。检查点中的原始工具调用保留原样。
+        args = {**args, "productType": ""}
+
+    check_price_source(buyer_text, args.get("maxPriceCents"))
+    if account_preferences is not None:
+        _check_memory_material(buyer_text, account_preferences, args)
+    return args
+
+
+def _check_memory_material(
+    buyer_text: str, account_preferences: list[dict[str, str]], args: dict[str, Any]
+) -> None:
+    material = args.get("material")
+    if not material or not isinstance(material, str) or material not in (args.get("preferences") or ""):
+        return
+    if material in buyer_text:
+        return
+    if any(material in item["value"] for item in account_preferences):
+        raise BusinessError(
+            "MATERIAL_CONFLICT",
+            "买家本轮未指定这项材质，账号偏好只填 preferences。"
+            "如在延续此前明确要求的硬条件，请核对原话，硬材质仅填 material。",
+        )
 
 
 def build_catalog_tools(catalog, store, owner, session):
@@ -36,7 +78,7 @@ def build_catalog_tools(catalog, store, owner, session):
         )] = "",
     ) -> dict:
         """按名称或使用需求查找候选商品，返回 SKU、规格和参考价。"""
-        # 检索契约以当次工具入参为准；历史浏览商品不会隐式追加为硬过滤条件。
+        # Globex 的检索合同以这一次工具调用为准；会话里以前挑过的商品不会追加过滤条件。
         filters = {"maxPriceCents": maxPriceCents, "material": material,
                    "excludedMaterials": excludedMaterials or [], "minCapacityMl": minCapacityMl}
         if unitSizeOrder != "relevance":

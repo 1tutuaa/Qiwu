@@ -1,4 +1,4 @@
-"""商品精排适配器，支持两种 HTTP 协议；超时或结果缺项时回退保留原召回顺序。"""
+"""移植 Globex 专用 reranker 的两种 HTTP 协议；超时或结果缺项时保留召回顺序。"""
 import math
 
 import httpx

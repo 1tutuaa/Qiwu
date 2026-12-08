@@ -1,7 +1,7 @@
 """持久化边界回归：使用真实 SQLite saver，模型和 Java 使用确定性夹具。"""
 import pytest
 from langchain_core.messages import AIMessage, HumanMessage
-from app.commerce.persistence.checkpoints import open_conversation
+from app.commerce.services.conversation import open_conversation
 from test_commerce import make_client, FakeModel, DRAFT, QUOTE, trade_dispatch, expert_done
 
 AUTH = {"Authorization": "Bearer a"}
@@ -73,7 +73,7 @@ def test_resume_after_tool_checkpoint_preserves_sources_and_does_not_rerun_tool(
 
 
 def test_done_receipt_repaired_without_second_java_call(tmp_path, monkeypatch):
-    from app.commerce.persistence.checkpoints import Conversation
+    from app.commerce.services.conversation import Conversation
     client, store, gateways = make_client(tmp_path)
     card = store.prepare("1001", SESSION, "order", QUOTE)
     original = Conversation.sync_receipts

@@ -1,4 +1,4 @@
-"""完整工具证据与模型决策视图分离；证据读取严格按买家与会话隔离。"""
+"""复用 Globex 的完整证据与决策视图分离；证据查询始终按买家和会话隔离。"""
 import hashlib
 import json
 from ..errors import BusinessError

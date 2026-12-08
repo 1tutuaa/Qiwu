@@ -13,7 +13,7 @@ from langchain_core.messages import ToolMessage, convert_to_openai_messages
 from app.commerce.bootstrap import create_app
 from app.commerce.config import Config
 from app.commerce.models.chat import ChatModel
-from app.commerce.persistence.checkpoints import open_conversation
+from app.commerce.services.conversation import open_conversation
 from app.commerce.persistence.evidence import ToolEvidence
 from app.commerce.persistence.store import Store
 from app.commerce.tools.evidence import build_evidence_tools

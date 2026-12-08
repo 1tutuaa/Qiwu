@@ -8,7 +8,7 @@ from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanE
 
 from app.commerce.config import Config
 from app.commerce.governance import tracing
-from app.commerce.persistence.checkpoints import open_conversation
+from app.commerce.services.conversation import open_conversation
 from app.commerce.persistence.store import Store
 
 

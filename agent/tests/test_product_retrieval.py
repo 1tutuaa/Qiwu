@@ -28,7 +28,7 @@ async def test_vector_only_candidate_and_structured_filter_survive_fusion(tmp_pa
     class Vector:
         mode = "hybrid"
         local = None
-        async def search(self, query, category, version, *, query_filter, limit):
+        async def search(self, query, *, query_filter, limit):
             conditions = query_filter.model_dump(exclude_none=True)
             assert {c["key"] for c in conditions["must"]} == {"versions", "category", "priceCents"}
             assert next(c for c in conditions["must"] if c["key"] == "priceCents")["range"]["lte"] == 24000
@@ -87,7 +87,7 @@ async def test_soft_preferences_reach_vector_and_reranker_without_excluding_alte
 
     class Vector:
         mode, local = "hybrid", None
-        async def search(self, query, category, version, *, query_filter, limit):
+        async def search(self, query, *, query_filter, limit):
             calls.append(query)
             conditions = query_filter.model_dump(exclude_none=True)
             assert {c["key"] for c in conditions["must"]} == {"versions", "productType"}

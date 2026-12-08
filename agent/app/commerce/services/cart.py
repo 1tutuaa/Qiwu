@@ -5,7 +5,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from ..errors import BusinessError
-from ..tools.schemas import OrderItem
+from ..order_types import OrderItem
 
 CartRevision = Annotated[str, Field(pattern=r"^[a-f0-9-]{36}$")]
 

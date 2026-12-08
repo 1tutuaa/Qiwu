@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from app.commerce.catalog.search import ProductSearch
 from app.commerce.config import Config
 from app.commerce.models.chat import ChatModel
-from app.commerce.persistence.checkpoints import open_conversation
+from app.commerce.services.conversation import open_conversation
 from app.commerce.persistence.store import Store
 from app.commerce.tools.catalog import build_catalog_tools
 

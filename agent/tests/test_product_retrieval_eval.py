@@ -61,7 +61,7 @@ async def test_ablation_keeps_production_qualification_and_exact_bypass(tmp_path
     search = AblationProductSearch(Config(product_catalog=corpus, data_dir=tmp_path))
     calls = []
 
-    async def vector_search(query, category, version, *, query_filter, limit):
+    async def vector_search(query, *, query_filter, limit):
         conditions = query_filter.model_dump(exclude_none=True)
         calls.append(conditions)
         assert next(c for c in conditions["must"] if c["key"] == "priceCents")["range"]["lte"] == 200

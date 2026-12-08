@@ -1,7 +1,7 @@
 """主导购可以直接回答，也可以从同一张工具表中选择业务工具和专家工具。"""
 from langgraph.graph import StateGraph, START
 from ..agents.roles import build_expert_tools
-from ..agents.skills import skills_for_role
+from ..skills.catalog import skills_for_role
 from ..context.compaction import build_compactor
 from ..agents.search_agent import build_search_agent
 from ..agents.trade_agent import build_trade_agent

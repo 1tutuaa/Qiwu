@@ -23,7 +23,7 @@ def build_router(runtime: Runtime):
                                 "window_seconds": runtime.config.chat_rate_window_seconds,
                                 "max_requests": runtime.config.chat_rate_limit},
             "external_search": {"provider": "tavily", "status": runtime.tavily.status,
-                                "tools": [tool.name for tool in runtime.tavily.tools]},
+                                "tools": [tool.name for tool in runtime.web_tools]},
             "tracing": {"provider": "langfuse", "configured": runtime.config.langfuse_configured},
             "retrieval_mode": runtime.knowledge.mode,
             "passages": len(runtime.knowledge.passages),
@@ -65,26 +65,26 @@ def build_router(runtime: Runtime):
 
     @router.post("/chat")
     async def chat(body: ChatRequest, authorization: str | None = Header(default=None)):
-        return await chat_service.run_chat(body.session_id, body.message, authorization, body.cart.model_dump() if body.cart else None)
+        cart = body.cart.model_dump() if body.cart else None
+        return await chat_service.run_chat(body.session_id, body.message, authorization, cart)
 
     @router.post("/sessions/{identifier}/resume")
     async def resume(identifier: str, authorization: str | None = Header(default=None)):
         """按已保存的下一跳恢复；不用客户端重发历史或失败轮次的工具参数。"""
         return await chat_service.run_chat(identifier, None, authorization)
-    #2.
+
     async def stream_response(identifier, message, authorization, cart=None):
-        # 在响应头发出前完成鉴权。业务层只提供事件生产者，不依赖 FastAPI。
-        #进行会话前的校验
         produce, close = await chat_service.stream_chat(identifier, message, authorization, cart)
         return StreamingResponse(
-            #真正执行入口
-            event_stream(produce, close), media_type="text/event-stream",
+            event_stream(produce, close),
+            media_type="text/event-stream",
             headers={"Cache-Control": "no-cache, no-transform", "X-Accel-Buffering": "no"},
         )
-    #2.agent模型的主调用入口，发一段话会从这个api进入
+
     @router.post("/chat/stream")
     async def chat_stream(body: ChatRequest, authorization: str | None = Header(default=None)):
-        return await stream_response(body.session_id, body.message, authorization, body.cart.model_dump() if body.cart else None)
+        cart = body.cart.model_dump() if body.cart else None
+        return await stream_response(body.session_id, body.message, authorization, cart)
 
     @router.post("/sessions/{identifier}/resume/stream")
     async def resume_stream(identifier: str, authorization: str | None = Header(default=None)):

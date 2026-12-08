@@ -1,4 +1,4 @@
-"""五字段结构化历史摘要，将当前选购、历史观察与交易授权清晰分离。"""
+"""移植 Globex 的五字段摘要，把本次选购、历史观察与交易授权分开。"""
 import json
 import re
 from typing import Annotated

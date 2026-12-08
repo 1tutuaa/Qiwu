@@ -5,7 +5,8 @@ from langchain_core.messages import HumanMessage, RemoveMessage, ToolMessage, me
 
 from ..errors import BusinessError
 from ..governance.budget import estimate_input
-from ..graph.history import buyer_turns, history_view, model_input
+from ..skills import LOAD_SKILL
+from .model_input import buyer_turns, history_view, model_input
 from .summary import checked_summary, summary_input
 
 
@@ -50,12 +51,12 @@ def build_compactor(model, tools, execution, skill_directory=""):
         turns = buyer_turns(messages)
         if len(turns) <= 3 or estimate_input(model_input(state, "main", skill_directory), tools) < trigger:
             return done
-        # 分层压缩策略：保护当前轮及最近两轮，所有切点均落在真实 HumanMessage 之前。
+        # 和 Globex layered 一样，保护当前轮及最近两轮。所有切点都在真实 HumanMessage 之前。
         boundary = turns[-3]
         archived = dict(state.get("archived_tools", {}))
         evidence, owner, session = execution.evidence, execution.owner, execution.session
         for msg in messages[:boundary]:
-            if (not isinstance(msg, ToolMessage) or msg.name == "load_skill"
+            if (not isinstance(msg, ToolMessage) or msg.name == LOAD_SKILL
                     or msg.id in archived or len(str(msg.content)) < 1000):
                 continue
             artifact = msg.artifact or {}

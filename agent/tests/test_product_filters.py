@@ -7,7 +7,7 @@ from qdrant_client import AsyncQdrantClient, models
 
 from app.commerce.catalog.documents import SkuDocument
 from app.commerce.catalog.filters import ProductFilter
-from app.commerce.rag.sync import sync_points
+from app.infrastructure.retrieval.sync import sync_points
 
 
 def documents():

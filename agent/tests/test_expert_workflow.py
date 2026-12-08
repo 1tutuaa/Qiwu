@@ -3,7 +3,7 @@ import asyncio
 import json
 import pytest
 from langchain_core.messages import AIMessage
-from app.commerce.persistence.checkpoints import open_conversation
+from app.commerce.services.conversation import open_conversation
 from app.commerce.persistence.catalog import CatalogEvidence
 from app.commerce.tools.registry import build_tools
 from test_commerce import make_client, FakeModel, DRAFT, PRODUCT
@@ -59,7 +59,7 @@ def test_main_keeps_skill_across_turns_and_deduplicates_reload(tmp_path):
     def skill_results(index):
         return {m.tool_call_id: json.loads(m.content) for m in model.seen[index][0] if m.name == "load_skill"}
 
-    from app.commerce.agents.skills import skills_for_role
+    from app.commerce.skills.catalog import skills_for_role
     body = skills_for_role("main")[1][0].invoke(skill)["instructions"]
     for messages, _ in model.seen[1:]:
         protected, = [m for m in messages if m.name == "active_skills"]

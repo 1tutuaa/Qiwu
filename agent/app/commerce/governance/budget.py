@@ -1,4 +1,4 @@
-"""预算治理采用预留后结算语义；未知成本保守记账，中断恢复不重置累计预算。"""
+"""迁移 Globex 的预留后结算语义；未知成本保守记账，恢复不能重置预算。"""
 import json
 from langchain_core.messages import convert_to_openai_messages
 from langchain_core.utils.function_calling import convert_to_openai_tool

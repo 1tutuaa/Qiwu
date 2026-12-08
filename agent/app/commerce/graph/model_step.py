@@ -3,7 +3,7 @@ import time
 import uuid
 
 from langchain_core.messages import AIMessage
-from .history import model_input
+from ..context.model_input import model_input
 from ..errors import BusinessError
 from ..governance.budget import estimate_input
 from ..governance.tracing import observation

@@ -5,10 +5,11 @@ from langchain_core.messages import AIMessage, HumanMessage, ToolMessage, messag
 
 from ..errors import BusinessError
 from ..governance.budget import estimate_input
-from ..graph.history import model_input
+from ..skills import LOAD_SKILL
+from ..skills.activation import skill_receipt
 from .compaction import summarize_batch
+from .model_input import model_input
 from .summary import summary_input
-from .skills import skill_receipt
 
 
 def folded_result(message):
@@ -59,7 +60,7 @@ def build_expert_compactor(model, role, tools, execution, directory, *, step_lim
             if first == batches[-1] and size(update) <= limit:
                 break
             for msg in messages[first:end]:
-                if isinstance(msg, ToolMessage) and msg.name != "load_skill" and msg.id not in folded:
+                if isinstance(msg, ToolMessage) and msg.name != LOAD_SKILL and msg.id not in folded:
                     brief = folded_result(msg)
                     if brief and len(msg.content) - len(brief) >= 200:
                         folded[msg.id] = brief
@@ -74,7 +75,7 @@ def build_expert_compactor(model, role, tools, execution, directory, *, step_lim
         for end in reversed(ends):
             head = []
             for msg in messages[batches[0]:end]:
-                if isinstance(msg, ToolMessage) and msg.name == "load_skill":
+                if isinstance(msg, ToolMessage) and msg.name == LOAD_SKILL:
                     content = skill_receipt(msg).content
                 elif isinstance(msg, ToolMessage) and msg.id not in folded:
                     # 短工具结果的引用平时只在 artifact。摘要材料显式带上真实可回查的引用。

@@ -22,7 +22,7 @@ from app.commerce.config import Config
 from app.commerce.context.compaction import build_compactor
 from app.commerce.governance.execution import Execution
 from app.commerce.governance.budget import estimate_input
-from app.commerce.graph.history import model_input
+from app.commerce.context.model_input import model_input
 from app.commerce.models.chat import ChatModel, usage_metadata
 from app.commerce.persistence.store import Store
 from app.commerce.tools.evidence import build_evidence_tools

@@ -4,13 +4,13 @@ import json
 import pytest
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 
-from app.commerce.agents.skills import skills_for_role
+from app.commerce.skills.catalog import skills_for_role
 from app.commerce.config import Config
 from app.commerce.context.compaction import build_compactor
 from app.commerce.governance.budget import estimate_input
 from app.commerce.governance.execution import Execution
-from app.commerce.graph.history import model_input
-from app.commerce.persistence.checkpoints import open_conversation
+from app.commerce.context.model_input import model_input
+from app.commerce.services.conversation import open_conversation
 from app.commerce.persistence.store import Store
 from test_expert_workflow import AUTH, SESSION, ScriptedModel, assign, call, invoke
 from test_commerce import make_client

@@ -3,7 +3,7 @@ import asyncio
 from contextlib import asynccontextmanager, suppress
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
-from .agents.skills import discover_skills
+from .skills.catalog import discover_skills
 from .config import Config
 from .errors import BusinessError
 from .integrations.java import JavaGateway, renewal_headers
@@ -12,6 +12,7 @@ from .rag.index import KnowledgeIndex
 from .catalog.search import ProductSearch
 from .persistence.store import Store
 from .services.runtime import Runtime
+from .tools.web_search import build_web_tools
 from .api.routes import build_router
 from .governance.tracing import flush_traces
 
@@ -35,6 +36,7 @@ def create_app(config=None, model=None, knowledge=None, gateway_factory=None, ca
         warmup = None
         try:
             await runtime.tavily.start()
+            runtime.web_tools = build_web_tools(runtime.tavily)
             await knowledge.start()
             if catalog.vector.has_local and len(catalog.documents) > 1000:
                 # 大目录首次编码期间仍提供当前商品的关键词检索。

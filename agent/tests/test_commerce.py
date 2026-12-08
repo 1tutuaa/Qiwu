@@ -396,7 +396,7 @@ async def test_vector_index_and_version_filter_with_deterministic_embedding(
         async def close(self):
             pass
 
-    monkeypatch.setattr("app.commerce.rag.vector.AsyncOpenAI", FakeEmbeddingClient)
+    monkeypatch.setattr("app.infrastructure.retrieval.vector.AsyncOpenAI", FakeEmbeddingClient)
     index = KnowledgeIndex(
         Config(data_dir=tmp_path, embedding_model="test", embedding_key="test")
     )

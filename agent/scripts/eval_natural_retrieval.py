@@ -76,8 +76,7 @@ async def evaluate(catalog, cases, weights, output):
         lexical = bm25_rank(case["query"], eligible)[:32]
         lexical_ms = (time.perf_counter() - start) * 1000
         start = time.perf_counter()
-        hits = await catalog.vector.search(case["query"], "ALL", "catalog-v1",
-                                           query_filter=conditions.to_qdrant(), limit=32)
+        hits = await catalog.vector.search(case["query"], query_filter=conditions.to_qdrant(), limit=32)
         vector_ms = (time.perf_counter() - start) * 1000
         semantic = [(h.score, by_id[h.payload["passage_id"]]) for h in hits
                     if h.payload["passage_id"] in by_id and h.score >= .45]

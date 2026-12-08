@@ -1,28 +1,32 @@
-"""工具注册入口：显式列表即模型可调用的白名单。
+"""按买家的用途注册商城工具。
 
-扩展工具时先在对应业务文件定义，再在这里注册。只向工厂传入所需依赖；
-工具不直接读取全局应用，不从模型参数中获取用户身份。
+新增工具时在对应的业务模块定义，再由这里显式注册。
+用户和会话身份由已鉴权的请求提供，各工厂接收执行工具所需的依赖。
 """
 from .catalog import build_catalog_tools
-from .orders import build_order_tools
-from .knowledge import build_knowledge_tools
-from .actions import build_action_tools
 from .evidence import build_evidence_tools
+from .knowledge import build_knowledge_tools
+from .order_confirmations import build_order_confirmation_tools
+from .order_queries import build_order_query_tools
 from .preferences import build_preference_tools
 
 
 def build_tools(gateway, knowledge, store, owner, session, evidence, *, catalog, external_tools=()):
     return [
-        *external_tools,
-        #3.1商品查询工具
+        # 选商品
         *build_catalog_tools(catalog, store, owner, session),
-        # 3.2订单查询工具
-        *build_order_tools(gateway),
-        # 3.3 商城知识检索工具
+
+        # 查资料（商城指南、规则和可选的联网资料）
         *build_knowledge_tools(knowledge, evidence),
-        # 3.4 订单确认卡工具
-        *build_action_tools(gateway, store, owner, session),
-        # 3.5 工具结果回查工具
-        *build_evidence_tools(store, owner, session),
+        *external_tools,
+
+        # 办订单（查询已有订单，或准备确认卡）
+        *build_order_query_tools(gateway),
+        *build_order_confirmation_tools(gateway, store, owner, session),
+
+        # 记偏好（跨会话的账号偏好）
         *build_preference_tools(store, owner, session),
+
+        # 翻历史（当前会话的原话和工具结果）
+        *build_evidence_tools(store, owner, session),
     ]

@@ -9,25 +9,14 @@ from langchain_core.runnables import RunnableConfig
 from ..agents.roles import EXPERT_ROLES
 from ..agents.results import result_message
 from ..errors import BusinessError
+from ..tools.catalog import prepare_search_args
 from ..tools.context import TOOL_CALL_ID
 from ..tools.preference_source import check_preference_source
-from ..tools.price_source import check_price_source
 from ..governance.execution import TRACE_ID
+from ..skills import LOAD_SKILL
 from ..persistence.evidence import project
 from ..governance.tracing import observation
-
-
-def check_memory_material(buyer_text, profile, args):
-    """发现模型把账号中的软偏好又填进硬筛选时，先要求它核对买家原话。"""
-    material = args.get("material")
-    if not material or not isinstance(material, str) or material not in (args.get("preferences") or ""):
-        return
-    if material in buyer_text:
-        return
-    # 原话中没有提到的账号材质只参与排序，不能缩窄商品候选。
-    if any(material in item["value"] for item in profile):
-        raise BusinessError("MATERIAL_CONFLICT", "买家本轮未指定这项材质，账号偏好只填 preferences。"
-                            "如在延续此前明确要求的硬条件，请核对原话，硬材质仅填 material。")
+from .state import IndexedToolResult
 
 
 def build_tools_node(tools, events, execution, *, expert):
@@ -53,15 +42,11 @@ def build_tools_node(tools, events, execution, *, expert):
             if state.get("skip"):
                 raise BusinessError("TOOL_LIMIT", "本批工具调用已达上限，请根据已有结果回答。")
             if name == "product_search_tool":
-                # 买家说大瓶时，前轮推荐过的罐装不能变成本轮硬条件。
-                if (args.get("unitSizeOrder") in {"large_first", "small_first"}
-                        and args.get("productType") in {"罐装", "听装"}
-                        and "瓶" in state["buyer_text"]
-                        and not any(word in state["buyer_text"] for word in ("罐", "听"))):
-                    args = {**args, "productType": ""}
-                check_price_source(state["buyer_text"], args.get("maxPriceCents"))
-                if not expert:
-                    check_memory_material(state["buyer_text"], state["preferences"], args)
+                args = prepare_search_args(
+                    args,
+                    buyer_text=state["buyer_text"],
+                    account_preferences=None if expert else state["preferences"],
+                )
             if name == "update_preference":
                 check_preference_source(state["buyer_text"], args)
 
@@ -125,7 +110,7 @@ def build_tools_node(tools, events, execution, *, expert):
             ref = execution.evidence.save(execution.owner, execution.session, result)
 
         # 专家的汇总保留展示卡片。普通工具向页面和模型提供同一份精简结果。
-        view = project(result, ref) if ref and not role and name != "load_skill" else result
+        view = project(result, ref) if ref and not role and name != LOAD_SKILL else result
         writer({"event": "tool_end", "data": {**progress, "status": status}})
         if not expert:
             # 商品等本批工具汇合后统一编号、发布，不能按异步完成先后排卡片。
@@ -147,10 +132,10 @@ def build_tools_node(tools, events, execution, *, expert):
         return message
 
     async def tools_node(state, config: RunnableConfig):
-        results = []
-        for index, call in state["work"]:
+        results: list[IndexedToolResult] = []
+        for call_index, call in state["work"]:
             message = await run_one(state, call, config)
-            results.append((index, message))
+            results.append((call_index, message))
         return {"tool_results": results}
 
     return tools_node

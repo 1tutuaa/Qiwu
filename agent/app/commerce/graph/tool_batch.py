@@ -1,16 +1,15 @@
 """同一批工具先并发执行，再按模型请求的顺序汇合。主图与专家子图共用。"""
-import json
 from functools import partial
 
 from langgraph.types import Send, Overwrite
 from langgraph.config import get_stream_writer
 
 from ..agents.roles import EXPERT_ROLES
-from ..agents.results import result_message
-from ..governance.loop import observe
-from ..context.skills import loaded_skill
-from ..catalog.display import current_turn_products, merge_products, message_products
-from .history import buyer_turns, current_preferences
+from ..agents.results import update_presentation
+from ..governance.loop import message_facts, observe
+from ..skills.activation import loaded_skill
+from ..catalog.display import current_turn_products, message_products, number_tool_products
+from ..context.model_input import buyer_turns, current_preferences
 from .tool_node import build_tools_node
 
 
@@ -83,45 +82,23 @@ def collect_tools(state, *, execution, expert=False):
     history = state.get("observations", [])
     stalled = state.get("stalled", False)
     calls = state["messages"][-1].tool_calls
-    for index, message in sorted(state["tool_results"], key=lambda item: item[0]):
-        call = calls[index]
+    read_evidence = partial(execution.evidence.payload, execution.owner, execution.session) if execution else None
+    for call_index, message in sorted(state["tool_results"], key=lambda item: item[0]):
+        call = calls[call_index]
         if skill := loaded_skill(message):
             active_skills[skill["skill"]] = skill["instructions"]
         presentation = (message.artifact or {}).get("presentation")
         if presentation and presentation.get("cards") and execution:
             # 等待其他工具或中断期间，买家可能已经处理了卡片。
-            presentation = {**presentation, "cards": [execution.store.get(card["id"], execution.owner)
-                                                      for card in presentation["cards"]]}
-            original_ref = (message.artifact or {}).get("evidence_ref")
-            message = result_message(call, presentation)
-            if original_ref:
-                message.artifact["evidence_ref"] = original_ref
+            cards = [execution.store.get(card["id"], execution.owner) for card in presentation["cards"]]
+            message = update_presentation(call, message, cards=cards)
         if incoming := message_products(message):
             has_products = True
-            products = merge_products(products, incoming)
-            # 同一工具再次命中旧商品时，也按页面编号返回这个子集。
-            incoming_skus = {product["skuId"] for product in incoming}
-            numbered = [product for product in products if product["skuId"] in incoming_skus]
-            # 编号写进将被检查点保存的工具消息，模型直接读原有工具结果，
-            # 不增加额外上下文注入或查询工具。专家局部编号在父图重新分配。
-            if presentation is not None:
-                presentation = {**presentation, "products": numbered}
-                artifact = message.artifact or {}
-                message = result_message(call, presentation)
-                message.artifact = {**artifact, **message.artifact}
-            else:
-                data = {**json.loads(message.content), "products": numbered}
-                message = message.model_copy(update={"content": json.dumps(data, ensure_ascii=False)})
-        if presentation is None:
-            facts = json.loads(message.content)
-            ref = (message.artifact or {}).get("evidence_ref")
-            if execution and call["name"] in {"tavily_search", "tavily_extract"} and ref and facts.get("evidence_ref") == ref:
-                # 长网页的模型视图可能只有引用。回读正文后再判重，避免时间变化导致引用变化。
-                facts = json.loads(execution.evidence.payload(execution.owner, execution.session, ref))
-        else:
-            # 用实际商品、规则和卡片判断是否重复查询，专家总结的措辞可以变化。
-            facts = {key: presentation.get(key) for key in ("products", "evidence", "cards", "error")}
-        history, repeated = observe(history, call["name"], call["args"], facts)
+            message, products = number_tool_products(call, message, products, incoming)
+        history, repeated = observe(
+            history, call["name"], call["args"], message_facts(message),
+            evidence_ref=(message.artifact or {}).get("evidence_ref"), read_evidence=read_evidence,
+        )
         stalled = stalled or repeated
         messages.append(message)
     if has_products and not expert:

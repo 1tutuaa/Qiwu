@@ -1,13 +1,13 @@
-"""商品混合检索主链：目录资格过滤 → BM25/向量两路召回 → 加权 RRF → 可选精排 → SKU 卡片。"""
+"""Globex 混合路线：权威目录资格 → 两路召回 → RRF → 可选精排 → SKU 卡片。"""
 import asyncio
 import math
 import re
 
 from app.infrastructure.retrieval.bm25 import bm25_rank, reciprocal_rank_fusion
-from .filters import ProductFilter, PRODUCT_PAYLOAD_INDEXES
+from app.infrastructure.retrieval.vector import VectorIndex
 from ..errors import BusinessError
-from ..rag.vector import VectorIndex
 from .documents import load_documents
+from .filters import ProductFilter, PRODUCT_PAYLOAD_INDEXES
 from .rerank import ProductReranker
 
 
@@ -45,7 +45,7 @@ class ProductSearch:
         self.product_types = frozenset(doc.row["productType"] for doc in self.documents if doc.row.get("productType"))
         self.categories = sorted({doc.category for doc in self.documents} - {"ALL"})
         self.by_sku = {doc.product_id.upper(): doc for doc in self.documents}
-        self.vector = VectorIndex(config, self.documents, namespace="products",
+        self.vector = VectorIndex(config, self.documents, namespace="products", directory="qdrant_products",
                                   payload_indexes=PRODUCT_PAYLOAD_INDEXES)
         self.reranker = ProductReranker(config) if config.reranker_url and config.reranker_model else None
 
@@ -134,8 +134,7 @@ class ProductSearch:
         try:
             async with asyncio.timeout(8):
                 # 数据库按字段条件召回；by_id 仅在返回后映射当前目录并防御性核对资格。
-                hits = await self.vector.search(ranking_query, "ALL", "catalog-v1",
-                                                query_filter=conditions.to_qdrant(), limit=32)
+                hits = await self.vector.search(ranking_query, query_filter=conditions.to_qdrant(), limit=32)
             # 近邻查询即使商品完全无关也会返回结果。门槛绑定本地 BGE 的余弦分数，
             # 在融合前生效；不把不同供应商或 RRF 分数当作同一尺度。
             floor = .45 if self.vector.local is not None else None

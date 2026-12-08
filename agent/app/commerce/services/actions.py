@@ -1,7 +1,7 @@
 """确认操作用例：卡片状态机、Java 幂等写入、回执恢复。"""
 import time
 from ..errors import BusinessError
-from ..persistence.checkpoints import open_conversation, receipt_text
+from .conversation import open_conversation, receipt_text
 from .runtime import Runtime
 from ..governance.execution import TRACE_ID
 from ..governance.tracing import request_trace

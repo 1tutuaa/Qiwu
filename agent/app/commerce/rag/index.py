@@ -1,7 +1,16 @@
 """检索编排：版本/类型过滤、BM25 与向量 RRF 融合、证据和降级结果。"""
+from qdrant_client import models
+
 from app.infrastructure.retrieval.bm25 import bm25_rank
+from app.infrastructure.retrieval.vector import VectorIndex
 from .documents import load_passages
-from .vector import VectorIndex
+
+
+def knowledge_filter(category: str, policy_version: str) -> models.Filter:
+    conditions = [models.FieldCondition(key="versions", match=models.MatchValue(value=policy_version))]
+    if category != "ALL":
+        conditions.append(models.FieldCondition(key="category", match=models.MatchAny(any=["ALL", category])))
+    return models.Filter(must=conditions)
 
 
 class KnowledgeIndex:
@@ -9,7 +18,7 @@ class KnowledgeIndex:
         model_dir = config.local_embedding_dir or config.data_dir / "models" / "bge-small-zh-v1.5"
         tokenizer = model_dir / "tokenizer.json" if (model_dir / "model_quantized.onnx").is_file() else None
         self.passages = load_passages(config.knowledge_dir, tokenizer)
-        self.vector_index = VectorIndex(config, self.passages)
+        self.vector_index = VectorIndex(config, self.passages, namespace="knowledge", directory="qdrant")
 
     @property
     def mode(self):
@@ -43,7 +52,7 @@ class KnowledgeIndex:
         mode = "keyword_fallback"
         if self.mode == "hybrid":
             try:
-                hits = await self.vector_index.search(query, category, policy_version)
+                hits = await self.vector_index.search(query, query_filter=knowledge_filter(category, policy_version))
                 for i, hit in enumerate(hits, 1):
                     # 起始阈值仅用于排除明显无关候选；不把相似度解释成答案正确概率。
                     if hit.score >= 0.45:

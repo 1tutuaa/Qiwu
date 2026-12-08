@@ -4,7 +4,7 @@ from qdrant_client import AsyncQdrantClient
 
 from app.commerce.rag.chunking import MAX_TOKENS, token_counter
 from app.commerce.rag.documents import Passage, load_passages
-from app.commerce.rag.sync import sync_points
+from app.infrastructure.retrieval.sync import sync_points
 
 
 def test_plain_body_preamble_and_fenced_headings(tmp_path):

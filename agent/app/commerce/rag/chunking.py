@@ -32,7 +32,7 @@ def context_prefix(title, section):
 
 
 def split_text(text, prefix, count_tokens):
-    """按 512 字符/50 字符重叠切块，并按实际“标题 + 正文”校验 token 上限。"""
+    """沿用 Globex 的 512 字符/50 字符重叠，同时按实际的“标题 + 正文”检查 token 数。"""
     start = 0
     while start < len(text):
         end = min(start + MAX_CHARS, len(text))

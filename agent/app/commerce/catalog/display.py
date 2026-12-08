@@ -3,6 +3,8 @@ import json
 
 from langchain_core.messages import HumanMessage, ToolMessage
 
+from ..agents.results import update_presentation
+
 
 def merge_products(existing, incoming):
     """按输入顺序去重，并从 1 编号；不信任工具或专家传来的局部编号。"""
@@ -33,3 +35,19 @@ def current_turn_products(messages):
         elif isinstance(message, ToolMessage):
             products = merge_products(products, message_products(message))
     return products
+
+
+def number_tool_products(call, message, products, incoming):
+    """合并当前轮商品，并把同一套展示编号写回本次工具或专家返回的子集。"""
+    products = merge_products(products, incoming)
+    # 同一工具再次命中旧商品时，也按页面编号返回这个子集。
+    incoming_skus = {product["skuId"] for product in incoming}
+    numbered = [product for product in products if product["skuId"] in incoming_skus]
+    # 编号写进将被检查点保存的工具消息，模型直接读原有工具结果，
+    # 不增加额外上下文注入或查询工具。专家局部编号在父图重新分配。
+    if (message.artifact or {}).get("presentation") is not None:
+        message = update_presentation(call, message, products=numbered)
+    else:
+        data = {**json.loads(message.content), "products": numbered}
+        message = message.model_copy(update={"content": json.dumps(data, ensure_ascii=False)})
+    return message, products

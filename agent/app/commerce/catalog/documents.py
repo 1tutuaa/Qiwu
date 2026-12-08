@@ -10,7 +10,7 @@ class SkuDocument:
 
     @property
     def product_id(self):
-        # 目录文档排序协议；按 SKU 保留不同颜色、规格与价格的独立条目。
+        # 复用 Globex 排序器的 ID 协议；商城按 SKU 保留不同颜色、价格的规格。
         return self.row["skuId"]
 
     @property

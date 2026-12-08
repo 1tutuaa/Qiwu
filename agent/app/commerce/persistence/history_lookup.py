@@ -7,7 +7,7 @@ EXCERPT_CHARS = 600
 
 
 def find_history_match(db, owner, session, query):
-    # 买家/会话内基于 instr 精确匹配并取最近一条，仅展开真实对话归档，
+    # 仿 Globex：买家/会话内 instr 精确匹配，取最近一条。只展开真正的对话归档，
     # 不搜摘要、工具入参或回查工具自己的返回，避免刚才输入的查询词变成“历史证据”。
     # 若旧工具结果在图中被缩短，沿该消息的已保存引用搜索同一会话的完整业务结果。
     match = db.execute("""

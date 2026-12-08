@@ -4,13 +4,15 @@ import re
 
 from langchain_core.messages import ToolMessage
 
+from ..skills import LOAD_SKILL
+
 
 def collect_result(role, state, execution=None):
-    # 结构化证据交接：商品卡、规则与卡片 ID 仅取自实际工具返回。
+    # 沿用 Globex 的证据交接：商品卡、规则、卡片 ID 只取自实际工具返回。
     # 子专家自由文本不能凭空创建一张卡，也不能把猜测的 SKU 写成已验证商品。
     products, sources, cards, refs, orders = {}, {}, {}, [], []
     for msg in state["messages"]:
-        if not isinstance(msg, ToolMessage) or msg.name == "load_skill":
+        if not isinstance(msg, ToolMessage) or msg.name == LOAD_SKILL:
             continue
         data = json.loads(msg.content)
         ref = (msg.artifact or {}).get("evidence_ref")
@@ -59,3 +61,12 @@ def result_message(call, result):
                                       for c in result["cards"]]
     return ToolMessage(content=json.dumps(view, ensure_ascii=False), artifact={"presentation": result},
                           tool_call_id=call["id"], name=call["name"])
+
+
+def update_presentation(call, message, **changes):
+    """更新完整展示结果和对应的模型视图，同时保留证据引用。"""
+    artifact = message.artifact
+    result = {**artifact["presentation"], **changes}
+    updated = result_message(call, result)
+    updated.artifact = {**artifact, **updated.artifact}
+    return updated

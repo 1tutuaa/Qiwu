@@ -11,7 +11,7 @@ from langchain_core.messages import ToolMessage
 from app.commerce.catalog.search import ProductSearch
 from app.commerce.config import Config, ROOT
 from app.commerce.models.chat import ChatModel
-from app.commerce.persistence.checkpoints import open_conversation
+from app.commerce.services.conversation import open_conversation
 from app.commerce.persistence.evidence import ToolEvidence
 from app.commerce.persistence.preferences import ShoppingPreferences
 from app.commerce.persistence.store import Store

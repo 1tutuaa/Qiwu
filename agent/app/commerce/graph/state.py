@@ -1,7 +1,14 @@
-"""主导购的图状态。每批工具先分别保存结果，汇合节点再写入消息历史。"""
+"""主导购的图状态，以及主图和专家共用的工具结果类型。"""
 from operator import add
 from typing import Annotated
+
+from langchain_core.messages import ToolMessage
 from langgraph.graph import MessagesState
+
+
+# 同批工具按模型请求中的序号汇合。后发先完成的工具仍保留原来的位置。
+IndexedToolResult = tuple[int, ToolMessage]
+
 
 class GraphState(MessagesState):
     # 按名称保存已激活正文；随会话检查点持久化，新一轮不清空，压缩节点不改写。
@@ -14,7 +21,7 @@ class GraphState(MessagesState):
     history_archives: list[str]
     archived_tools: dict[str, str]
     compact_again: bool
-    tool_results: Annotated[list, add]
+    tool_results: Annotated[list[IndexedToolResult], add]
     run_id: str
     observations: list
     stalled: bool

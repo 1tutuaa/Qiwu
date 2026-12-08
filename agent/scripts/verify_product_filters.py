@@ -18,7 +18,7 @@ from qdrant_client import AsyncQdrantClient, models
 from app.commerce.catalog.filters import ProductFilter, PRODUCT_PAYLOAD_INDEXES
 from app.commerce.catalog.search import ProductSearch
 from app.commerce.config import Config
-from app.commerce.rag.sync import ensure_payload_indexes
+from app.infrastructure.retrieval.sync import ensure_payload_indexes
 from scripts.eval_product_retrieval import copy_product_index, source_fingerprints
 
 ROOT = Path(__file__).resolve().parents[1]

@@ -11,14 +11,14 @@ from app.commerce.agents.expert import ExpertState
 from app.commerce.agents.results import collect_result
 from app.commerce.agents.search_agent import build_search_agent
 from app.commerce.agents.trade_agent import build_trade_agent
-from app.commerce.agents import skills as skills_module
-from app.commerce.agents.skills import discover_skills, skills_for_role
+from app.commerce.skills import catalog as skills_module
+from app.commerce.skills.catalog import discover_skills, skills_for_role
 from app.commerce.config import Config
 from app.commerce.context.expert_compaction import build_expert_compactor
 from app.commerce.errors import BusinessError
 from app.commerce.governance.budget import estimate_input
 from app.commerce.governance.execution import Execution
-from app.commerce.graph.history import model_input
+from app.commerce.context.model_input import model_input
 from app.commerce.persistence.store import Store
 
 

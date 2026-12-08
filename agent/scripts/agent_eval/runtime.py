@@ -15,7 +15,7 @@ from app.commerce.config import Config
 from app.commerce.errors import BusinessError
 from app.commerce.governance.execution import TRACE_ID
 from app.commerce.integrations.java import JavaGateway
-from app.commerce.persistence.checkpoints import open_conversation
+from app.commerce.services.conversation import open_conversation
 from app.commerce.persistence.store import Store
 from app.commerce.services.actions import ActionService
 from app.commerce.services.chat import ChatService

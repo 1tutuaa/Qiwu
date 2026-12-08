@@ -9,9 +9,9 @@ from app.commerce.context.compaction import build_compactor
 from app.commerce.context.summary import checked_summary
 from app.commerce.errors import BusinessError
 from app.commerce.governance.execution import Execution
-from app.commerce.graph.history import history_view, model_input
+from app.commerce.context.model_input import history_view, model_input
 from app.commerce.governance.budget import estimate_input
-from app.commerce.persistence.checkpoints import open_conversation
+from app.commerce.services.conversation import open_conversation
 from app.commerce.persistence.store import Store
 from app.commerce.services.chat import ChatService
 
@@ -77,7 +77,7 @@ async def test_rejected_summary_rolls_back_then_resume_preserves_originals_and_p
     old = old_turns()
     # 这个测试验证摘要回滚和恢复，不应因系统提示词增长而提前停在容量保护。
     # 用真实主图工具 schema 估算“摘要后可容纳、摘要前需压缩”的窗口。
-    from app.commerce.agents.skills import skills_for_role
+    from app.commerce.skills.catalog import skills_for_role
     from app.commerce.agents.roles import build_expert_tools
     directory, skill_tools = skills_for_role("main")
     tools = [*skill_tools, *build_expert_tools(None, None)]

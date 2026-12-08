@@ -11,7 +11,8 @@ from app.commerce.config import Config
 from app.commerce.errors import BusinessError
 from app.commerce.integrations.mcp import McpClient
 from app.commerce.governance.loop import observe
-from app.commerce.tools.tavily import TavilyTools, web_evidence
+from app.commerce.integrations.tavily import TavilyClient, web_evidence
+from app.commerce.tools.web_search import build_web_tools
 from test_commerce import make_client
 from test_expert_workflow import ScriptedModel, call, invoke, assign, AUTH
 
@@ -68,7 +69,7 @@ class TavilyServer:
 def connected(server, timeout=2):
     config = Config(tavily_api_key="test-key", tavily_timeout=timeout)
     client = McpClient(config.tavily_mcp_url, "test-key", timeout, transport=httpx.MockTransport(server))
-    return TavilyTools(config, client=client)
+    return TavilyClient(config, client=client)
 
 
 @pytest.mark.asyncio
@@ -77,21 +78,22 @@ async def test_mcp_discovery_parallel_calls_and_error_recovery():
     tavily = connected(server)
     try:
         await tavily.start()
+        web_tools = build_web_tools(tavily)
         assert tavily.status == "ready"
-        assert {t.name for t in tavily.tools} == {"tavily_search", "tavily_extract"}
+        assert {t.name for t in web_tools} == {"tavily_search", "tavily_extract"}
         server.delay = .03
-        results = await asyncio.gather(*[tavily.tools[0].ainvoke({"query": "清洁方法"}) for _ in range(2)])
+        results = await asyncio.gather(*[web_tools[0].ainvoke({"query": "清洁方法"}) for _ in range(2)])
         assert server.peak == 2
         assert results[0]["evidence"][0]["source"] == "https://example.com/manual"
         assert server.calls[0]["arguments"]["max_results"] == 5
         assert results[0]["usage"]["credits"] == 1
         server.status = 429
         with pytest.raises(BusinessError, match="频繁"):
-            await tavily.tools[0].ainvoke({"query": "清洁方法"})
+            await web_tools[0].ainvoke({"query": "清洁方法"})
         server.status = 200
-        assert (await tavily.tools[0].ainvoke({"query": "清洁方法"}))["evidence"]
+        assert (await web_tools[0].ainvoke({"query": "清洁方法"}))["evidence"]
         with pytest.raises(BusinessError, match="HTTP"):
-            await tavily.tools[1].ainvoke({"urls": ["javascript:alert(1)"]})
+            await web_tools[1].ainvoke({"urls": ["javascript:alert(1)"]})
     finally:
         await tavily.close()
     assert tavily.client.http.is_closed
@@ -103,21 +105,22 @@ async def test_timeout_and_startup_failure_are_bounded():
     tavily = connected(server, timeout=.2)
     try:
         await tavily.start()
+        web_tools = build_web_tools(tavily)
         server.delay = 1
         with pytest.raises(BusinessError):
-            await tavily.tools[0].ainvoke({"query": "测试超时"})
+            await web_tools[0].ainvoke({"query": "测试超时"})
         server.delay = 0
-        assert (await tavily.tools[0].ainvoke({"query": "恢复"}))["evidence"]
+        assert (await web_tools[0].ainvoke({"query": "恢复"}))["evidence"]
     finally:
         await tavily.close()
     server.status = 401
     failed = connected(server)
     try:
         await failed.start()
-        assert failed.status == "MCP_AUTH_FAILED" and failed.tools == []
+        assert failed.status == "MCP_AUTH_FAILED" and build_web_tools(failed) == []
     finally:
         await failed.close()
-    disabled = TavilyTools(Config())
+    disabled = TavilyClient(Config())
     await disabled.start()
     assert disabled.status == "not_configured" and disabled.client is None
 

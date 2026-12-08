@@ -3,7 +3,7 @@
   "created_date": "2026-11-04",
   "timezone": "Asia/Shanghai",
   "scope": "30个轨迹优先的Agent场景与声明式评分合同，评测集构建阶段",
-  "source_catalog": "knowledge/catalog/products.json",
+  "source_catalog": "C:\\Users\\24126\\Desktop\\后端开发\\栖物商城\\agent\\knowledge\\catalog\\products.json",
   "catalog_sha256": "2f855d9473ee7924fee805c9b7f2e69023a08487859489e90f09a81e3db30176",
   "sku_count": 7807,
   "currency": "HKD",

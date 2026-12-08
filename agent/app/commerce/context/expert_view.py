@@ -1,6 +1,7 @@
 """专家只精简发给模型的视图。原始消息留给检查点恢复及最终证据汇总。"""
 from langchain_core.messages import HumanMessage
-from .skills import skill_receipt
+from ..skills import LOAD_SKILL
+from ..skills.activation import skill_receipt
 
 
 def expert_history(state):
@@ -10,7 +11,7 @@ def expert_history(state):
     folded = state.get("folded_tools", {})
     view = []
     for message in active:
-        if message.name == "load_skill":
+        if message.name == LOAD_SKILL:
             message = skill_receipt(message)
         elif message.id in folded:
             message = message.model_copy(update={"content": folded[message.id]})

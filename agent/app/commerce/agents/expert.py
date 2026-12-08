@@ -6,8 +6,9 @@ from langgraph.graph import StateGraph, MessagesState, START
 
 from ..context.expert_compaction import build_expert_compactor
 from ..graph.model_step import model_step
+from ..graph.state import IndexedToolResult
 from ..graph.tool_batch import add_tool_nodes
-from .skills import skills_for_role
+from ..skills.catalog import skills_for_role
 
 
 class ExpertState(MessagesState):
@@ -24,7 +25,7 @@ class ExpertState(MessagesState):
     cart: dict | None
     buyer_text: str
     turn_clock: str | None
-    tool_results: Annotated[list, add]
+    tool_results: Annotated[list[IndexedToolResult], add]
     steps: int
     observations: list
     stalled: bool

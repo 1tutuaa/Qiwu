@@ -8,11 +8,11 @@ from pathlib import Path
 from langchain_core.messages import AIMessage, HumanMessage
 
 from app.commerce.agents.search_agent import build_search_agent
-from app.commerce.agents.skills import skills_for_role
+from app.commerce.skills.catalog import skills_for_role
 from app.commerce.config import Config
 from app.commerce.governance.execution import Execution
 from app.commerce.models.chat import ChatModel
-from app.commerce.persistence.checkpoints import open_conversation
+from app.commerce.services.conversation import open_conversation
 from app.commerce.persistence.store import Store
 
 

@@ -58,6 +58,10 @@ class Store:
             if row["owner"] != owner:
                 raise BusinessError("FORBIDDEN", "会话不属于当前用户")
 
+    def session_ids(self, owner):
+        with self.db() as db:
+            return [row["id"] for row in db.execute("SELECT id FROM sessions WHERE owner=?", (owner,))]
+
     def completed(self, session, owner):
         """业务回执是独立事实：即使图写入失败，也能在下次读取时补齐。"""
         with self.db() as db:

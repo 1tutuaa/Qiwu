@@ -6,11 +6,11 @@ import pytest
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 
 from app.commerce.errors import BusinessError
-from app.commerce.graph.history import model_input
-from app.commerce.graph.tool_node import check_memory_material
+from app.commerce.context.model_input import model_input
 from app.commerce.models.chat import usage_metadata
 from app.commerce.persistence.preferences import MAX_PREFERENCES, ShoppingPreferences
 from app.commerce.persistence.store import Store
+from app.commerce.tools.catalog import prepare_search_args
 from test_commerce import make_client
 from test_expert_workflow import ScriptedModel, call, invoke
 from test_sse import frames
@@ -119,14 +119,15 @@ def test_cache_usage_distinguishes_zero_and_absent():
 
 
 def test_saved_soft_material_cannot_also_become_a_hard_filter_without_buyer_evidence():
-    state = {"messages": [HumanMessage(content="按我现在的喜好找水杯")],
-             "turn_preferences": [{"scope": "水杯", "attribute": "材质", "value": "不锈钢"}]}
+    profile = [{"scope": "水杯", "attribute": "材质", "value": "不锈钢"}]
+    buyer_text = "按我现在的喜好找水杯"
     args = {"query": "水杯", "material": "不锈钢", "preferences": "偏好不锈钢"}
     with pytest.raises(BusinessError, match="账号偏好只填"):
-        check_memory_material(state["messages"][0].content, state["turn_preferences"], args)
-    check_memory_material(state["messages"][0].content, state["turn_preferences"], {**args, "material": ""})
-    state["messages"] = [HumanMessage(content="这次必须是不锈钢，最好是磨砂不锈钢")]
-    check_memory_material(state["messages"][0].content, state["turn_preferences"], args)
+        prepare_search_args(args, buyer_text=buyer_text, account_preferences=profile)
+    soft_only = {**args, "material": ""}
+    assert prepare_search_args(soft_only, buyer_text=buyer_text, account_preferences=profile) == soft_only
+    explicit = "这次必须是不锈钢，最好是磨砂不锈钢"
+    assert prepare_search_args(args, buyer_text=explicit, account_preferences=profile) == args
 
 
 def test_another_windows_edit_does_not_change_an_in_flight_turn(tmp_path):

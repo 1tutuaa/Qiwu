@@ -3,6 +3,20 @@ import pytest
 
 from app.commerce.catalog.search import ProductSearch
 from app.commerce.config import Config, ROOT
+from app.commerce.tools.catalog import prepare_search_args
+
+
+@pytest.mark.parametrize(("buyer_text", "size_order", "product_type", "expected_type"), [
+    ("换成大瓶可乐", "large_first", "罐装", ""),
+    ("想要小瓶可乐", "small_first", "听装", ""),
+    ("大瓶或罐装都可以", "large_first", "罐装", "罐装"),
+    ("看看瓶装饮料", "relevance", "罐装", "罐装"),
+])
+def test_bottle_size_sort_preserves_original_tool_call(buyer_text, size_order, product_type, expected_type):
+    args = {"unitSizeOrder": size_order, "productType": product_type}
+    applied = prepare_search_args(args, buyer_text=buyer_text, account_preferences=[])
+    assert applied == {"unitSizeOrder": size_order, "productType": expected_type}
+    assert args["productType"] == product_type
 
 
 def test_sentence_does_not_turn_packaging_or_sugar_into_a_hard_type(tmp_path):

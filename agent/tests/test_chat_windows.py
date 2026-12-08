@@ -7,7 +7,7 @@ from uuid import uuid4
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage, messages_to_dict
 
 from app.commerce.persistence.evidence import ToolEvidence
-from app.commerce.persistence.checkpoints import open_conversation
+from app.commerce.services.conversation import open_conversation
 from app.commerce.services.chat import ChatService
 from test_commerce import FakeModel, PRODUCT, QUOTE, make_client
 

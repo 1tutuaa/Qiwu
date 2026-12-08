@@ -81,8 +81,7 @@ class AblationProductSearch(ProductSearch):
         # 与生产商品向量分支使用完全相同的候选集合、32 条限额和 0.45 门槛。
         by_id = {doc.product_id: doc for doc in eligible}
         async with asyncio.timeout(8):
-            hits = await self.vector.search(ranking_query, "ALL", "catalog-v1",
-                                            query_filter=conditions.to_qdrant(), limit=32)
+            hits = await self.vector.search(ranking_query, query_filter=conditions.to_qdrant(), limit=32)
         semantic = [by_id[hit.payload["passage_id"]] for hit in hits
                     if hit.payload["passage_id"] in by_id and hit.score >= .45]
         return semantic, "vector", None

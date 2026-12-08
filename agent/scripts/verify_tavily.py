@@ -9,12 +9,13 @@ from tempfile import TemporaryDirectory
 from app.commerce.config import Config, ROOT
 from app.commerce.catalog.search import ProductSearch
 from app.commerce.models.chat import ChatModel
-from app.commerce.persistence.checkpoints import open_conversation
+from app.commerce.services.conversation import open_conversation
 from app.commerce.persistence.store import Store
 from app.commerce.rag.index import KnowledgeIndex
 from app.commerce.services.presentation import visible_history
 from app.commerce.tools.registry import build_tools
-from app.commerce.tools.tavily import TavilyTools
+from app.commerce.integrations.tavily import TavilyClient
+from app.commerce.tools.web_search import build_web_tools
 
 
 class ObservedModel(ChatModel):
@@ -37,6 +38,7 @@ async def verify(config, directory, report, tavily):
         report["discovery"] = tavily.status
         if tavily.status != "ready":
             return
+        web_tools = build_web_tools(tavily)
         cases = [
             ("price", "查 SKU1001W 的商城目录参考价。", None),
             ("main_search", "请你直接联网查询保温杯的官方清洁建议，附网页来源。", "tavily_search"),
@@ -45,7 +47,7 @@ async def verify(config, directory, report, tavily):
         for title, question, expected in cases:
             model.calls = []
             events = []
-            tools = build_tools(object(), knowledge, store, "synthetic", title, [], catalog=catalog, external_tools=tavily.tools)
+            tools = build_tools(object(), knowledge, store, "synthetic", title, [], catalog=catalog, external_tools=web_tools)
             async with open_conversation(model, tools, events, store, "synthetic", title, config) as chat:
                 snapshot = await chat.run(question)
             rows = visible_history(snapshot.values["messages"])
@@ -86,7 +88,7 @@ def main():
     else:
         try:
             with TemporaryDirectory() as folder:
-                asyncio.run(verify(config, Path(folder), report, TavilyTools(config)))
+                asyncio.run(verify(config, Path(folder), report, TavilyClient(config)))
         except Exception as error:
             report["error"] = type(error).__name__
     target.parent.mkdir(parents=True, exist_ok=True)
