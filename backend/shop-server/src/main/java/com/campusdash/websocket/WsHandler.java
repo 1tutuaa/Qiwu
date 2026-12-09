@@ -1,5 +1,7 @@
 package com.campusdash.websocket;
 
+import com.campusdash.filter.EntryProtectionFilter;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
@@ -47,8 +49,11 @@ public class WsHandler extends TextWebSocketHandler {
     @Override
     public void afterConnectionClosed(WebSocketSession session, CloseStatus status) {
         Long userId = (Long) session.getAttributes().get(ATTR_USER_ID);
-        if (userId != null) {
-            registry.remove(userId, session);
+        try {
+            if (userId != null) registry.remove(userId, session);
+        } finally {
+            Object permit = session.getAttributes().remove(EntryProtectionFilter.WS_PERMIT);
+            if (permit instanceof Runnable release) release.run();
         }
     }
 }

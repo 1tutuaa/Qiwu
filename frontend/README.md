@@ -1,6 +1,6 @@
 # 栖物商城前端（`frontend/`）
 
-基于 **React + TypeScript + Vite** 构建的商城与流式智能导购界面，通过 Nginx 统一代理 Java 网关与 Python Agent 服务。
+基于 **React + TypeScript + Vite** 构建的商城与流式智能导购界面，通过 Nginx 统一代理 Java 交易后端与 Python Agent 服务。
 
 ## 核心页面模块（`src/commerce/`）
 
@@ -17,7 +17,7 @@
 ```text
 Browser → Nginx (:5174)
            ├── 静态页面与构建产物
-           ├── /api/**, /ws/**  ──▶ Java 网关 (:8090)
+           ├── /api/**, /ws/**  ──▶ Java 交易后端 (:8080)
            └── /shop-agent/**   ──▶ Python Agent (:8011，关闭 SSE 缓冲)
 ```
 

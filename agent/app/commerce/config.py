@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 @dataclass
 class Config:
-    java_url: str = "http://127.0.0.1:8090"
+    java_url: str = "http://127.0.0.1:8080"
     model: str = ""
     key: str = field(default="", repr=False)
     base_url: str = "https://api.openai.com/v1"
@@ -90,7 +90,7 @@ class Config:
             langfuse_base_url=value("LANGFUSE_BASE_URL"),
             langfuse_environment=value("LANGFUSE_TRACING_ENVIRONMENT", "development"),
             langfuse_release=value("LANGFUSE_RELEASE", "working-tree"),
-            java_url=value("SHOP_JAVA_URL", "http://127.0.0.1:8090"),
+            java_url=value("SHOP_JAVA_URL", "http://127.0.0.1:8080"),
             model=value("SHOP_LLM_MODEL", value("LLM_MODEL")),
             key=value("LLM_API_KEY"),
             base_url=value("LLM_BASE_URL", "https://api.openai.com/v1"),

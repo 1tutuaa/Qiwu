@@ -32,14 +32,14 @@ async def run(output):
 
     save()
     async with httpx.AsyncClient(timeout=190) as client:
-        auth = (await client.post('http://127.0.0.1:8090/api/auth/login', json={
+        auth = (await client.post('http://127.0.0.1:5174/api/auth/login', json={
             'username': os.environ['SHOP_SMOKE_USERNAME'], 'password': os.environ['SHOP_SMOKE_PASSWORD']
         })).json()
         assert auth['code'] == 'OK'
         headers = {'Authorization': 'Bearer '+auth['data']['token']}
 
         async def java(path):
-            response = await client.get('http://127.0.0.1:8090'+path, headers=headers)
+            response = await client.get('http://127.0.0.1:5174'+path, headers=headers)
             response.raise_for_status()
             value = response.json()
             assert value['code'] == 'OK', value.get('code')
@@ -92,7 +92,7 @@ async def run(output):
                 save()
             assert await java('/api/shop/orders') == before, '只读评测改变了业务订单'
         finally:
-            await client.post('http://127.0.0.1:8090/api/auth/logout', headers=headers, json={})
+            await client.post('http://127.0.0.1:5174/api/auth/logout', headers=headers, json={})
         values = sorted(r['seconds'] for r in report['results'])
         usage = [e['data'].get('usage', {}) for r in report['results'] for e in r['events'] if e['event']=='done']
         passed = sum(r['passed'] for r in report['results'])

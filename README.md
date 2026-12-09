@@ -1,6 +1,6 @@
 # 栖物商城（Qiwu Mall）—— 高并发交易秒杀底座 + LangGraph 多 Agent 智能导购
 
-> **Java 21 / Spring Boot 3.5 / Spring Cloud Gateway / MySQL 8.0 / Redis 7.4 (Lua) / RocketMQ 5.3.1** + **Python / FastAPI (SSE) / LangGraph / Qdrant / SQLite / MCP / Skill** + **React / TypeScript**
+> **Java 21 / Spring Boot 3.5 / MySQL 8.0 / Redis 7.4 (Lua) / RocketMQ 5.3.1** + **Python / FastAPI (SSE) / LangGraph / Qdrant / SQLite / MCP / Skill** + **React / TypeScript**
 
 栖物商城是一个**双栈协同**的家居电商平台。用户既可以通过前端直接浏览商品、下单结算、参与高并发限量秒杀，也可以通过流式智能导购进行多轮自然语言找品、对比参数、复用跨会话偏好与确认下单。
 
@@ -14,11 +14,10 @@
 flowchart TB
     Browser["Browser (React + TypeScript)"] --> Nginx["Nginx (:5174)"]
 
-    Nginx -- "/api/**, /ws/**" --> GW["shop-gateway (:8090)<br/>路径清洗 / 双信号量隔离 / 本地令牌桶(1000/s, 容3000)"]
     Nginx -- "/shop-agent/**" --> AgentAPI["FastAPI + SSE (:8011)<br/>JWT透传 / 用户级滑动窗口(60s/10次) / 会话锁"]
 
-    GW --> Server["shop-server (:8080)<br/>HS256 JWT滑动续签 / 买家滑动窗口(1s/5次)<br/>热点缓存 / 普通交易 / 秒杀受理(零DB)"]
-    AgentAPI -- "Bearer JWT 调报价/订单/取消" --> GW
+    Nginx -- "/api/**, /ws/**" --> Server["shop-server (:8080)<br/>HS256 JWT滑动续签 / 买家滑动窗口(1s/5次)<br/>热点缓存 / 普通交易 / 秒杀受理(零DB)"]
+    AgentAPI -- "Bearer JWT 调报价/订单/取消" --> Server
 
     subgraph JavaStack["Java 高并发交易与异步调度底座"]
         Server --> Redis["Redis 7.4 (:6380)<br/>热点缓存 / 限流 / 秒杀Lua预扣 / ZSet发件箱 / 死信待办"]
@@ -43,7 +42,7 @@ flowchart TB
 
 | 目录 | 说明 | 子模块文档 |
 |---|---|---|
-| [`backend/`](backend/) | Java 21 多模块交易与秒杀服务（`shop-common` / `shop-gateway` / `shop-server` / `shop-worker` + Docker 编排） | [backend/README.md](backend/README.md) |
+| [`backend/`](backend/) | Java 21 多模块交易与秒杀服务（`shop-common` / `shop-server` / `shop-worker` + Docker 编排） | [backend/README.md](backend/README.md) |
 | [`agent/`](agent/) | Python LangGraph 多 Agent 智能导购（RAG、记忆、上下文压缩、Harness、MCP/Skill、单测与冻结评测集） | [agent/README.md](agent/README.md) |
 | [`frontend/`](frontend/) | React + TypeScript 商城与流式导购前端 + Nginx 反向代理配置 | [frontend/README.md](frontend/README.md) |
 | [`scripts/`](scripts/) | RocketMQ 路由/消费组初始化与商品目录导入脚本 | — |
@@ -56,7 +55,7 @@ flowchart TB
 
 | 亮点模块 | 核心设计 | 关键源码直达 |
 |---|---|---|
-| **双层限流与入口保护** | 网关本地令牌桶（1000/s、容量 3000 承接合法突发）+ 恢复查询独立信号量 `Semaphore(20)` + 业务层 Redis ZSet 滑动窗口（1s/5次、被拒不写、Fail-Close 503） | [`LocalTokenBucket.java`](backend/shop-gateway/src/main/java/com/campusdash/gateway/LocalTokenBucket.java) · [`EntryProtectionFilter.java`](backend/shop-gateway/src/main/java/com/campusdash/gateway/EntryProtectionFilter.java) · [`buyer-rate-limit.lua`](backend/shop-server/src/main/resources/lua/buyer-rate-limit.lua) |
+| **双层限流与入口保护** | 入口过滤器本地令牌桶（1000/s、容量 3000 承接合法突发）+ 恢复查询独立信号量 `Semaphore(20)` + 业务层 Redis ZSet 滑动窗口（1s/5次、被拒不写、Fail-Close 503） | [`LocalTokenBucket.java`](backend/shop-server/src/main/java/com/campusdash/filter/LocalTokenBucket.java) · [`EntryProtectionFilter.java`](backend/shop-server/src/main/java/com/campusdash/filter/EntryProtectionFilter.java) · [`buyer-rate-limit.lua`](backend/shop-server/src/main/resources/lua/buyer-rate-limit.lua) |
 | **热点缓存治理** | 逻辑过期（60~90s 随机）+ 物理随机过期（300~360s）+ 空值缓存（15s）+ 进程内 Singleflight 异步重建；SKU 变更递增 `trade_version`、`afterCommit` 删缓存并挂在途二次清理 | [`ProductDetailCache.java`](backend/shop-server/src/main/java/com/campusdash/service/commerce/ProductDetailCache.java) · [`CatalogService.java`](backend/shop-server/src/main/java/com/campusdash/service/commerce/CatalogService.java) |
 | **普通交易强一致闭环** | 5 分钟报价冻结 `trade_version`、`quoteId` 幂等下单、按 SKU 升序防死锁条件预占、`afterCommit` 发 RocketMQ 定时关单 + 5s 扫表互斥释放、钱包 ID 升序加锁双边复式付款/退款 | [`OrderService.java`](backend/shop-server/src/main/java/com/campusdash/service/commerce/OrderService.java) · [`PaymentService.java`](backend/shop-server/src/main/java/com/campusdash/service/commerce/PaymentService.java) · [`OrderCloseService.java`](backend/shop-server/src/main/java/com/campusdash/service/commerce/OrderCloseService.java) · [`RefundService.java`](backend/shop-server/src/main/java/com/campusdash/service/commerce/RefundService.java) |
 | **高并发秒杀与死信兜底** | 抢购入口零 DB 走 Lua 原子限购预扣并写 Redis ZSet 发件箱 → 50ms 领取 + 60s 租约令牌 + 1/2/4s 指数退避 → 消费建单推迟活动行锁至尾端条件 UPDATE + 原生 `%DLQ%` 独立消费组 + `round` 轮次隔离 + `/audit` 余量核对 | [`flash-admit.lua`](backend/shop-server/src/main/resources/lua/flash-admit.lua) · [`flash-outbox-claim.lua`](backend/shop-server/src/main/resources/lua/flash-outbox-claim.lua) · [`FlashOutboxForwarder.java`](backend/shop-worker/src/main/java/com/campusdash/worker/FlashOutboxForwarder.java) · [`FlashMqConsumers.java`](backend/shop-worker/src/main/java/com/campusdash/worker/FlashMqConsumers.java) · [`FlashSaleTransactions.java`](backend/shop-server/src/main/java/com/campusdash/service/flash/FlashSaleTransactions.java) |
@@ -103,12 +102,12 @@ cd ../../agent
 docker compose -f compose.qdrant.yml up -d
 ```
 
-### 2. 启动 Java 交易服务（Gateway + Server + Worker）
+### 2. 启动 Java 交易服务（Server + Worker）
 ```bash
 cd backend
 cp .env.example .env  # 按需配置环境变量
 mvn -DskipTests package
-# 分别运行 shop-server (:8080)、shop-gateway (:8090)、shop-worker
+# 分别运行 shop-server (:8080)、shop-worker
 ```
 
 ### 3. 启动 Python 智能导购 Agent

@@ -1,10 +1,10 @@
-# 与 docker-compose.yaml 合并。先 mvn package，再构建；只有 gateway 发布业务入口端口。
+# 与 docker-compose.yaml 合并。先 mvn package，再构建；app 发布业务入口端口。
 services:
   app:
     build:
       context: ..
       dockerfile: docker/Dockerfile.backend
-    expose: ["8080"]
+    ports: ["8080:8080"]
     environment:
       DASH_JWT_SECRET: ${DASH_JWT_SECRET:?Set base64 HS256 signing key}
       DASH_BIND_ADDRESS: 0.0.0.0
@@ -30,12 +30,3 @@ services:
     depends_on:
       mysql: { condition: service_healthy }
       redis: { condition: service_healthy }
-  gateway:
-    build:
-      context: ..
-      dockerfile: docker/Dockerfile.gateway
-    ports: ["8090:8090"]
-    environment:
-      DASH_BACKEND_URI: http://app:8080
-      DASH_BACKEND_WS_URI: ws://app:8080
-    depends_on: [app]

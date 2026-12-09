@@ -27,7 +27,7 @@ async def run(output=None, agent_url="http://127.0.0.1:8011"):
         target.write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")
 
     async with httpx.AsyncClient(timeout=190) as client:
-        auth = (await client.post("http://127.0.0.1:8090/api/auth/login", json={"username": os.environ["SHOP_SMOKE_USERNAME"], "password": os.environ["SHOP_SMOKE_PASSWORD"]})).json()
+        auth = (await client.post("http://127.0.0.1:5174/api/auth/login", json={"username": os.environ["SHOP_SMOKE_USERNAME"], "password": os.environ["SHOP_SMOKE_PASSWORD"]})).json()
         assert auth["code"] == "OK", auth
         headers = {"Authorization": "Bearer " + auth["data"]["token"]}
         session = "commerce-smoke-" + uuid.uuid4().hex
@@ -71,7 +71,7 @@ async def run(output=None, agent_url="http://127.0.0.1:8011"):
             card, = [a for a in simple["pending_actions"] if a["kind"] == "cancel"]
             assert card["payload"]["orderId"] == identifier and "请核对" in simple["text"]
             assert any(s["tool"] == "prepare_cancel" for s in simple["steps"]), "简单取消应直接调用准备工具"
-            before = (await client.get(f"http://127.0.0.1:8090/api/shop/orders/{identifier}", headers=headers)).json()["data"]
+            before = (await client.get(f"http://127.0.0.1:5174/api/shop/orders/{identifier}", headers=headers)).json()["data"]
             assert before["status"] == "PENDING_PAYMENT"
             record({"kind": "cancel_before_click", "order_id": identifier, "status": before["status"]})
             result = await chat(f"查询订单{identifier}并说明未付款取消规则，检索规则后准备取消确认卡。")
@@ -81,15 +81,15 @@ async def run(output=None, agent_url="http://127.0.0.1:8011"):
             result = (await client.post(f"{agent_url}/shop-agent/actions/{cancellations[0]['id']}/decision", headers=headers, json={"approved": True})).json()
             record({"kind": "confirmed_cancel", "response": result})
             assert result["status"] == "DONE"
-            actual = (await client.get(f"http://127.0.0.1:8090/api/shop/orders/{identifier}", headers=headers)).json()["data"]
+            actual = (await client.get(f"http://127.0.0.1:5174/api/shop/orders/{identifier}", headers=headers)).json()["data"]
             assert actual["status"] == "CANCELLED"
             record({"kind": "result", "passed": True, "order_id": identifier})
             print("PASS: real model shopping search, RAG, SSE, confirmed order, repeat confirmation, query and cancellation")
         finally:
             # 中途失败时也释放本次合成订单的库存，不影响其他订单。
             if identifier:
-                await client.post(f"http://127.0.0.1:8090/api/shop/orders/{identifier}/cancel", headers=headers, json={})
-            await client.post("http://127.0.0.1:8090/api/auth/logout", headers=headers, json={})
+                await client.post(f"http://127.0.0.1:5174/api/shop/orders/{identifier}/cancel", headers=headers, json={})
+            await client.post("http://127.0.0.1:5174/api/auth/logout", headers=headers, json={})
 
 
 if __name__ == "__main__":

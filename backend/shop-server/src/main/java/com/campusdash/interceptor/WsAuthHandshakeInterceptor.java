@@ -1,6 +1,7 @@
 package com.campusdash.interceptor;
 
 import com.campusdash.service.auth.AuthService;
+import com.campusdash.filter.EntryProtectionFilter;
 import com.campusdash.websocket.WsHandler;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,6 +38,8 @@ public class WsAuthHandshakeInterceptor implements HandshakeInterceptor {
             String token = servletRequest.getServletRequest().getParameter("token");
             Optional<Long> userId = authPort.resolve(token);
             if (userId.isPresent()) {
+                Object permit = servletRequest.getServletRequest().getAttribute(EntryProtectionFilter.WS_PERMIT);
+                if (permit != null) attributes.put(EntryProtectionFilter.WS_PERMIT, permit);
                 attributes.put(WsHandler.ATTR_USER_ID, userId.get());
                 return true;
             }

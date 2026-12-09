@@ -26,12 +26,12 @@ async def run(output, agent_url="http://127.0.0.1:5174", data_dir=None):
     report = {"session": session, "events": [], "passed": False}
     message = "热水壶买三件，再查一下有没有电饭煲"
     async with httpx.AsyncClient(trust_env=False, timeout=190) as client:
-        auth = await client.post("http://127.0.0.1:8090/api/auth/login", json={
+        auth = await client.post("http://127.0.0.1:5174/api/auth/login", json={
             "username": os.environ["SHOP_SMOKE_USERNAME"], "password": os.environ["SHOP_SMOKE_PASSWORD"],
         })
         auth.raise_for_status()
         headers = {"Authorization": "Bearer " + auth.json()["data"]["token"]}
-        me = await client.get("http://127.0.0.1:8090/api/shop/me", headers=headers)
+        me = await client.get("http://127.0.0.1:5174/api/shop/me", headers=headers)
         me.raise_for_status()
         owner = me.json()["data"]["userId"]
         # 模拟买家在此前对话已经选定 SKU 并提供地址；本脚本只验证报价，不点击下单。

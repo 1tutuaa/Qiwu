@@ -21,7 +21,7 @@ async def run(output):
     output.touch(exist_ok=False)
     report = {"turns": [], "passed": False}
     config = Config.load()
-    assert config.java_url.rstrip("/") == "http://127.0.0.1:8090", "仅在本机演示 Java 上运行"
+    assert config.java_url.rstrip("/") in {"http://127.0.0.1:8080", "http://127.0.0.1:18080"}, "仅在本机演示 Java 上运行"
 
     class Model(ChatModel):
         async def reply(self, messages, tools):

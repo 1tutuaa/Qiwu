@@ -107,6 +107,6 @@ async def run(output, base):
     print(json.dumps({'passed':report['passed'],'checks':report['checks'],'latency':report.get('latency')},ensure_ascii=False))
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--output',required=True);parser.add_argument('--base',default='http://127.0.0.1:8090')
+    parser=argparse.ArgumentParser();parser.add_argument('--output',required=True);parser.add_argument('--base',default='http://127.0.0.1:8080')
     args=parser.parse_args();asyncio.run(run(args.output,args.base))
 

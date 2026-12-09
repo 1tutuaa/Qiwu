@@ -1,9 +1,10 @@
 server:
+  forward-headers-strategy: none
   address: ${DASH_BIND_ADDRESS:127.0.0.1}
   port: 8080
   tomcat:
     threads:
-      max: 200
+      max: 1040  # 普通 1000、查询 20，另留线程用于及时拒绝超额请求
     accept-count: 500
 
 spring:
@@ -30,6 +31,10 @@ spring:
       timeout: 2000ms
 
 dash:
+  entry:
+    max-concurrent: ${dash.gateway.max-concurrent:1000}
+    flash-rate: ${dash.gateway.flash-rate:1000}
+    flash-capacity: ${dash.gateway.flash-capacity:3000}
   worker-id: 1
   auth:
     jwt-secret: ${DASH_JWT_SECRET:}

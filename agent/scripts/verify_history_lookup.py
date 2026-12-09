@@ -48,7 +48,7 @@ async def run(output):
             return reply
 
     config = Config.load()
-    if config.java_url.rstrip("/") != "http://127.0.0.1:8090":
+    if config.java_url.rstrip("/") not in {"http://127.0.0.1:8080", "http://127.0.0.1:18080"}:
         raise ValueError("联调账号仅用于本机演示 Java")
     config.local_embedding_dir = config.local_embedding_dir or config.data_dir / "models" / "bge-small-zh-v1.5"
     model = Observer(config)

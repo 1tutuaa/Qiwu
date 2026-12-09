@@ -5,7 +5,6 @@
 - `shop-server`：Spring Boot 交易服务；日常学习与运行入口。
 - `shop-common`：金额、ID、响应与异常等公共类型。
 - `shop-worker`：超时关闭、抢购补发和活动维护。
-- `shop-gateway`：统一路由、并发保护和秒杀本地令牌桶。
 
 `shop-server` 内部使用 `controller`、`service`、`mapper`、`entity`、`dto`、`config`、`interceptor`、`context`、`exception` 等包。数据库访问使用 MyBatis-Plus：普通 CRUD 使用 `BaseMapper`，单表条件查询、状态更新和库存/余额增减使用 `QueryWrapper`、`LambdaQueryWrapper`、`UpdateWrapper`；钱包流水分页使用 `selectPage`。行锁、联表搜索、关联结果映射的 SQL 定义在 `src/main/resources/mapper` 的 XML 中。业务事务定义在 Service。Spring Bean 使用 `@Autowired` 字段注入，配置值使用 `@Value`；数据类型单独保存在 entity 和 dto 包。
 
@@ -33,7 +32,7 @@ Mapper 接口通过 `@Mapper` 注册；自定义 SQL 参数使用 `@Param`，由
 | POST /api/shop/orders/{id}/refund | 已付款整单余额退款，重复请求返回原订单 |
 | GET /api/shop/reconciliation/orders | 使用 from、to 按北京时间筛选创建的订单（含起不含止）；仅 SHOP_RECONCILIATION_USER_ID 指定账号可查。见[订单对账笔记](../栖物商城学习笔记/后端开发/订单与资金流水对账.md) |
 | GET /api/shop/flash-sales | 限量活动列表 |
-| POST /api/shop/flash-sales/{id}/requests | 网关每秒补 1000 个令牌、容量 3000；登录后每个买家每滚动 1 秒限 5 次，通过后执行库存预扣 |
+| POST /api/shop/flash-sales/{id}/requests | 入口过滤器每秒补 1000 个令牌、容量 3000；登录后每个买家每滚动 1 秒限 5 次，通过后执行库存预扣 |
 | GET /api/shop/flash-sales/requests/{id} | 当前买家查询申请结果 |
 | GET /api/shop/flash-sales/{id}/audit | 活动 Redis/数据库余量核对，返回聚合结果 |
 
@@ -84,7 +83,7 @@ pending-failures 保留最近一次转发或消费异常和原因。建单消费
 
 刷新 Maven 工程后，可直接选择“栖物商城后端”运行配置。打开整个商城目录时使用根目录 `.run`，单独打开 backend 时使用 `backend/.run`；两种打开方式均已配置 Java 21、shop-server 模块、local,idea 环境与 JAR manifest。
 
-日常学习建议先双击根目录 `start-idea.cmd`，它启动数据库、Redis、MQ、Worker、网关、Agent 和 Nginx；然后在 IDEA 启动上面的后端配置。页面和 Agent 共用 `5174 → 8090 → 18080` 链路，不会另外启动 8080 交易实例。IDEA 未启动时配套脚本会显示等待提示。IDEA 后端启动日志中的主键基本类型/联合主键提示属于 MyBatis-Plus 映射警告，需与实际启动异常区分。
+日常学习建议先双击根目录 `start-idea.cmd`，它启动数据库、Redis、MQ、Worker、Agent 和 Nginx；然后在 IDEA 启动上面的后端配置。页面经 Nginx 转发到 18080，Agent 直接访问 18080，不会另外启动 8080 交易实例。IDEA 未启动时配套脚本会显示等待提示。IDEA 后端启动日志中的主键基本类型/联合主键提示属于 MyBatis-Plus 映射警告，需与实际启动异常区分。
 
 本机 MySQL（3307）、Redis（6380）和 RocketMQ Proxy（8081）运行后，在 IDEA 创建 Application 配置：
 
@@ -97,7 +96,7 @@ pending-failures 保留最近一次转发或消费异常和原因。建单消费
 
 启动后访问 `http://127.0.0.1:18080/api/health`，返回 `status=UP` 表示后端已启动。调试请求发送到 18080；该实例使用现有演示数据。
 
-商城页面由 Nginx 提供，地址为 `http://127.0.0.1:5174/`，默认通过 8090 网关访问交易后端。本机调试时运行根目录 `start-frontend.cmd -BackendPort 18080`，页面的 HTTP 和 WebSocket 请求会直接进入 IDEA 实例；再次运行 `start-frontend.cmd` 恢复源 Nginx 配置中的后端地址。交易后端的 `idea` 配置已允许 5174 页面来源。Agent 继续使用自身的 Java 连接配置。
+商城页面由 Nginx 提供，地址为 `http://127.0.0.1:5174/`，默认直连 8080 交易后端。本机调试时运行根目录 `start-frontend.cmd -BackendPort 18080`，页面的 HTTP 和 WebSocket 请求会直接进入 IDEA 实例；再次运行 `start-frontend.cmd` 恢复源 Nginx 配置中的后端地址。交易后端的 `idea` 配置已允许 5174 页面来源。Agent 继续使用自身的 Java 连接配置。
 
 commerce/schema.sql 在本机启动时幂等建表与补种，不覆盖现有余额和库存；正式部署应使用版本化迁移。包名为 com.campusdash，数据保存在 campus_dash。详见[Java 调用链笔记](../docs/Java调用链学习笔记.md)。
 

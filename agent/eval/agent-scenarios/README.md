@@ -28,7 +28,7 @@ v1冻结7807个商户SKU、商城规则和30个原始场景。reference_calls.js
 
     .\.venv\Scripts\python.exe -m scripts.agent_eval.runner --cases A01,A11,A22 --output eval/verification/my-pilot
 
-配置来自本机.env。两种模式都需要真实模型和本地BGE模型。默认 `--business-backend java` 还需要本机Java网关及 `SHOP_SMOKE_USERNAME/PASSWORD`、`SHOP_SMOKE_USERNAME_B/PASSWORD_B` 两组演示账号，登录后分别核验用户ID为1001/1002；不再支持仅凭用户ID登录。`--business-backend frozen` 使用每个场景隔离的测试令牌和固定业务数据，无需Java账号。Langfuse配置齐全后记录追踪并写入分数。
+配置来自本机.env。两种模式都需要真实模型和本地BGE模型。默认 `--business-backend java` 还需要本机 Java 交易服务及 `SHOP_SMOKE_USERNAME/PASSWORD`、`SHOP_SMOKE_USERNAME_B/PASSWORD_B` 两组演示账号，登录后分别核验用户ID为1001/1002；不再支持仅凭用户ID登录。`--business-backend frozen` 使用每个场景隔离的测试令牌和固定业务数据，无需Java账号。Langfuse配置齐全后记录追踪并写入分数。
 
 评测复制冻结目录，使用SQLite在线备份复制现有本地向量库并重新校验增量索引，不共享生产Qdrant目录锁。每条会话和SQLite状态独立，模型、提示词和生产图逻辑保持原样。每条使用同一演示买家1001和独立会话；A30额外使用1002进行归属检查。每条只操作自己创建的合成卡片/订单并在finally取消、释放预占，不执行付款。
 
